@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows PC から iPhone・iPad をマウスとキーボードで操作 | IceScreen Touch</title>
+  <meta name="description" content="Windows のミラー画面をクリックして iPhone・iPad を操作。PC のキーボードで文字入力もできます。端末へのアプリ導入や脱獄は不要。別途必要な AirPlay 受信ソフトや Bluetooth の要件を紹介します。">
+  <link rel="canonical" href="https://shinplaster.github.io/IceScreenTouch/">
+  <link rel="alternate" hreflang="ja" href="https://shinplaster.github.io/IceScreenTouch/">
+  <link rel="alternate" hreflang="en" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <link rel="icon" href="./assets/icon-large.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <strong><img src="./assets/icon-large.svg" width="42" height="42" alt="">IceScreen Touch</strong>
+    <nav><a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a> <a class="language" href="./en/" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="label">Windows 10 / 11</span>
+        <h1>Windows PC から<br>iPhone・iPad を<br><em>マウスで操作</em></h1>
+        <p>ミラー画面をクリックすると、端末にタッチとして届きます。文字入力は PC のキーボードで。iPhone・iPad にアプリは不要、脱獄も不要です。</p>
+        <p class="note">PC に AirPlay 受信ソフトが別途必要です。 <a href="#setup">必要なもの</a></p>
+        <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で試す ↗</a>
+      </div>
+      <figure>
+        <a href="./assets/screenshot-ja.png">
+          <img src="./assets/screenshot-ja.png" width="1180" height="1240" alt="Windows に映した iPhone と IceScreen Touch の状態タブ（画像を拡大）">
+        </a>
+      </figure>
+    </section>
+    <section>
+      <h2>仕事中の返信から、アプリの検証まで</h2>
+      <div class="features">
+        <div>
+          <h3><span>01</span> マウスでタッチ</h3>
+          <p>アプリの動作確認も、実機を手に取らずに。ドラッグでスワイプ、右クリックで長押し、Ctrl とドラッグでピンチができます。</p>
+        </div>
+        <div>
+          <h3><span>02</span> キーボードで入力</h3>
+          <p>ミラー画面を手前に出して、いつものキーボードで返信を入力。日本語の変換は端末側で行います。</p>
+        </div>
+        <div>
+          <h3><span>03</span> AI で実機テスト</h3>
+          <p>MCP サーバー経由で AI にも操作を任せられます。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/API.ja.md">自動操作 API</a> は初期状態ではオフです。</p>
+        </div>
+      </div>
+      <p class="note">MCP を含む自動操作 API は、試用期間全体で操作 300 回、スクリーンショットと文字の読み取りは合わせて 300 回まで。試用中の WebSocket 接続は 1 回 5 分までです。購入すると回数制限がなくなります。</p>
+    </section>
+    <section class="setup" id="setup">
+      <div>
+        <h2>映像と操作の仕組み</h2>
+        <div class="diagram">
+          <b>iPhone<br>iPad</b>
+          <div>映像 · AirPlay <span>⟶</span><span>⟵</span> 入力 · Bluetooth LE HID</div>
+          <b>Windows<br>PC</b>
+        </div>
+        <p>映像は AirPlay 受信ソフトが PC に表示します。IceScreen Touch はそのウィンドウを追い、タッチとキー入力を Bluetooth LE HID で端末に返します。</p>
+      </div>
+      <div>
+        <h2>必要なもの</h2>
+        <p>64 ビット版 Windows 10（2004 以降）または Windows 11 で、次の 4 点を確認してください。</p>
+        <ul>
+          <li>PC に別途インストールした AirPlay 受信ソフト</li>
+          <li>iPhone・iPad の「設定 → アクセシビリティ → ズーム」をオン</li>
+          <li>Bluetooth LE のペリフェラル役に対応した PC のアダプター（アプリで確認できます）</li>
+          <li>PC と端末を同じネットワークに接続（PC は Wi-Fi または有線 LAN）</li>
+        </ul>
+        <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a>
+      </div>
+    </section>
+    <section class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>iPhone に何か入れますか？</summary>
+        <p>いいえ。標準の画面ミラーリングと Bluetooth を使います。iPad でも同じです。</p>
+      </details>
+      <details>
+        <summary>受信ソフトはどれを選べばいいですか？</summary>
+        <p>無料と有料のものがあります。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a>で動作確認済みのソフトと導入手順を紹介しています。</p>
+      </details>
+      <details>
+        <summary>操作に遅れはありますか？</summary>
+        <p>iPhone 15 Pro での計測例では、押してから PC に反応が映るまでの中央値は約 100 ミリ秒でした。受信ソフトや通信環境によって変わります。</p>
+      </details>
+      <details>
+        <summary>データは外部に送られますか？</summary>
+        <p>IceScreen Touch は開発者や第三者にデータを送りません。Store のライセンスは Windows が確認します。付属の MCP サーバーを AI エージェントで使うと、スクリーンショットと読み取った文字は利用中の AI サービスに送られます。受信ソフトのデータの扱いは各提供元にご確認ください。</p>
+      </details>
+      <details>
+        <summary>Android や Mac に対応していますか？</summary>
+        <p>いいえ。Windows PC から iPhone または iPad を操作するためのアプリです。</p>
+      </details>
+    </section>
+    <section class="trial">
+      <h2>購入前に、お使いの PC で確認</h2>
+      <p>買い切りで、サブスクリプションはありません。価格は Microsoft Store でご確認ください。</p>
+      <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で試す ↗</a>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="関連資料"><a href="https://github.com/shinplaster/IceScreenTouch">GitHub</a> <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a> <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/PRIVACY.ja.md">プライバシーポリシー</a></nav>
+    <small>IceScreen Touch は Apple Inc. とは関係ありません。</small>
+  </footer>
+</body>
+</html>
