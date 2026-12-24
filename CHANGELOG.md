@@ -22,12 +22,19 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-24
+
 ### Changed
 
 - **Bluetooth that cannot be used**: when the PC's Bluetooth cannot act as a BLE peripheral, the Status tab no longer says
   that another adapter (USB or other) is needed. It points to "Checking your PC's Bluetooth" in the user guide instead: no
   USB adapter has been confirmed to work. The Japanese texts also say in simpler words that the PC's Bluetooth does not
   support the peripheral role.
+
+### Security
+
+- **.NET 10.0.16**: the .NET runtime inside the app is now 10.0.16, the security update of December 2026 (0.5.0 has
+  10.0.15).
 
 ## [0.5.0] - 2026-11-25
 
