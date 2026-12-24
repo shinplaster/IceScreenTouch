@@ -84,3 +84,9 @@ footer { padding: 2rem 0; }
   .language { padding: .35rem .7rem; }
   .store { padding-inline: .8rem; font-size: .92rem; }
 }
+@media (max-width: 350px) {
+  header, header nav { gap: .4rem; }
+  header img { width: 32px; height: 32px; }
+  header nav { font-size: .9rem; }
+  .language { padding-inline: .5rem; }
+}
