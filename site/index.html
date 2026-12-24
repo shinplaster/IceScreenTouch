@@ -4,105 +4,176 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Windows PC から iPhone・iPad をマウスとキーボードで操作 | IceScreen Touch</title>
-  <meta name="description" content="Windows のミラー画面をクリックして iPhone・iPad を操作。PC のキーボードで文字入力もできます。端末へのアプリ導入や脱獄は不要。別途必要な AirPlay 受信ソフトや Bluetooth の要件を紹介します。">
+  <meta name="description" content="Windows PC に映した iPhone・iPad の画面をクリックして操作。PC のキーボードで文字入力もできます。端末へのアプリ導入や脱獄は不要。別途必要な AirPlay 受信ソフトや Bluetooth の対応条件も確認できます。">
   <link rel="canonical" href="https://shinplaster.github.io/IceScreenTouch/">
   <link rel="alternate" hreflang="ja" href="https://shinplaster.github.io/IceScreenTouch/">
   <link rel="alternate" hreflang="en" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <link rel="alternate" hreflang="x-default" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IceScreen Touch">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Windows PC から iPhone・iPad をマウスとキーボードで操作">
+  <meta property="og:description" content="Windows PC に映した iPhone・iPad の画面をクリックして操作。PC のキーボードで文字入力もできます。端末へのアプリ導入や脱獄は不要。別途必要な AirPlay 受信ソフトや Bluetooth の対応条件も確認できます。">
+  <meta property="og:url" content="https://shinplaster.github.io/IceScreenTouch/">
+  <meta property="og:image" content="https://shinplaster.github.io/IceScreenTouch/assets/screenshot-ja.png">
+  <meta property="og:image:width" content="1180">
+  <meta property="og:image:height" content="1240">
+  <meta property="og:image:alt" content="Windows に映した iPhone の画面と IceScreen Touch の「状態」タブ">
   <link rel="icon" href="./assets/icon-large.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header>
     <strong><img src="./assets/icon-large.svg" width="42" height="42" alt="">IceScreen Touch</strong>
-    <nav><a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a> <a class="language" href="./en/" lang="en" hreflang="en">English</a></nav>
+    <nav><a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a> <a href="https://github.com/shinplaster/IceScreenTouch">GitHub</a> <a class="language" href="./en/" lang="en" hreflang="en">English</a></nav>
   </header>
   <main>
     <section class="hero">
       <div>
         <span class="label">Windows 10 / 11</span>
         <h1>Windows PC から<br>iPhone・iPad を<br><em>マウスで操作</em></h1>
-        <p>ミラー画面をクリックすると、端末にタッチとして届きます。文字入力は PC のキーボードで。iPhone・iPad にアプリは不要、脱獄も不要です。</p>
-        <p class="note">PC に AirPlay 受信ソフトが別途必要です。 <a href="#setup">必要なもの</a></p>
-        <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で試す ↗</a>
+        <p>PC に映したミラー画面をクリックすると、そのままタッチ操作として届きます。PC のキーボードで文字入力もできます。iPhone・iPad へのアプリ導入や脱獄は不要です。</p>
+        <p class="note">PC に AirPlay 受信ソフトが別途必要です（<a href="#setup">必要なもの</a>）。</p>
+        <p class="note">IceScreen Touch は MIT ライセンスのオープンソースです。</p>
+        <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で<span class="nowrap">試す&nbsp;↗</span></a>
       </div>
       <figure>
         <a href="./assets/screenshot-ja.png">
-          <img src="./assets/screenshot-ja.png" width="1180" height="1240" alt="Windows に映した iPhone と IceScreen Touch の状態タブ（画像を拡大）">
+          <img src="./assets/screenshot-ja.png" width="1180" height="1240" alt="Windows に映した iPhone の画面と IceScreen Touch の「状態」タブ（拡大表示）">
         </a>
       </figure>
     </section>
     <section>
-      <h2>仕事中の返信から、アプリの検証まで</h2>
+      <h2>PC からそのまま、タッチも入力も自動化も</h2>
       <div class="features">
         <div>
           <h3><span>01</span> マウスでタッチ</h3>
-          <p>アプリの動作確認も、実機を手に取らずに。ドラッグでスワイプ、右クリックで長押し、Ctrl とドラッグでピンチができます。</p>
+          <p>アプリの動作確認も、実機を手に取らずに行えます。ドラッグでスワイプ、右クリックで長押し、Ctrl + ドラッグでピンチができます。</p>
         </div>
         <div>
           <h3><span>02</span> キーボードで入力</h3>
-          <p>ミラー画面を手前に出して、いつものキーボードで返信を入力。日本語の変換は端末側で行います。</p>
+          <p>ミラー画面を前面に出せば、いつものキーボードでそのまま文字やメッセージを入力できます。日本語の変換は端末側で行います。</p>
         </div>
         <div>
           <h3><span>03</span> AI で実機テスト</h3>
-          <p>MCP サーバー経由で AI にも操作を任せられます。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/API.ja.md">自動操作 API</a> は初期状態ではオフです。</p>
+          <p>MCP サーバー（GitHub から別途導入）経由で、AI エージェントに端末の操作や画面の読み取りを任せられます。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/API.ja.md">自動操作 API</a> は初期状態ではオフです。</p>
         </div>
       </div>
-      <p class="note">MCP を含む自動操作 API は、試用期間全体で操作 300 回、スクリーンショットと文字の読み取りは合わせて 300 回まで。試用中の WebSocket 接続は 1 回 5 分までです。購入すると回数制限がなくなります。</p>
+      <p class="note">MCP を含む自動操作 API は、試用期間全体で操作 300 回、スクリーンショットと文字の読み取りは合わせて 300 回まで利用できます。試用中の WebSocket 接続は 1 回 5 分までです。購入すると、これらの制限はなくなります。</p>
     </section>
     <section class="setup" id="setup">
       <div>
         <h2>映像と操作の仕組み</h2>
         <div class="diagram">
-          <b>iPhone<br>iPad</b>
-          <div>映像 · AirPlay <span>⟶</span><span>⟵</span> 入力 · Bluetooth LE HID</div>
-          <b>Windows<br>PC</b>
+          <svg viewBox="0 0 440 230" role="img" aria-label="iPhone・iPad から Windows PC の受信ソフトへ AirPlay で画面映像を送り、IceScreen Touch が Bluetooth LE HID でタッチやキー入力を端末へ返す仕組みの図">
+            <rect x="1" y="1" width="438" height="228" rx="18" fill="#fffdf8" stroke="#bfe3d5" stroke-width="1.5"/>
+            <g>
+              <rect x="18" y="30" width="58" height="86" rx="9" fill="#d9f6ee" stroke="#302521" stroke-width="1.8"/>
+              <rect x="23" y="37" width="48" height="72" rx="4" fill="#f4fffb" stroke="#302521" stroke-width="1" opacity="0.75"/>
+              <rect x="46" y="44" width="58" height="106" rx="12" fill="#86e0c6" stroke="#302521" stroke-width="2.2"/>
+              <rect x="51" y="51" width="48" height="92" rx="7" fill="#f4fffb" stroke="#302521" stroke-width="1.2"/>
+              <rect x="67" y="55" width="16" height="3.2" rx="1.6" fill="#302521"/>
+              <rect x="57" y="64" width="10" height="10" rx="3" fill="#ffb3c9"/>
+              <rect x="70" y="64" width="10" height="10" rx="3" fill="#ffd666"/>
+              <rect x="83" y="64" width="10" height="10" rx="3" fill="#8ccbff"/>
+              <rect x="57" y="78" width="10" height="10" rx="3" fill="#b6e9d9"/>
+              <rect x="70" y="78" width="10" height="10" rx="3" fill="#c9b6ff"/>
+              <rect x="83" y="78" width="10" height="10" rx="3" fill="#ffb3c9"/>
+              <circle cx="75" cy="83" r="9" fill="none" stroke="#99401c" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+              <circle cx="75" cy="83" r="3" fill="#99401c"/>
+              <rect x="57" y="124" width="36" height="9" rx="4.5" fill="#e4f7ef"/>
+              <rect x="65" y="138" width="20" height="2.6" rx="1.3" fill="#302521" opacity="0.45"/>
+              <text x="64" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">iPhone・iPad</text>
+              <text x="64" y="196" text-anchor="middle" font-size="14" fill="#5a514c">アプリ不要</text>
+            </g>
+            <g>
+              <rect x="129" y="43" width="152" height="28" rx="14" fill="#e4f7ef" stroke="#8fd4be" stroke-width="1.3"/>
+              <text x="205" y="61.5" text-anchor="middle" font-size="13" font-weight="700" fill="#005243">映像（AirPlay）</text>
+              <circle cx="118" cy="84" r="3.2" fill="#006654"/>
+              <line x1="118" y1="84" x2="287" y2="84" stroke="#006654" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M280 77.5 L291 84 L280 90.5" fill="none" stroke="#006654" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="291" cy="116" r="3.2" fill="#99401c"/>
+              <line x1="291" y1="116" x2="122" y2="116" stroke="#99401c" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M129 109.5 L118 116 L129 122.5" fill="none" stroke="#99401c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="117" y="129" width="176" height="28" rx="14" fill="#ffedcf" stroke="#e5b873" stroke-width="1.3"/>
+              <text x="205" y="147.5" text-anchor="middle" font-size="13" font-weight="700" fill="#7d3213">入力（Bluetooth LE HID）</text>
+            </g>
+            <g>
+              <rect x="304" y="30" width="120" height="104" rx="10" fill="#ffffff" stroke="#302521" stroke-width="2.2"/>
+              <rect x="310" y="36" width="108" height="92" rx="5" fill="#edf9f4"/>
+              <path d="M352 134 L376 134 L381 147 L347 147 Z" fill="#d9f0e6" stroke="#302521" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="336" y="147" width="56" height="4.5" rx="2.25" fill="#302521"/>
+              <rect x="316" y="42" width="44" height="78" rx="4" fill="#f4fffb" stroke="#006654" stroke-width="1.5"/>
+              <path d="M316 46 a4 4 0 0 1 4 -4 h36 a4 4 0 0 1 4 4 v5 h-44 Z" fill="#c7eee0"/>
+              <rect x="322" y="58" width="8" height="8" rx="2" fill="#ffb3c9"/>
+              <rect x="333" y="58" width="8" height="8" rx="2" fill="#ffd666"/>
+              <rect x="344" y="58" width="8" height="8" rx="2" fill="#8ccbff"/>
+              <rect x="322" y="69" width="8" height="8" rx="2" fill="#b6e9d9"/>
+              <rect x="333" y="69" width="8" height="8" rx="2" fill="#c9b6ff"/>
+              <rect x="344" y="69" width="8" height="8" rx="2" fill="#ffb3c9"/>
+              <path d="M0 0 V30 L8 23 L13 34 L19 31 L14 21 L24 21 Z" transform="translate(339 74) scale(0.45)" fill="#ffffff" stroke="#302521" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="366" y="50" width="46" height="70" rx="4" fill="#ffffff" stroke="#302521" stroke-width="1.3"/>
+              <rect x="371" y="56" width="36" height="16" rx="3" fill="#e4f7ef"/>
+              <circle cx="376" cy="64" r="2.6" fill="#006654"/>
+              <rect x="382" y="62.5" width="20" height="3" rx="1.5" fill="#006654"/>
+              <circle cx="375" cy="80" r="2.2" fill="#006654"/>
+              <rect x="381" y="78.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
+              <circle cx="375" cy="90" r="2.2" fill="#006654"/>
+              <rect x="381" y="88.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
+              <circle cx="375" cy="100" r="2.2" fill="#006654"/>
+              <rect x="381" y="98.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
+              <text x="364" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">Windows PC</text>
+              <text x="364" y="195" text-anchor="middle" font-size="14" fill="#5a514c">AirPlay 受信ソフト</text>
+              <text x="364" y="213" text-anchor="middle" font-size="14" fill="#5a514c">＋ IceScreen Touch</text>
+            </g>
+          </svg>
         </div>
-        <p>映像は AirPlay 受信ソフトが PC に表示します。IceScreen Touch はそのウィンドウを追い、タッチとキー入力を Bluetooth LE HID で端末に返します。</p>
+        <p>映像は AirPlay 受信ソフトが PC に表示します。IceScreen Touch はそのウィンドウの位置を追い、タッチ操作とキー入力を Bluetooth LE HID で端末に返します。</p>
       </div>
       <div>
         <h2>必要なもの</h2>
-        <p>64 ビット版 Windows 10（2004 以降）または Windows 11 で、次の 4 点を確認してください。</p>
+        <p>対応 OS は 64 ビット版 Windows 10（2004 以降）または Windows 11 です。あわせて次の 4 点を確認してください。</p>
         <ul>
-          <li>PC に別途インストールした AirPlay 受信ソフト</li>
-          <li>iPhone・iPad の「設定 → アクセシビリティ → ズーム」をオン</li>
-          <li>Bluetooth LE のペリフェラル役に対応した PC のアダプター（アプリで確認できます）</li>
-          <li>PC と端末を同じネットワークに接続（PC は Wi-Fi または有線 LAN）</li>
+          <li>PC に AirPlay 受信ソフトを別途インストールすること</li>
+          <li>iPhone・iPad の「設定 → アクセシビリティ → ズーム」をオンにすること</li>
+          <li>PC の Bluetooth アダプターが Bluetooth LE のペリフェラル（周辺機器）に対応していること（アプリで確認できます）。動作確認は Windows 11 PC の Intel 製内蔵 Bluetooth で行っており、動作確認済みの市販 USB アダプターはまだありません</li>
+          <li>PC と iPhone・iPad を同じネットワークに接続すること（PC は Wi-Fi または有線 LAN）</li>
         </ul>
-        <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a>
+        <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイドで導入手順を見る</a>
       </div>
     </section>
     <section class="faq">
       <h2>よくある質問</h2>
       <details>
-        <summary>iPhone に何か入れますか？</summary>
-        <p>いいえ。標準の画面ミラーリングと Bluetooth を使います。iPad でも同じです。</p>
+        <summary>iPhone にアプリを入れる必要はありますか？</summary>
+        <p>いいえ、不要です。標準の画面ミラーリングと Bluetooth を使います。iPad でも同様です。</p>
       </details>
       <details>
-        <summary>受信ソフトはどれを選べばいいですか？</summary>
-        <p>無料と有料のものがあります。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a>で動作確認済みのソフトと導入手順を紹介しています。</p>
+        <summary>AirPlay 受信ソフトはどれを選べばいいですか？</summary>
+        <p>無料のものと有料のものがあります。<a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a>で動作確認済みのソフトと導入手順を紹介しています。</p>
       </details>
       <details>
-        <summary>操作に遅れはありますか？</summary>
-        <p>iPhone 15 Pro での計測例では、押してから PC に反応が映るまでの中央値は約 100 ミリ秒でした。受信ソフトや通信環境によって変わります。</p>
+        <summary>操作の遅延はどのくらいありますか？</summary>
+        <p>iPhone 15 Pro での実測例では、操作してから PC の画面に反応が映るまでの中央値は約 100 ミリ秒でした。実際の遅延は、受信ソフトや通信環境によって変わります。</p>
       </details>
       <details>
         <summary>データは外部に送られますか？</summary>
-        <p>IceScreen Touch は開発者や第三者にデータを送りません。Store のライセンスは Windows が確認します。付属の MCP サーバーを AI エージェントで使うと、スクリーンショットと読み取った文字は利用中の AI サービスに送られます。受信ソフトのデータの扱いは各提供元にご確認ください。</p>
+        <p>IceScreen Touch 自体は、開発者や第三者にデータを送りません。Microsoft Store のライセンス確認は Windows が行います。なお、GitHub で公開している MCP サーバーを AI エージェントで使う場合は、スクリーンショットや読み取った文字が利用中の AI サービスに送られます。AirPlay 受信ソフトにおけるデータの扱いは、各提供元のプライバシーポリシーなどをご確認ください。</p>
       </details>
       <details>
         <summary>Android や Mac に対応していますか？</summary>
-        <p>いいえ。Windows PC から iPhone または iPad を操作するためのアプリです。</p>
+        <p>いいえ、対応していません。Windows PC から iPhone または iPad を操作するためのアプリです。</p>
       </details>
     </section>
     <section class="trial">
-      <h2>購入前に、お使いの PC で確認</h2>
+      <h2>購入前に、お使いの PC でお試しください</h2>
       <p>買い切りで、サブスクリプションはありません。価格は Microsoft Store でご確認ください。</p>
-      <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で試す ↗</a>
+      <a class="store" href="https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=lp-ja">Microsoft Store で 7 日間無料で<span class="nowrap">試す&nbsp;↗</span></a>
     </section>
   </main>
   <footer>
     <nav aria-label="関連資料"><a href="https://github.com/shinplaster/IceScreenTouch">GitHub</a> <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイド</a> <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/PRIVACY.ja.md">プライバシーポリシー</a></nav>
-    <small>IceScreen Touch は Apple Inc. とは関係ありません。</small>
+    <small>IceScreen Touch は Apple Inc. とは関係ありません。iPhone、iPad、AirPlay は Apple Inc. の商標です。</small>
   </footer>
 </body>
 </html>
