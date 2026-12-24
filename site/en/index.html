@@ -8,6 +8,17 @@
   <link rel="canonical" href="https://shinplaster.github.io/IceScreenTouch/en/">
   <link rel="alternate" hreflang="ja" href="https://shinplaster.github.io/IceScreenTouch/">
   <link rel="alternate" hreflang="en" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <link rel="alternate" hreflang="x-default" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IceScreen Touch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Control your iPhone or iPad from Windows with a mouse and keyboard">
+  <meta property="og:description" content="Click, swipe and type on a mirrored iPhone or iPad screen from Windows. No mobile app or jailbreak needed. Check AirPlay receiver and Bluetooth LE requirements.">
+  <meta property="og:url" content="https://shinplaster.github.io/IceScreenTouch/en/">
+  <meta property="og:image" content="https://shinplaster.github.io/IceScreenTouch/assets/screenshot-en.png">
+  <meta property="og:image:width" content="1180">
+  <meta property="og:image:height" content="1240">
+  <meta property="og:image:alt" content="Mirrored iPhone screen and IceScreen Touch Status tab on Windows">
   <link rel="icon" href="../assets/icon-large.svg">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -71,12 +82,12 @@
               <circle cx="75" cy="83" r="3" fill="#99401c"/>
               <rect x="57" y="124" width="36" height="9" rx="4.5" fill="#e4f7ef"/>
               <rect x="65" y="138" width="20" height="2.6" rx="1.3" fill="#302521" opacity="0.45"/>
-              <text x="64" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#302521">iPhone / iPad</text>
-              <text x="64" y="196" text-anchor="middle" font-size="11.5" fill="#5a514c">No app needed</text>
+              <text x="64" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">iPhone / iPad</text>
+              <text x="64" y="196" text-anchor="middle" font-size="14" fill="#5a514c">No app needed</text>
             </g>
             <g>
               <rect x="129" y="43" width="152" height="28" rx="14" fill="#e4f7ef" stroke="#8fd4be" stroke-width="1.3"/>
-              <text x="205" y="61.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#005243">Video (AirPlay)</text>
+              <text x="205" y="61.5" text-anchor="middle" font-size="13" font-weight="700" fill="#005243">Video (AirPlay)</text>
               <circle cx="118" cy="84" r="3.2" fill="#006654"/>
               <line x1="118" y1="84" x2="287" y2="84" stroke="#006654" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M280 77.5 L291 84 L280 90.5" fill="none" stroke="#006654" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -84,7 +95,7 @@
               <line x1="291" y1="116" x2="122" y2="116" stroke="#99401c" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M129 109.5 L118 116 L129 122.5" fill="none" stroke="#99401c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="117" y="129" width="176" height="28" rx="14" fill="#ffedcf" stroke="#e5b873" stroke-width="1.3"/>
-              <text x="205" y="147.5" text-anchor="middle" font-size="12" font-weight="700" fill="#7d3213">Input (Bluetooth LE HID)</text>
+              <text x="205" y="147.5" text-anchor="middle" font-size="13" font-weight="700" fill="#7d3213">Input (Bluetooth LE HID)</text>
             </g>
             <g>
               <rect x="304" y="30" width="120" height="104" rx="10" fill="#ffffff" stroke="#302521" stroke-width="2.2"/>
@@ -110,9 +121,9 @@
               <rect x="381" y="88.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
               <circle cx="375" cy="100" r="2.2" fill="#006654"/>
               <rect x="381" y="98.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
-              <text x="364" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#302521">Windows PC</text>
-              <text x="364" y="195" text-anchor="middle" font-size="11" fill="#5a514c">AirPlay receiver</text>
-              <text x="364" y="211" text-anchor="middle" font-size="11" fill="#5a514c">+ IceScreen Touch</text>
+              <text x="364" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">Windows PC</text>
+              <text x="364" y="195" text-anchor="middle" font-size="14" fill="#5a514c">AirPlay receiver</text>
+              <text x="364" y="213" text-anchor="middle" font-size="14" fill="#5a514c">+ IceScreen Touch</text>
             </g>
           </svg>
         </div>
@@ -124,7 +135,7 @@
         <ul>
           <li>A separate AirPlay receiver installed on your PC</li>
           <li>Zoom turned on under Settings → Accessibility on your iPhone or iPad</li>
-          <li>A PC Bluetooth adapter with Bluetooth LE peripheral support (checked during setup)</li>
+          <li>A PC Bluetooth adapter with Bluetooth LE peripheral support (checked during setup). Tested only with the built-in Intel Bluetooth of a Windows 11 PC; no retail USB adapter has been confirmed to work yet</li>
           <li>Your PC and iPhone or iPad on the same network (Wi-Fi or Ethernet on the PC)</li>
         </ul>
         <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.md">See setup steps in the User guide</a>
@@ -146,7 +157,7 @@
       </details>
       <details>
         <summary>Does the app send data to third parties?</summary>
-        <p>IceScreen Touch itself sends no data to the developer or other third parties. Windows verifies the Microsoft Store license. When you use the included MCP server with an AI agent, screenshots and recognized text are sent to your AI service. Check the privacy policy of your AirPlay receiver as well.</p>
+        <p>IceScreen Touch itself sends no data to the developer or other third parties. Windows verifies the Microsoft Store license. When you use our MCP server from GitHub with an AI agent, screenshots and recognized text are sent to your AI service. Check the privacy policy of your AirPlay receiver as well.</p>
       </details>
       <details>
         <summary>Does it work with Android or Mac?</summary>

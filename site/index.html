@@ -8,6 +8,17 @@
   <link rel="canonical" href="https://shinplaster.github.io/IceScreenTouch/">
   <link rel="alternate" hreflang="ja" href="https://shinplaster.github.io/IceScreenTouch/">
   <link rel="alternate" hreflang="en" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <link rel="alternate" hreflang="x-default" href="https://shinplaster.github.io/IceScreenTouch/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IceScreen Touch">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Windows PC から iPhone・iPad をマウスとキーボードで操作">
+  <meta property="og:description" content="Windows PC に映した iPhone・iPad の画面をクリックして操作。PC のキーボードで文字入力もできます。端末へのアプリ導入や脱獄は不要。別途必要な AirPlay 受信ソフトや Bluetooth の対応条件も確認できます。">
+  <meta property="og:url" content="https://shinplaster.github.io/IceScreenTouch/">
+  <meta property="og:image" content="https://shinplaster.github.io/IceScreenTouch/assets/screenshot-ja.png">
+  <meta property="og:image:width" content="1180">
+  <meta property="og:image:height" content="1240">
+  <meta property="og:image:alt" content="Windows に映した iPhone の画面と IceScreen Touch の「状態」タブ">
   <link rel="icon" href="./assets/icon-large.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -53,7 +64,7 @@
       <div>
         <h2>映像と操作の仕組み</h2>
         <div class="diagram">
-          <svg viewBox="0 0 440 230" role="img" aria-label="iPhone・iPad から Windows PC へ AirPlay で画面映像を送り、PC の受信ソフトと IceScreen Touch を通じて Bluetooth LE HID でタッチやキー入力を端末へ返す仕組みの図">
+          <svg viewBox="0 0 440 230" role="img" aria-label="iPhone・iPad から Windows PC の受信ソフトへ AirPlay で画面映像を送り、IceScreen Touch が Bluetooth LE HID でタッチやキー入力を端末へ返す仕組みの図">
             <rect x="1" y="1" width="438" height="228" rx="18" fill="#fffdf8" stroke="#bfe3d5" stroke-width="1.5"/>
             <g>
               <rect x="18" y="30" width="58" height="86" rx="9" fill="#d9f6ee" stroke="#302521" stroke-width="1.8"/>
@@ -71,12 +82,12 @@
               <circle cx="75" cy="83" r="3" fill="#99401c"/>
               <rect x="57" y="124" width="36" height="9" rx="4.5" fill="#e4f7ef"/>
               <rect x="65" y="138" width="20" height="2.6" rx="1.3" fill="#302521" opacity="0.45"/>
-              <text x="64" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#302521">iPhone・iPad</text>
-              <text x="64" y="196" text-anchor="middle" font-size="11.5" fill="#5a514c">アプリ不要</text>
+              <text x="64" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">iPhone・iPad</text>
+              <text x="64" y="196" text-anchor="middle" font-size="14" fill="#5a514c">アプリ不要</text>
             </g>
             <g>
               <rect x="129" y="43" width="152" height="28" rx="14" fill="#e4f7ef" stroke="#8fd4be" stroke-width="1.3"/>
-              <text x="205" y="61.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#005243">映像（AirPlay）</text>
+              <text x="205" y="61.5" text-anchor="middle" font-size="13" font-weight="700" fill="#005243">映像（AirPlay）</text>
               <circle cx="118" cy="84" r="3.2" fill="#006654"/>
               <line x1="118" y1="84" x2="287" y2="84" stroke="#006654" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M280 77.5 L291 84 L280 90.5" fill="none" stroke="#006654" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -84,7 +95,7 @@
               <line x1="291" y1="116" x2="122" y2="116" stroke="#99401c" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M129 109.5 L118 116 L129 122.5" fill="none" stroke="#99401c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="117" y="129" width="176" height="28" rx="14" fill="#ffedcf" stroke="#e5b873" stroke-width="1.3"/>
-              <text x="205" y="147.5" text-anchor="middle" font-size="12" font-weight="700" fill="#7d3213">入力（Bluetooth LE HID）</text>
+              <text x="205" y="147.5" text-anchor="middle" font-size="13" font-weight="700" fill="#7d3213">入力（Bluetooth LE HID）</text>
             </g>
             <g>
               <rect x="304" y="30" width="120" height="104" rx="10" fill="#ffffff" stroke="#302521" stroke-width="2.2"/>
@@ -110,9 +121,9 @@
               <rect x="381" y="88.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
               <circle cx="375" cy="100" r="2.2" fill="#006654"/>
               <rect x="381" y="98.7" width="24" height="2.6" rx="1.3" fill="#9bb5ab"/>
-              <text x="364" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#302521">Windows PC</text>
-              <text x="364" y="195" text-anchor="middle" font-size="11" fill="#5a514c">AirPlay 受信ソフト</text>
-              <text x="364" y="211" text-anchor="middle" font-size="11" fill="#5a514c">＋ IceScreen Touch</text>
+              <text x="364" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#302521">Windows PC</text>
+              <text x="364" y="195" text-anchor="middle" font-size="14" fill="#5a514c">AirPlay 受信ソフト</text>
+              <text x="364" y="213" text-anchor="middle" font-size="14" fill="#5a514c">＋ IceScreen Touch</text>
             </g>
           </svg>
         </div>
@@ -124,7 +135,7 @@
         <ul>
           <li>PC に AirPlay 受信ソフトを別途インストールすること</li>
           <li>iPhone・iPad の「設定 → アクセシビリティ → ズーム」をオンにすること</li>
-          <li>PC の Bluetooth アダプターが Bluetooth LE のペリフェラル（周辺機器）に対応していること（アプリで確認できます）</li>
+          <li>PC の Bluetooth アダプターが Bluetooth LE のペリフェラル（周辺機器）に対応していること（アプリで確認できます）。動作確認は Windows 11 PC の Intel 製内蔵 Bluetooth で行っており、動作確認済みの市販 USB アダプターはまだありません</li>
           <li>PC と iPhone・iPad を同じネットワークに接続すること（PC は Wi-Fi または有線 LAN）</li>
         </ul>
         <a href="https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md">ユーザーガイドで導入手順を見る</a>
@@ -146,7 +157,7 @@
       </details>
       <details>
         <summary>データは外部に送られますか？</summary>
-        <p>IceScreen Touch 自体は、開発者や第三者にデータを送りません。Microsoft Store のライセンス確認は Windows が行います。なお、付属の MCP サーバーを AI エージェントで使う場合は、スクリーンショットや読み取った文字が利用中の AI サービスに送られます。AirPlay 受信ソフトにおけるデータの扱いは、各提供元のプライバシーポリシーなどをご確認ください。</p>
+        <p>IceScreen Touch 自体は、開発者や第三者にデータを送りません。Microsoft Store のライセンス確認は Windows が行います。なお、GitHub で公開している MCP サーバーを AI エージェントで使う場合は、スクリーンショットや読み取った文字が利用中の AI サービスに送られます。AirPlay 受信ソフトにおけるデータの扱いは、各提供元のプライバシーポリシーなどをご確認ください。</p>
       </details>
       <details>
         <summary>Android や Mac に対応していますか？</summary>
