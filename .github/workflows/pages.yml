@@ -2,7 +2,9 @@
 # binaries are shipped through the Microsoft Store only (see ci.yml).
 #
 # Manual only, and only from main: a merge or a push never publishes anything. Before the first run, set
-# Settings > Pages > Build and deployment > Source to "GitHub Actions".
+# Settings > Pages > Build and deployment > Source to "GitHub Actions", and check that the github-pages environment
+# (Settings > Environments) allows deployments from main only: that rule is the real guard, because another branch
+# could change the "if" below.
 name: Publish project pages
 
 on:
