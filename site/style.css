@@ -60,16 +60,8 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.025em; }
 h3 { font-size: 1.28rem; }
 h3 span { margin-right: .4rem; font-size: .9rem; }
 .setup, .trial { background: #e4f7ef; border-radius: 2rem; padding: clamp(1.4rem, 4vw, 3.5rem); }
-.diagram {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  text-align: center;
-  gap: .5rem;
-  margin: 2rem 0;
-  font-size: .9rem;
-}
-.diagram span { display: block; font-size: 2rem; line-height: 1; color: #006654; }
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; width: 100%; max-width: 480px; height: auto; }
 ul { padding-left: 1.3rem; }
 li { margin-bottom: .6rem; }
 .faq { max-width: 800px; margin: auto; }
