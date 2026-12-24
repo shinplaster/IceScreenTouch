@@ -11,11 +11,22 @@ IceScreen Touch lets you control an iPhone from its mirrored screen on a Windows
 | Item | Requirement |
 |---|---|
 | PC | Windows 10 (version 2004 or later) or Windows 11, 64-bit |
-| Bluetooth | An adapter that can act as a BLE peripheral (the accessory role). The setup steps in IceScreen Touch's Status tab tell you whether yours can |
+| Bluetooth | An adapter that can act as a BLE peripheral (the accessory role). You can check yours before you buy (see [Checking your PC's Bluetooth](#checking-your-pcs-bluetooth)) |
 | iPhone / iPad | Tested with an iPhone (iOS 26) and an iPad Air (iPadOS 18). Connect it to the same network (Wi-Fi) as the PC |
 | AirPlay receiver | A program that receives AirPlay and shows it on the PC. Tested: 5KPlayer, AirServer, LonelyScreen, Reflector 4 and UxPlay (how to get each one: [Installing an AirPlay receiver](#installing-an-airplay-receiver)). Another receiver can be followed by its process name, but it is not tested or supported yet. Run only one receiver at a time: with several running, an entry can be missing from the iPhone's list or the iPhone may end up in another one |
 
 Nothing else needs to be installed, not even .NET.
+
+### Checking your PC's Bluetooth
+
+Before you buy IceScreen Touch, or another Bluetooth adapter, you can check in two places:
+
+- **The Status tab of IceScreen Touch** (it shows the same during the trial): if step 1 "Bluetooth adapter" of the setup steps has a green dot and says "Ready (it can act as a BLE peripheral)", the adapter has the support. If it has a red dot and says "This PC's Bluetooth cannot act as a BLE peripheral (the accessory role)", IceScreen Touch does not work with the Bluetooth you have now. If it is green, go on to try pairing with the iPhone and touches during the trial.
+- **Device Manager in Windows** (you can look before you install IceScreen Touch): under "Bluetooth", open the properties of the PC's Bluetooth adapter. On the "Details" tab, choose "Bluetooth radio supports Low Energy Peripheral Role" in the "Property" list. If the adapter has the support, the value is `<true>` (as shown in Windows 11).
+
+Pairing and touches have been tested only with the built-in Intel Bluetooth of a Windows 11 PC. **No USB adapter on the market has been confirmed to work.** A version such as "Bluetooth 5.0" does not by itself tell you whether an adapter can act as a peripheral.
+
+To try a USB adapter, first disable the built-in Bluetooth in Device Manager (a mouse or keyboard connected through the built-in Bluetooth stops working). IceScreen Touch uses the default Bluetooth adapter of Windows and has no setting to choose another. Then press **Restart** in the **Status** tab to check step 1 again.
 
 ## Installing
 
@@ -184,7 +195,7 @@ With a test page opened in Safari on the iPhone, IceScreen Touch can measure the
 
 | Problem | What to check |
 |---|---|
-| "Bluetooth adapter" is red | The adapter cannot act as a BLE peripheral. A USB adapter that can is needed |
+| "Bluetooth adapter" is red | If it says "cannot act as a BLE peripheral (the accessory role)", IceScreen Touch does not work with the Bluetooth you have now. Adding a USB adapter does not necessarily make it work: before you buy one, see [Checking your PC's Bluetooth](#checking-your-pcs-bluetooth). If it says "Could not publish the HID service", quit any other IceScreen Touch that is running, then press **Restart** |
 | The PC does not appear in the iPhone's Bluetooth list | Is IceScreen Touch running? Is another program that publishes a BLE HID service (an older IceScreen Touch, for example) running? |
 | The iPhone does not respond to clicks | On the iPhone, is Settings > Accessibility > Zoom turned on? Does step 2 "Connect the iPhone (Bluetooth)" in the **Status** tab have a green dot? |
 | Touches land in the wrong place | If the receiver puts margins around the picture, turn on "Find the picture inside the window" in the **Settings** tab. Check "Screen of the mirrored device" there as well |
