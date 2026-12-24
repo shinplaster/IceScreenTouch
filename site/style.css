@@ -47,6 +47,7 @@ em { color: #00735b; font-style: normal; }
   text-align: center;
 }
 .store:hover { background: #004b3c; color: white; }
+.nowrap { white-space: nowrap; }
 figure {
   margin: 0;
   background: linear-gradient(140deg, #a6efd8, #d9f6ee 70%, #ffdda3);
