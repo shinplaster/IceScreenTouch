@@ -84,7 +84,7 @@
   <data name="HintStopped" xml:space="preserve"><value>停止中です。「開始」を押してください。</value></data>
   <data name="HintSuspended" xml:space="preserve"><value>「検証」タブで計測しています。終わるまでミラー画面の操作は iPhone に届きません。</value></data>
   <data name="HintBleStarting" xml:space="preserve"><value>Bluetooth を準備しています…</value></data>
-  <data name="HintBleUnsupported" xml:space="preserve"><value>この PC の Bluetooth アダプタは BLE ペリフェラルとして動けません。対応するアダプタが必要です。</value></data>
+  <data name="HintBleUnsupported" xml:space="preserve"><value>この PC の Bluetooth アダプタは BLE ペリフェラルとして動けません。買い足す前にユーザーガイドを見てください。</value></data>
   <data name="HintBleError" xml:space="preserve"><value>Bluetooth の HID サービスを公開できませんでした。PoC や IceScreenTouch.Probe / Bridge が動いていれば終了してから「再起動」を押してください。</value></data>
   <data name="HintUxPlayNotFound" xml:space="preserve"><value>uxplay.exe が見つかりません。下の一覧から受信ソフトを選ぶか、「設定」タブで場所を指定してください。</value></data>
   <data name="FormatHintProcessNotRunning" xml:space="preserve"><value>{0} が動いていません。受信ソフトを起動してください（下の一覧から起動できます）。</value></data>
@@ -113,7 +113,7 @@
   <data name="StepStopped" xml:space="preserve"><value>停止中です。</value></data>
   <data name="StepAdapter" xml:space="preserve"><value>Bluetooth アダプタ</value></data>
   <data name="StepAdapterOk" xml:space="preserve"><value>使えます（BLE のペリフェラルになれます）</value></data>
-  <data name="FormatStepAdapterUnsupported" xml:space="preserve"><value>この PC の Bluetooth は BLE のペリフェラル（周辺機器の役）になれません。対応する Bluetooth アダプタ（USB など）が必要です。（{0}）</value></data>
+  <data name="FormatStepAdapterUnsupported" xml:space="preserve"><value>この PC の Bluetooth は BLE のペリフェラル（周辺機器の役）になれません。アダプタを買い足す前に、ユーザーガイドの「PC の Bluetooth を確かめる」を見てください。（{0}）</value></data>
   <data name="FormatStepAdapterError" xml:space="preserve"><value>HID サービスを公開できませんでした（{0}）。ほかに IceScreen Touch や PoC が動いていれば終了してから「再起動」を押してください。</value></data>
   <data name="StepAdapterDryRun" xml:space="preserve"><value>テスト用の設定（Bluetooth を使わない）になっています。「設定」タブで外してください。</value></data>
   <data name="StepAdapterStopped" xml:space="preserve"><value>停止中です。「開始」を押してください。</value></data>
