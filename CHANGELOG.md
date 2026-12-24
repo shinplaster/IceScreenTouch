@@ -22,6 +22,13 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Bluetooth that cannot be used**: when the PC's Bluetooth cannot act as a BLE peripheral, the Status tab no longer says
+  that another adapter (USB or other) is needed. It points to "Checking your PC's Bluetooth" in the user guide instead: no
+  USB adapter has been confirmed to work. The Japanese texts also say in simpler words that the PC's Bluetooth does not
+  support the peripheral role.
+
 ## [0.5.0] - 2026-11-25
 
 ### Added
