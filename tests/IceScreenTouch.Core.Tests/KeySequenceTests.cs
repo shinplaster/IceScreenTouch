@@ -91,7 +91,7 @@ public class KeySequenceTests
         var device = await RelayAsync(new SlowDevice(), Down(69, 0x08), Sequence(222, AcuteA), Up(69), Down(66, 0x05), Up(66));
 
         Assert.Equal(["00:08", "-", .. AcuteAReports, "00:05", "-"], device.Delivered);
-        Assert.Equal(["[keys] 1 key(s) held", "[keys] 2 key press(es) as one", "[keys] 1 key(s) held", "[keys] released"], device.Lines);
+        Assert.Equal(["[keys] 1 key(s) held", "[keys] 1 key(s) held", "[keys] released", "[keys] 1 key(s) held", "[keys] released"], device.Lines);
     }
 
     [Fact]
@@ -161,13 +161,23 @@ public class KeySequenceTests
         await interrupted.Task.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.Empty(device.Delivered); // held back while the API has the input
         time.Advance(TimeSpan.FromMinutes(1));
+        var givenBack = time.GetUtcNow();
         await lease.DisposeAsync();
         input.Writer.TryComplete();
-        await time.Drive(new ValueTask(run));
+
+        // The relay goes on from the lease on another thread: the clock moves in step with real time, so it cannot run ahead.
+        var patience = System.Diagnostics.Stopwatch.StartNew();
+        while (!run.IsCompleted && patience.Elapsed < TimeSpan.FromSeconds(30))
+        {
+            time.AdvanceInline(TimeSpan.FromMilliseconds(5));
+            await Task.Delay(1);
+        }
+
+        await run.WaitAsync(TimeSpan.FromSeconds(1));
 
         Assert.Equal(AcuteAReports, device.Delivered);
         Assert.False(arbiter.UserInputActive);
-        Assert.True(arbiter.LastUserInput > time.GetUtcNow() - TimeSpan.FromSeconds(5)); // stamped at its end
+        Assert.True(arbiter.LastUserInput > givenBack); // stamped at its end
     }
 
     [Fact]
@@ -302,7 +312,8 @@ public class KeySequenceTests
         Assert.False(await device.Time.Drive(device.SendKeyboardSequenceAsync(Reports(AcuteA), CancellationToken.None)));
 
         Assert.Equal(expected, device.LastResult);
-        Assert.Equal(lost - 1, device.Delivered.Count);
+        Assert.Equal([.. AcuteAReports.Take(lost - 1), "-"], device.Delivered); // nothing after it but the release
+        Assert.Equal(["release"], device.Endings);
     }
 
     [Theory]
@@ -314,7 +325,37 @@ public class KeySequenceTests
         Assert.False(await device.Time.Drive(device.SendKeyboardSequenceAsync(Reports(AcuteA), CancellationToken.None)));
 
         Assert.Equal(expected, device.LastResult);
-        Assert.Equal(reports, device.Delivered.Count);
+        Assert.Equal(["release"], device.Endings);
+        Assert.Equal(reports, device.Started.Count - 1); // only the release (the peripheral has nobody to send it to)
+    }
+
+    [Fact]
+    public async Task EverySequenceEndsWithExactlyOneEnding()
+    {
+        var delivered = new SlowDevice();
+        Assert.True(await delivered.Time.Drive(delivered.SendKeyboardSequenceAsync(Reports(AcuteA), CancellationToken.None)));
+        Assert.Equal(["end"], delivered.Endings);
+
+        var slow = new SlowDevice { Takes = TimeSpan.FromSeconds(2) };
+        Assert.False(await slow.Time.Drive(slow.SendKeyboardSequenceAsync(Reports(AcuteA), CancellationToken.None)));
+        Assert.Equal(["release"], slow.Endings);
+
+        using var stop = new CancellationTokenSource();
+        var cancelled = new SlowDevice { OnDelivered = _ => stop.Cancel() };
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => cancelled.Time.Drive(cancelled.SendKeyboardSequenceAsync(Reports(AcuteA), stop.Token)));
+        Assert.Equal(["release"], cancelled.Endings);
+
+        var endings = new List<string>();
+        await Assert.ThrowsAsync<ObjectDisposedException>(() => OrderedReportSend.RunToReleaseAsync(
+            Reports(AcuteA),
+            (_, _) => throw new ObjectDisposedException("device"),
+            () => throw new InvalidOperationException("not delivered"),
+            () =>
+            {
+                endings.Add("release");
+                return Task.CompletedTask;
+            }));
+        Assert.Equal(["release"], endings);
     }
 
     /// <summary>
@@ -352,6 +393,9 @@ public class KeySequenceTests
 
         public OrderedSendResult? LastResult { get; private set; }
 
+        /// <summary>How each sequence ended: "end" (all delivered) or "release" (cut short, the keys are released).</summary>
+        public List<string> Endings { get; } = [];
+
         public async ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken)
         {
             var report = new KeyboardReport(modifiers, keys.ToArray());
@@ -374,7 +418,7 @@ public class KeySequenceTests
                 throw new InvalidOperationException("no sequences here");
             }
 
-            LastResult = await OrderedReportSend.RunAsync(
+            LastResult = await OrderedReportSend.RunToReleaseAsync(
                 reports,
                 (report, _) =>
                 {
@@ -391,6 +435,16 @@ public class KeySequenceTests
                     var sent = NotifyAsync(report);
                     _pending = sent;
                     return ValueTask.FromResult(OrderedStep.Started(sent));
+                },
+                () =>
+                {
+                    Endings.Add("end");
+                    return Task.CompletedTask;
+                },
+                async () =>
+                {
+                    Endings.Add("release");
+                    await SendKeyboardAsync(0, ReadOnlyMemory<byte>.Empty, CancellationToken.None).ConfigureAwait(false);
                 },
                 Time,
                 cancellationToken).ConfigureAwait(false);

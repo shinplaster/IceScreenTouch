@@ -222,7 +222,9 @@ public sealed class KeyboardRelay
                         var reports = ApplySequence(e);
                         if (sink.HasKeyboard)
                         {
-                            log?.Invoke($"[keys] {e.Presses!.Count} key press(es) as one");
+                            // The same lines as for any other key: the log does not tell which characters take two presses.
+                            log?.Invoke("[keys] 1 key(s) held");
+                            log?.Invoke($"[keys] {KeyboardReport.Released.Redacted()}");
                             try
                             {
                                 _ = await sink.SendReleasedAfterwardsAsync(reports, cancellationToken).ConfigureAwait(false);

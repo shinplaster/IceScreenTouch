@@ -201,6 +201,34 @@ public class KeyboardForwarderLanguageTests
         Assert.Equal("00:0F [04:0F]", Sent());
     }
 
+    [Fact]
+    public void AltGrCharactersThatShareAKeyOnAUsDeviceArriveBoth()
+    {
+        // "[{" with AltGr+8 and AltGr+7, overlapping: both are the [ key on US, once with Shift.
+        var f = Create(German, HidKeyboardLayout.Us);
+        f.OnKey(VirtualKeys.LeftControl, 0x21D, true);
+        f.OnKey(VirtualKeys.RightMenu, 0, true);
+        Assert.True(f.OnKey('8', 0, true));
+        Assert.True(f.OnKey('7', 0, true));
+        Assert.True(f.OnKey('8', 0, false));
+        Assert.True(f.OnKey('7', 0, false));
+
+        Assert.Equal("00:2F [02:2F]", Sent());
+    }
+
+    [Fact]
+    public void PlainKeysThatShareAKeyOnAUsDeviceAreSentAsBefore()
+    {
+        // 2 and @ are two keys on a Japanese PC and one on US: what an overlap sends has not changed.
+        var f = Create(Japanese, HidKeyboardLayout.Us);
+        Assert.True(f.OnKey('2', 0, true));
+        Assert.True(f.OnKey(Oem3, 0, true));
+        Assert.True(f.OnKey('2', 0, false));
+        Assert.True(f.OnKey(Oem3, 0, false));
+
+        Assert.Equal("00:1F 02:1F", Sent());
+    }
+
     // ---- dead keys ----
 
     public static TheoryData<string, HidKeyboardLayout, string, string> DeadKeyRows => new()

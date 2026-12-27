@@ -170,7 +170,7 @@ public sealed class KeyboardForwarder
             // there: everything else with Alt stays with Windows.
             return Forwarding && IsDown(VirtualKeys.RightMenu) && IsDown(VirtualKeys.Control)
                 && _toChar(vk, scanCode, shift, altGr: true) is { } level && !IsBlank(level.Symbol)
-                && TypeCharacter(vk, level, dead);
+                && TypeCharacter(vk, level, dead, altGr: true);
         }
 
         if (vk == VirtualKeys.Home || (vk == VirtualKeys.R && IsDown(VirtualKeys.Control)))
@@ -196,7 +196,7 @@ public sealed class KeyboardForwarder
                     _swallowed.Add(vk); // takes the dead key back, as on Windows; nothing was typed yet
                     return true;
                 case VirtualKeys.Space when Presses(symbol) is { Count: > 0 } alone:
-                    Send(vk, alone);
+                    Send(vk, alone, again: true);
                     return true;
             }
         }
@@ -224,7 +224,7 @@ public sealed class KeyboardForwarder
             return false;
         }
 
-        return control ? SendWithCommand(vk, typed) : TypeCharacter(vk, typed, dead);
+        return control ? SendWithCommand(vk, typed) : TypeCharacter(vk, typed, dead, altGr: false);
     }
 
     /// <summary>
@@ -262,7 +262,7 @@ public sealed class KeyboardForwarder
 
     // A character or a dead key of the PC's layout, after the dead key that was waiting (or null). Returns whether the key
     // was taken.
-    private bool TypeCharacter(int vk, PcCharacter typed, char? waiting)
+    private bool TypeCharacter(int vk, PcCharacter typed, char? waiting, bool altGr)
     {
         if (typed.Dead)
         {
@@ -274,7 +274,7 @@ public sealed class KeyboardForwarder
 
             // The new one waits; the one before stands alone.
             _deadKey = typed.Symbol;
-            Send(vk, waiting is { } before ? Presses(before) : []);
+            Send(vk, waiting is { } before ? Presses(before) : [], again: true);
             return true;
         }
 
@@ -298,15 +298,19 @@ public sealed class KeyboardForwarder
             return false; // no key for it on the device
         }
 
-        Send(vk, presses);
+        Send(vk, presses, again: altGr || waiting is not null);
         return true;
     }
 
     // Sends the presses of one key of the PC. One press is held down as long as the key is; more go out as one unit, and
     // the key is only remembered so that its repeats and its release are swallowed. No press: just that.
-    private void Send(int vk, IReadOnlyList<HidKey> presses)
+    //
+    // Two keys of the PC may be the same key on the device: l and AltGr+Q (@) on German, AltGr+8 and AltGr+7 ([ and {) on
+    // US. Typed quickly they overlap, and the device sees no new press of a key that is down: a unit releases it first.
+    // With again false (a plain key), a US or JIS device gets what it always got.
+    private void Send(int vk, IReadOnlyList<HidKey> presses, bool again = false)
     {
-        if (presses.Count == 1 && !IsHeldByAnotherKey(presses[0]))
+        if (presses.Count == 1 && !((again || DeviceLayout is not (HidKeyboardLayout.Us or HidKeyboardLayout.Jis)) && IsHeldByAnotherKey(presses[0])))
         {
             var e = new KeyboardInputEvent(vk, true, presses[0], KeyRole.Character);
             _forwarded[vk] = e;
@@ -321,10 +325,7 @@ public sealed class KeyboardForwarder
         }
     }
 
-    // On the language layouts, two keys of the PC may be the same key on the device (l and AltGr+Q = @ on German: typing
-    // "l@" quickly overlaps them). The device would see no new press while it is held: a unit releases it first.
-    private bool IsHeldByAnotherKey(HidKey key) =>
-        DeviceLayout is not (HidKeyboardLayout.Us or HidKeyboardLayout.Jis) && _forwarded.Values.Any(e => e.Key.Usage == key.Usage);
+    private bool IsHeldByAnotherKey(HidKey key) => _forwarded.Values.Any(e => e.Key.Usage == key.Usage);
 
     private IReadOnlyList<HidKey> Presses(char c) =>
         !HidKeyboard.TryMapPresses(c, DeviceLayout, out var first, out var second) ? []

@@ -131,4 +131,40 @@ public static class OrderedReportSend
 
         return OrderedSendResult.Sent;
     }
+
+    /// <summary>
+    /// <see cref="RunAsync"/>, and then exactly one of the two endings, so no key stays down on the device and nothing goes
+    /// on waiting for the end of the sequence, however it ended.
+    /// </summary>
+    /// <param name="reports">The reports; the last one has every key up.</param>
+    /// <param name="start">See <see cref="RunAsync"/>.</param>
+    /// <param name="end">Everything was delivered.</param>
+    /// <param name="release">
+    /// It was cut short, cancelled or failed: releases the keys. Also when nobody was there from the start: a key held before
+    /// the sequence is let go by its first report, which nobody got.
+    /// </param>
+    /// <param name="time">The clock; <see cref="TimeProvider.System"/> when null.</param>
+    /// <param name="cancellationToken">Stops the send.</param>
+    public static async Task<OrderedSendResult> RunToReleaseAsync(
+        IReadOnlyList<KeyboardReport> reports,
+        Func<KeyboardReport, CancellationToken, ValueTask<OrderedStep>> start,
+        Func<Task> end,
+        Func<Task> release,
+        TimeProvider? time = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(end);
+        ArgumentNullException.ThrowIfNull(release);
+        OrderedSendResult? result = null;
+        try
+        {
+            result = await RunAsync(reports, start, time, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            await (result == OrderedSendResult.Sent ? end() : release()).ConfigureAwait(false);
+        }
+
+        return result.Value;
+    }
 }

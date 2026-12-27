@@ -194,33 +194,25 @@ public sealed class HidPeripheral : ITouchSink, IHomeButtonSink, IKeyboardSink, 
             throw new InvalidOperationException("the report map has no keyboard");
         }
 
-        OrderedSendResult? result = null;
-        try
-        {
-            HashSet<string>? receivers = null; // the devices that got the first report
-            result = await OrderedReportSend.RunAsync(
-                reports,
-                async (report, ct) =>
+        HashSet<string>? receivers = null; // the devices that got the first report
+        var result = await OrderedReportSend.RunToReleaseAsync(
+            reports,
+            async (report, ct) =>
+            {
+                var (step, ids) = await StartOrderedAsync(report, receivers, ct).ConfigureAwait(false);
+                receivers ??= ids;
+                return step;
+            },
+            EndOrderedAsync,
+            // A key left down repeats on the device, and the active report keeps the target.
+            async () =>
+            {
+                if (!_disposed)
                 {
-                    var (step, ids) = await StartOrderedAsync(report, receivers, ct).ConfigureAwait(false);
-                    receivers ??= ids;
-                    return step;
-                },
-                cancellationToken: cancellationToken).ConfigureAwait(false);
-            if (result == OrderedSendResult.Sent)
-            {
-                await EndOrderedAsync().ConfigureAwait(false);
-            }
-        }
-        finally
-        {
-            // Whatever cut it short: a key left down repeats on the device, and the active report keeps the target.
-            if (result is not (OrderedSendResult.Sent or OrderedSendResult.NoReceiver) && !_disposed)
-            {
-                await ReleaseSend.RunAsync(ct => SendKeyboardAsync(0, ReadOnlyMemory<byte>.Empty, ct), cancellationToken).ConfigureAwait(false);
-            }
-        }
-
+                    await ReleaseSend.RunAsync(ct => SendKeyboardAsync(0, ReadOnlyMemory<byte>.Empty, ct), cancellationToken).ConfigureAwait(false);
+                }
+            },
+            cancellationToken: cancellationToken).ConfigureAwait(false);
         if (result is not (OrderedSendResult.Sent or OrderedSendResult.NoReceiver))
         {
             _log($"note: a character that takes several key presses was cut short ({result}); an accent may be left waiting on the device");

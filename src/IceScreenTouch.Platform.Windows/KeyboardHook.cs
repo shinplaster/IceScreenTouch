@@ -37,9 +37,6 @@ public sealed class KeyboardHook : IDisposable
 
     private delegate void WinEventProc(nint watch, uint eventId, nint window, int objectId, int childId, uint thread, uint time);
 
-    /// <summary>Another window came to the front (raised on the hook thread; for the tests).</summary>
-    internal event Action? ForegroundChanged;
-
     /// <summary>The forwarder the hook feeds.</summary>
     public KeyboardForwarder Forwarder => _forwarder;
 
@@ -137,11 +134,8 @@ public sealed class KeyboardHook : IDisposable
         }
     }
 
-    private void OnForegroundChanged(nint watch, uint eventId, nint window, int objectId, int childId, uint thread, uint time)
-    {
+    private void OnForegroundChanged(nint watch, uint eventId, nint window, int objectId, int childId, uint thread, uint time) =>
         _forwarder.DropPendingDeadKey();
-        ForegroundChanged?.Invoke();
-    }
 
     private nint Callback(int code, nint wParam, nint lParam)
     {
