@@ -16,6 +16,8 @@ internal static partial class NativeMethods
     internal const uint WmSysKeyUp = 0x0105;
     internal const uint LlkhfExtended = 0x01;
     internal const uint ToUnicodeNoStateChange = 0x04;
+    internal const uint EventSystemForeground = 0x0003;
+    internal const uint WinEventOutOfContext = 0x0000;
     internal const int VkHome = 0x24;
     internal const uint WmLButtonDown = 0x0201;
     internal const uint WmLButtonUp = 0x0202;
@@ -287,6 +289,13 @@ internal static partial class NativeMethods
 
     [LibraryImport("user32.dll")]
     internal static partial nint GetKeyboardLayout(uint threadId);
+
+    [LibraryImport("user32.dll")]
+    internal static partial nint SetWinEventHook(uint eventMin, uint eventMax, nint module, nint proc, uint processId, uint threadId, uint flags);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool UnhookWinEvent(nint hook);
 
     [LibraryImport("user32.dll")]
     internal static unsafe partial int ToUnicodeEx(uint virtualKey, uint scanCode, byte* keyState, char* buffer, int bufferSize, uint flags, nint layout);

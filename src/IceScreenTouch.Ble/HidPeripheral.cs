@@ -180,6 +180,161 @@ public sealed class HidPeripheral : ITouchSink, IHomeButtonSink, IKeyboardSink, 
         await NotifyAsync(HidConstants.KeyboardReportId, payload, neutral, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <inheritdoc/>
+    /// <remarks>
+    /// Each report waits until the device has the one before (<see cref="OrderedReportSend"/>), while the reports of the
+    /// other IDs go on. The input target cannot change in the middle. When it is cut short, the keys are released here and
+    /// the log says so (not which keys).
+    /// </remarks>
+    public async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(reports);
+        if (!Keyboard)
+        {
+            throw new InvalidOperationException("the report map has no keyboard");
+        }
+
+        OrderedSendResult? result = null;
+        try
+        {
+            HashSet<string>? receivers = null; // the devices that got the first report
+            result = await OrderedReportSend.RunAsync(
+                reports,
+                async (report, ct) =>
+                {
+                    var (step, ids) = await StartOrderedAsync(report, receivers, ct).ConfigureAwait(false);
+                    receivers ??= ids;
+                    return step;
+                },
+                cancellationToken: cancellationToken).ConfigureAwait(false);
+            if (result == OrderedSendResult.Sent)
+            {
+                await EndOrderedAsync().ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            // Whatever cut it short: a key left down repeats on the device, and the active report keeps the target.
+            if (result is not (OrderedSendResult.Sent or OrderedSendResult.NoReceiver) && !_disposed)
+            {
+                await ReleaseSend.RunAsync(ct => SendKeyboardAsync(0, ReadOnlyMemory<byte>.Empty, ct), cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        if (result is not (OrderedSendResult.Sent or OrderedSendResult.NoReceiver))
+        {
+            _log($"note: a character that takes several key presses was cut short ({result}); an accent may be left waiting on the device");
+        }
+
+        return result == OrderedSendResult.Sent;
+    }
+
+    // One report of a sequence, to the devices in receivers (null = the first report: whoever gets the reports now).
+    // Nothing is skipped or replaced here: while a device is busy, the caller waits and asks again.
+    private async ValueTask<(OrderedStep Step, HashSet<string>? Receivers)> StartOrderedAsync(KeyboardReport report, HashSet<string>? receivers, CancellationToken cancellationToken)
+    {
+        const byte Id = HidConstants.KeyboardReportId;
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        await _sendLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_targeted)
+            {
+                TakeNewTarget(); // does nothing once the first report went out (it counts as active until the end)
+            }
+
+            var ch = _reports[Id];
+            var clients = PairedClients(ch);
+            clients = receivers is not null
+                ? [.. clients.Where(c => receivers.Contains(c.Session.DeviceId.Id))]
+                : _targeted ? [.. clients.Where(c => c.Session.DeviceId.Id == _target)] : clients;
+            if (clients.Count == 0 || clients.Count < receivers?.Count)
+            {
+                if (receivers is null)
+                {
+                    Interlocked.Increment(ref _skipped);
+                }
+
+                return (OrderedStep.Gone, null);
+            }
+
+            foreach (var client in clients)
+            {
+                var state = ClientStateFor(Id, client);
+                if (state.Pending is { IsCompleted: false } pending)
+                {
+                    return (OrderedStep.Busy(pending), null);
+                }
+
+                if (state.Missed && _queued.GetValueOrDefault(Id) is { } latest)
+                {
+                    // An ordinary report skipped while the device was busy goes first (what OnNotified is about to do).
+                    return (OrderedStep.Busy(StartNext(ch, Id, client, state, latest)), null);
+                }
+            }
+
+            var payload = HidReports.EncodeKeyboard(report.Modifiers, [.. report.Keys]);
+            _lastKeyboard = payload;
+            _queued[Id] = payload;
+            _activeReports.Add(Id); // also for a release in the middle: no other target may take over before the end
+            Interlocked.Increment(ref _sent);
+            var started = new List<Task<GattClientNotificationResult>>();
+            foreach (var client in clients)
+            {
+                started.Add(StartNotify(ch, Id, client, ClientStateFor(Id, client), payload, retry: false));
+            }
+
+            return (OrderedStep.Started(DeliveredAsync(started)), [.. clients.Select(c => c.Session.DeviceId.Id)]);
+        }
+        catch (Exception ex) when (ex is COMException or InvalidOperationException and not ObjectDisposedException)
+        {
+            // The device is going away (see NotifyAsync).
+            Interlocked.Increment(ref _failed);
+            _log($"notify (key sequence): {ex.Message}");
+            return (OrderedStep.Started(Task.FromResult(false)), null);
+        }
+        finally
+        {
+            _sendLock.Release();
+        }
+
+        static async Task<bool> DeliveredAsync(List<Task<GattClientNotificationResult>> notifications)
+        {
+            try
+            {
+                return (await Task.WhenAll(notifications).ConfigureAwait(false)).All(r => r.Status == GattCommunicationStatus.Success);
+            }
+            catch (Exception ex) when (ex is COMException or InvalidOperationException or OperationCanceledException)
+            {
+                return false; // counted by OnNotified
+            }
+        }
+    }
+
+    // The sequence is over with every key up: another target may take over again.
+    private async Task EndOrderedAsync()
+    {
+        try
+        {
+            await _sendLock.WaitAsync().ConfigureAwait(false);
+        }
+        catch (ObjectDisposedException)
+        {
+            return;
+        }
+
+        try
+        {
+            _activeReports.Remove(HidConstants.KeyboardReportId);
+        }
+        finally
+        {
+            _sendLock.Release();
+        }
+    }
+
     /// <summary>Presses and releases one key (<see cref="KeyboardTyping.PressAsync"/>).</summary>
     public ValueTask PressKeyAsync(HidKey key, TimeSpan? hold = null, CancellationToken cancellationToken = default) =>
         this.PressAsync(key, hold, cancellationToken: cancellationToken);
@@ -750,7 +905,7 @@ public sealed class HidPeripheral : ITouchSink, IHomeButtonSink, IKeyboardSink, 
     }
 
     // Called with the send lock held.
-    private Task<GattClientNotificationResult> StartNotify(GattLocalCharacteristic ch, byte reportId, GattSubscribedClient client, ClientState state, byte[] payload)
+    private Task<GattClientNotificationResult> StartNotify(GattLocalCharacteristic ch, byte reportId, GattSubscribedClient client, ClientState state, byte[] payload, bool retry = true)
     {
         state.Missed = false;
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -759,19 +914,20 @@ public sealed class HidPeripheral : ITouchSink, IHomeButtonSink, IKeyboardSink, 
         // Synchronously, before the sender's own await resumes (it was registered first): a failure must set Missed
         // before the next report's TakeNewTarget can switch away from this device and leave its lift unsent.
         // OnNotified is quick (the resend itself runs on the thread pool).
-        _ = task.ContinueWith(t => OnNotified(t, ch, reportId, client, state, started), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+        _ = task.ContinueWith(t => OnNotified(t, ch, reportId, client, state, started, retry), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
         return task;
     }
 
-    private void OnNotified(Task<GattClientNotificationResult> task, GattLocalCharacteristic ch, byte reportId, GattSubscribedClient client, ClientState state, long started)
+    private void OnNotified(Task<GattClientNotificationResult> task, GattLocalCharacteristic ch, byte reportId, GattSubscribedClient client, ClientState state, long started, bool retry)
     {
         if (!task.IsCompletedSuccessfully || task.Result.Status != GattCommunicationStatus.Success)
         {
             Interlocked.Increment(ref _failed);
 
             // The lost report may have been a lift or a key release: resend the latest one, once (a device that is
-            // gone keeps failing, and must not be retried for ever).
-            if (state.Retries < MaxRetries)
+            // gone keeps failing, and must not be retried for ever). Not a report of a key sequence: its sender stops and
+            // releases the keys, and a key pressed again after that would type a stray character.
+            if (retry && state.Retries < MaxRetries)
             {
                 state.Retries++;
                 state.Missed = true;

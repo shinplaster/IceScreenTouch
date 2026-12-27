@@ -231,6 +231,51 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.DoesNotContain("keyboardLayout", File.ReadAllText(path), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("us", HidKeyboardLayout.Us)]
+    [InlineData("de", HidKeyboardLayout.German)]
+    [InlineData("es", HidKeyboardLayout.SpanishSpain)]
+    [InlineData("es-mx", HidKeyboardLayout.SpanishMexico)]
+    public void TheDeviceKeyboardIsSavedByItsId(string id, HidKeyboardLayout layout)
+    {
+        var store = new SettingsStore(_dir.File("settings.json"));
+        store.Save(new AppSettings { DeviceKeyboard = id });
+
+        Assert.Contains($"\"deviceKeyboard\": \"{id}\"", File.ReadAllText(store.Path), StringComparison.Ordinal);
+        var loaded = store.Load(out var problem);
+        Assert.Null(problem);
+        Assert.Equal(id, loaded.DeviceKeyboard);
+        Assert.Equal(layout, loaded.DeviceKeyboardLayout);
+    }
+
+    [Theory]
+    [InlineData("""{"version":2}""", "us")]
+    [InlineData("""{"version":2,"deviceKeyboard":null}""", "us")]
+    [InlineData("""{"version":2,"deviceKeyboard":"fr"}""", "us")]
+    [InlineData("""{"version":2,"deviceKeyboard":" DE "}""", "de")]
+    [InlineData("""{"version":2,"keyboardLayout":"Jis"}""", "us")]
+    public void AnUnknownDeviceKeyboardIsUs(string json, string expected)
+    {
+        var path = _dir.File("settings.json");
+        File.WriteAllText(path, json);
+
+        var loaded = new SettingsStore(path).Load(out var problem);
+
+        Assert.Null(problem);
+        Assert.Equal(expected, loaded.DeviceKeyboard);
+        Assert.Equal(AppSettings.CurrentVersion, loaded.Version);
+    }
+
+    [Fact]
+    public void TheDeviceKeyboardChoicesAreDistinctAndStartWithUs()
+    {
+        Assert.Same(DeviceKeyboardChoice.Default, DeviceKeyboardChoice.All[0]);
+        Assert.Equal(HidKeyboardLayout.Us, new AppSettings().DeviceKeyboardLayout); // whatever the PC's language is
+        Assert.Equal(DeviceKeyboardChoice.All.Count, DeviceKeyboardChoice.All.Select(c => c.Id).Distinct().Count());
+        Assert.All(DeviceKeyboardChoice.All, c => Assert.Same(c, DeviceKeyboardChoice.For(c.Layout)));
+        Assert.Null(DeviceKeyboardChoice.For(HidKeyboardLayout.Jis)); // recognized by the typing test, but not offered
+    }
+
     [Fact]
     public void AnUnknownScreenIsTheDefaultAndPresetsAreDistinct()
     {

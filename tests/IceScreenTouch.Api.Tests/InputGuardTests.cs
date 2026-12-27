@@ -53,6 +53,34 @@ public class InputGuardTests : ApiTestBase
         Assert.Single(Keys.Reports);
     }
 
+    private static readonly KeyboardReport[] Sequence = [new(0, [0x34]), KeyboardReport.Released, new(0, [0x04]), KeyboardReport.Released];
+
+    [Fact]
+    public async Task ASequenceIsHandedOverAsAWhole()
+    {
+        var (guard, _) = Guarded();
+
+        Assert.True(await guard.Keyboard.SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+
+        Assert.Same(Sequence, Assert.Single(Keys.Sequences));
+        Assert.Empty(Keys.Reports); // not one by one: those may be skipped
+    }
+
+    [Fact]
+    public async Task TheUserStopsASequenceBeforeItAndInTheMiddle()
+    {
+        var (guard, lease) = Guarded();
+        Keys.SequenceHangs = true;
+        var sending = guard.Keyboard.SendPressesAsync([new HidKey(0x34), new HidKey(0x04)], CancellationToken.None).AsTask();
+        Assert.False(sending.IsCompleted);
+        lease.SimulateUserInput();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => sending.WaitAsync(TimeSpan.FromSeconds(10)));
+        Assert.True(Assert.Single(Keys.Reports).IsRelease);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await guard.Keyboard.SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+        Assert.Single(Keys.Sequences);
+    }
+
     [Fact]
     public async Task WithoutALeaseNothingIsRefused()
     {

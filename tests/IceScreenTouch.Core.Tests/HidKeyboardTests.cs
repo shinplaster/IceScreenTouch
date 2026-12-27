@@ -9,6 +9,9 @@ public class HidKeyboardTests
 {
     private const byte Shift = HidModifiers.LeftShift;
 
+    // The language layouts have their own tests (HidKeyboardLanguageTests).
+    private static readonly HidKeyboardLayout[] UsAndJis = [HidKeyboardLayout.Us, HidKeyboardLayout.Jis];
+
     [Theory]
     [InlineData('a', 0x04, 0)]
     [InlineData('z', 0x1D, 0)]
@@ -20,7 +23,7 @@ public class HidKeyboardTests
     [InlineData('\t', 0x2B, 0)]
     public void LettersDigitsAndWhitespaceAreTheSameOnBothLayouts(char c, byte usage, byte modifiers)
     {
-        foreach (var layout in Enum.GetValues<HidKeyboardLayout>())
+        foreach (var layout in UsAndJis)
         {
             Assert.True(HidKeyboard.TryMap(c, layout, out var key));
             Assert.Equal(new HidKey(usage, modifiers), key);
@@ -48,7 +51,7 @@ public class HidKeyboardTests
     [Fact]
     public void EveryPrintableAsciiCharacterHasAKeyOnBothLayouts()
     {
-        foreach (var layout in Enum.GetValues<HidKeyboardLayout>())
+        foreach (var layout in UsAndJis)
         {
             for (var c = ' '; c <= '~'; c++)
             {

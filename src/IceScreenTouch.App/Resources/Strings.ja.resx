@@ -163,6 +163,12 @@
   <data name="TipMomentum" xml:space="preserve"><value>ホイールを止めたあとに流れる量。0% はホイールと一緒に止まる</value></data>
   <data name="SectionKeyboard" xml:space="preserve"><value>キーボード</value></data>
   <data name="OptionKeyboardInput" xml:space="preserve"><value>ミラー画面で打ったキーを端末に送る</value></data>
+  <data name="LabelDeviceKeyboard" xml:space="preserve"><value>端末のキーボードの配列</value></data>
+  <data name="DeviceKeyboardUs" xml:space="preserve"><value>US（英語、日本語、韓国語）</value></data>
+  <data name="DeviceKeyboardGerman" xml:space="preserve"><value>ドイツ語</value></data>
+  <data name="DeviceKeyboardSpanishSpain" xml:space="preserve"><value>スペイン語（スペイン）</value></data>
+  <data name="DeviceKeyboardSpanishMexico" xml:space="preserve"><value>スペイン語（メキシコ）</value></data>
+  <data name="DeviceKeyboardNote" xml:space="preserve"><value>iPhone や iPad で選んでいるキーボードの言語に合わせてください。合っていないと、記号や一部の文字が別の文字になります。</value></data>
   <data name="SectionApp" xml:space="preserve"><value>アプリ</value></data>
   <data name="SectionAdvanced" xml:space="preserve"><value>詳細設定（テストや問題の調査用）</value></data>
   <data name="OptionCloseToTray" xml:space="preserve"><value>ウィンドウを閉じても通知領域に残る</value></data>
@@ -196,7 +202,7 @@
   <data name="TipScrollProbe" xml:space="preserve"><value>今の設定のホイールで /scroll ページをスクロールし、量と流れ方を測ります（1 分ほど）</value></data>
   <data name="ButtonLatencyProbe" xml:space="preserve"><value>遅延を計測</value></data>
   <data name="ButtonKeysProbe" xml:space="preserve"><value>キー入力を検証</value></data>
-  <data name="TipKeysProbe" xml:space="preserve"><value>/keys ページの入力欄に、英数字・記号・Enter・矢印・Backspace・⌘A / ⌘C / ⌘V を打ち、届いた内容を確かめます（15 秒ほど）。先に入力欄をタップしてください。端末の入力は英語にしておきます</value></data>
+  <data name="TipKeysProbe" xml:space="preserve"><value>/keys ページの入力欄に、英数字・記号・Enter・矢印・Backspace・⌘A / ⌘C / ⌘V を打ち、届いた内容を確かめます（15 秒ほど）。先に入力欄をタップしてください。端末の入力は、「端末のキーボードの配列」で選んだ言語（US なら英語）にしておきます。</value></data>
   <data name="TipLatencyProbe" xml:space="preserve"><value>/latency ページの中央を 10 回押し、ミラー画面が白くなるまでの時間を測ります（20 秒ほど）。ミラー画面を隠さないでください</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>中止</value></data>
   <data name="SectionDetails" xml:space="preserve"><value>詳細</value></data>
@@ -258,8 +264,8 @@
   <data name="FormatKeysPassed" xml:space="preserve"><value>キー入力は正常です。{0}</value></data>
   <data name="FormatKeysFailed" xml:space="preserve"><value>{0} 項目が不合格です。{1}</value></data>
   <data name="FormatKeysLatency" xml:space="preserve"><value>キーがページに届くまで {0:0} ms（中央値）。</value></data>
-  <data name="KeysLayoutHint" xml:space="preserve"><value>記号が JIS の配列の端末のように入りました。端末の「設定 &gt; 一般 &gt; キーボード &gt; ハードウェアキーボード」で配列を QWERTY（US）にしてください。</value></data>
-  <data name="KeysJapaneseHint" xml:space="preserve"><value>端末の入力が日本語になっています。英語にして（ミラー画面で Ctrl+Space）もう一度試してください。</value></data>
+  <data name="FormatKeysLayoutHint" xml:space="preserve"><value>端末は「{0}」の配列でキーを読んでいるようです。「設定」タブの「端末のキーボードの配列」で「{0}」を選び、もう一度試してください。</value></data>
+  <data name="KeysJapaneseHint" xml:space="preserve"><value>端末の入力が日本語になっています。「端末のキーボードの配列」で選んだ言語（US なら英語）に切り替えて（ミラー画面で Ctrl+Space、または端末の画面のキーボードで）、もう一度試してください。</value></data>
   <data name="KeysNavigationTakenHint" xml:space="preserve"><value>文字は届きましたが、Space か矢印キーがページに届きませんでした。端末の「設定 → アクセシビリティ → キーボード」で「フルキーボードアクセス」をオフにして、もう一度試してください。</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>不合格: タッチがページに届きませんでした。iPhone のズームがオンか、ページが前面にあるか確かめてください。</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value>（遅延の中央値 {0:0} ms）</value></data>

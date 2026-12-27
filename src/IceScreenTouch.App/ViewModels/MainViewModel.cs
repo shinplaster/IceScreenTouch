@@ -111,6 +111,7 @@ public sealed class MainViewModel : ObservableObject
     private double _wheelStepPercent;
     private double _wheelMomentumPercent;
     private bool _keyboardInput;
+    private DeviceKeyboardChoice _deviceKeyboard = DeviceKeyboardChoice.Default;
     private bool _verboseLog;
     private bool _closeToTray;
     private bool _dryRun;
@@ -546,6 +547,12 @@ public sealed class MainViewModel : ObservableObject
 
     /// <summary>Settings form: keys typed in the mirror window go to the device.</summary>
     public bool KeyboardInput { get => _keyboardInput; set => SetForm(ref _keyboardInput, value); }
+
+    /// <summary>Settings form: the layouts the device may read the keys with, US first.</summary>
+    public IReadOnlyList<DeviceKeyboardChoice> DeviceKeyboards { get; } = DeviceKeyboardChoice.All;
+
+    /// <summary>Settings form: the layout the device reads the keys with.</summary>
+    public DeviceKeyboardChoice DeviceKeyboard { get => _deviceKeyboard; set => SetForm(ref _deviceKeyboard, value ?? DeviceKeyboardChoice.Default); }
 
     /// <summary>Settings form: log every touch.</summary>
     public bool VerboseLog { get => _verboseLog; set => SetForm(ref _verboseLog, value); }
@@ -1348,6 +1355,7 @@ public sealed class MainViewModel : ObservableObject
         WheelStepPercent = (int)WheelStepPercent,
         WheelMomentumPercent = (int)WheelMomentumPercent,
         KeyboardInput = KeyboardInput,
+        DeviceKeyboard = DeviceKeyboard.Id,
         VerboseLog = VerboseLog,
         CloseToTray = CloseToTray,
         DryRun = DryRun,
@@ -1374,6 +1382,7 @@ public sealed class MainViewModel : ObservableObject
         _wheelStepPercent = s.WheelStepPercent;
         _wheelMomentumPercent = s.WheelMomentumPercent;
         _keyboardInput = s.KeyboardInput;
+        _deviceKeyboard = DeviceKeyboardChoice.Find(s.DeviceKeyboard) ?? DeviceKeyboardChoice.Default;
         _verboseLog = s.VerboseLog;
         _closeToTray = s.CloseToTray;
         _dryRun = s.DryRun;
@@ -1383,7 +1392,7 @@ public sealed class MainViewModel : ObservableObject
         _theme = Themes.FirstOrDefault(t => t.Code == s.Theme) ?? Themes[0];
         foreach (var name in (string[])[nameof(AirPlayName), nameof(StartUxPlay), nameof(AttachToProcess), nameof(UxPlayPath), nameof(MsysBin),
             nameof(AttachProcessName), nameof(DetectPicture), nameof(Screen), nameof(FollowVideoSize), nameof(RightButtonLongPress), nameof(LongPressMilliseconds), nameof(WheelScroll),
-            nameof(WheelStepPercent), nameof(WheelMomentumPercent), nameof(KeyboardInput), nameof(VerboseLog), nameof(CloseToTray), nameof(DryRun), nameof(ApiEnabled), nameof(ApiPort), nameof(Language), nameof(Theme)])
+            nameof(WheelStepPercent), nameof(WheelMomentumPercent), nameof(KeyboardInput), nameof(DeviceKeyboard), nameof(VerboseLog), nameof(CloseToTray), nameof(DryRun), nameof(ApiEnabled), nameof(ApiPort), nameof(Language), nameof(Theme)])
         {
             OnPropertyChanged(name);
         }

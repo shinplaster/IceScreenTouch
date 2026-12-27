@@ -9,6 +9,7 @@ using System.Text;
 using IceScreenTouch.App.Logging;
 using IceScreenTouch.App.Resources;
 using IceScreenTouch.App.Services;
+using IceScreenTouch.App.Settings;
 using IceScreenTouch.Core;
 using IceScreenTouch.Platform.Windows;
 using IceScreenTouch.Probe;
@@ -45,6 +46,9 @@ internal sealed class WindowsProbeService(WindowsMirrorService mirror, AppLog lo
         [KeyboardProbe.SelectAllCheck] = nameof(Strings.CheckSelectAll),
         [KeyboardProbe.PasteCheck] = nameof(Strings.CheckPaste),
     };
+
+    // The layouts the typing test tells apart: what can be chosen, and JIS.
+    private static readonly HidKeyboardLayout[] LayoutsToRecognize = [.. DeviceKeyboardChoice.All.Select(c => c.Layout), HidKeyboardLayout.Jis];
 
     private int _running;
 
@@ -316,7 +320,7 @@ internal sealed class WindowsProbeService(WindowsMirrorService mirror, AppLog lo
             {
                 ProbeKind.Scroll => await ScrollAsync(new PageGuardSink(hid, server, page, output), server, output, target, ct).ConfigureAwait(false),
                 ProbeKind.Latency => await LatencyAsync(new PageGuardSink(hid, server, page, output), server, new SpotSampler(sampler!, spot!.Value), output, ct).ConfigureAwait(false),
-                ProbeKind.Keys => await KeysAsync(hid, server, output, HidKeyboardLayout.Us, ct).ConfigureAwait(false),
+                ProbeKind.Keys => await KeysAsync(hid, server, output, target.Settings.DeviceKeyboardLayout, ct).ConfigureAwait(false),
                 _ => await TouchAsync(new PageGuardSink(hid, server, page, output), server, output, ct).ConfigureAwait(false),
             };
         }
@@ -416,7 +420,7 @@ internal sealed class WindowsProbeService(WindowsMirrorService mirror, AppLog lo
 
     private static async Task<ProbeReport> KeysAsync(IKeyboardSink hid, ProbeServer server, LineWriter output, HidKeyboardLayout layout, CancellationToken ct)
     {
-        var result = await new KeyboardProbe(hid, server, output).RunAsync(layout, ct).ConfigureAwait(false);
+        var result = await new KeyboardProbe(hid, server, output) { OtherLayouts = LayoutsToRecognize }.RunAsync(layout, ct).ConfigureAwait(false);
         var checks = result.Checks.Select(c => new ProbeCheckItem(CheckName(c.Name), c.Ok, c.Detail)).ToList();
         if (result.NothingArrived)
         {
@@ -433,9 +437,9 @@ internal sealed class WindowsProbeService(WindowsMirrorService mirror, AppLog lo
             ? Strings.KeysJapaneseHint
             : result.NavigationKeysTaken
             ? Strings.KeysNavigationTakenHint
-            : result.LikelyLayout is not null
-                ? Strings.KeysLayoutHint // keys are always sent as US: the device must be set to a US (QWERTY) layout
-                : latency;
+            : result.LikelyLayout is { } likely && DeviceKeyboardChoice.For(likely) is { } choice
+                ? Loc.Format(Strings.FormatKeysLayoutHint, choice.Name)
+                : latency; // also for JIS, which cannot be chosen
         return new ProbeReport(ProbePhase.Failed, Loc.Format(Strings.FormatKeysFailed, checks.Count(c => !c.Ok), hint), checks);
     }
 

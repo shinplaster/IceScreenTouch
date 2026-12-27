@@ -358,8 +358,8 @@ internal static class SelfCheck
         {
             // The hook goes in and out (it never takes a key: nothing counts as the mirror window), and the PC's
             // layout turns keys into characters.
-            var a = KeyboardHook.ToChar(VirtualKeys.A, 0x1E, shift: false);
-            var shiftA = KeyboardHook.ToChar(VirtualKeys.A, 0x1E, shift: true);
+            var a = KeyboardHook.ToChar(VirtualKeys.A, 0x1E, shift: false, altGr: false)?.Symbol;
+            var shiftA = KeyboardHook.ToChar(VirtualKeys.A, 0x1E, shift: true, altGr: false)?.Symbol;
             Expect(a == 'a' && shiftA == 'A', $"A -> {a}, Shift+A -> {shiftA}");
             var forwarder = new KeyboardForwarder(() => false, KeyboardHook.ToChar, _ => { });
             using (var hook = new KeyboardHook(forwarder))

@@ -165,6 +165,12 @@
   <data name="TipMomentum" xml:space="preserve"><value>How far the content keeps moving after the wheel stops. At 0% it stops with the wheel.</value></data>
   <data name="SectionKeyboard" xml:space="preserve"><value>Keyboard</value></data>
   <data name="OptionKeyboardInput" xml:space="preserve"><value>Send the keys typed in the mirror window to the device</value></data>
+  <data name="LabelDeviceKeyboard" xml:space="preserve"><value>Keyboard layout on the device</value></data>
+  <data name="DeviceKeyboardUs" xml:space="preserve"><value>US (English, Japanese, Korean)</value></data>
+  <data name="DeviceKeyboardGerman" xml:space="preserve"><value>German</value></data>
+  <data name="DeviceKeyboardSpanishSpain" xml:space="preserve"><value>Spanish (Spain)</value></data>
+  <data name="DeviceKeyboardSpanishMexico" xml:space="preserve"><value>Spanish (Mexico)</value></data>
+  <data name="DeviceKeyboardNote" xml:space="preserve"><value>Choose the layout of the keyboard language selected on the iPhone or iPad. If they do not match, symbols and some letters come out as other characters.</value></data>
   <data name="SectionApp" xml:space="preserve"><value>App</value></data>
   <data name="SectionAdvanced" xml:space="preserve"><value>Advanced (for testing and troubleshooting)</value></data>
   <data name="OptionCloseToTray" xml:space="preserve"><value>Keep running in the notification area when the window is closed</value></data>
@@ -198,7 +204,7 @@
   <data name="TipScrollProbe" xml:space="preserve"><value>Scrolls the /scroll page with the current wheel settings and measures how far and how it glides (about 1 minute)</value></data>
   <data name="ButtonLatencyProbe" xml:space="preserve"><value>Measure latency</value></data>
   <data name="ButtonKeysProbe" xml:space="preserve"><value>Test typing</value></data>
-  <data name="TipKeysProbe" xml:space="preserve"><value>Types letters, symbols, Enter, arrows, Backspace and ⌘A / ⌘C / ⌘V into the box of the /keys page and checks what arrived (about 15 seconds). Tap the box first. The device's input must be English.</value></data>
+  <data name="TipKeysProbe" xml:space="preserve"><value>Types letters, symbols, Enter, arrows, Backspace and ⌘A / ⌘C / ⌘V into the box of the /keys page and checks what arrived (about 15 seconds). Tap the box first. The device's input language must be the one chosen under "Keyboard layout on the device" (English for US).</value></data>
   <data name="TipLatencyProbe" xml:space="preserve"><value>Presses the middle of the /latency page 10 times and measures how long the mirror window takes to turn white (about 20 seconds). Keep the mirror window uncovered.</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="SectionDetails" xml:space="preserve"><value>Details</value></data>
@@ -260,8 +266,8 @@
   <data name="FormatKeysPassed" xml:space="preserve"><value>Typing works.{0}</value></data>
   <data name="FormatKeysFailed" xml:space="preserve"><value>{0} checks failed.{1}</value></data>
   <data name="FormatKeysLatency" xml:space="preserve"><value> A key takes {0:0} ms (median) to reach the page.</value></data>
-  <data name="KeysLayoutHint" xml:space="preserve"><value> The symbols look like a device set to JIS: set the layout to QWERTY (US) in Settings &gt; General &gt; Keyboard &gt; Hardware Keyboard on the device.</value></data>
-  <data name="KeysJapaneseHint" xml:space="preserve"><value> The device's input is Japanese: switch it to English (Ctrl+Space in the mirror window) and run again.</value></data>
+  <data name="FormatKeysLayoutHint" xml:space="preserve"><value> The device seems to read the keys with the {0} layout: choose it under "Keyboard layout on the device" in the Settings tab and run again.</value></data>
+  <data name="KeysJapaneseHint" xml:space="preserve"><value> The device's input is Japanese: switch it to the language chosen under "Keyboard layout on the device" (English for US), with Ctrl+Space in the mirror window or on the on-screen keyboard, and run again.</value></data>
   <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Letters arrived, but Space or the arrow keys did not reach the page: turn off Full Keyboard Access on the device (Settings &gt; Accessibility &gt; Keyboards) and run again.</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>Failed: no touch reached the page. On the iPhone, check that Settings &gt; Accessibility &gt; Zoom is turned on and that the page is in front.</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value> (median latency {0:0} ms)</value></data>

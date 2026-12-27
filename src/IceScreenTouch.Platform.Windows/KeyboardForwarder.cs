@@ -5,17 +5,34 @@ using IceScreenTouch.Core;
 
 namespace IceScreenTouch.Platform.Windows;
 
+/// <summary>What a key of the PC's keyboard layout types.</summary>
+/// <param name="Symbol">The character, or the symbol of the dead key.</param>
+/// <param name="Dead">A dead key: Windows waits for the next key to put an accent on it.</param>
+public readonly record struct PcCharacter(char Symbol, bool Dead = false);
+
+/// <summary>
+/// What the PC's keyboard layout types for a key, or null for nothing. Ctrl, Alt (other than
+/// <paramref name="altGr"/>) and Caps Lock must not be applied.
+/// </summary>
+/// <param name="vk">The virtual key.</param>
+/// <param name="scanCode">Its scan code.</param>
+/// <param name="shift">Shift is held.</param>
+/// <param name="altGr">AltGr is held (Windows' Ctrl+Alt level of the layout).</param>
+public delegate PcCharacter? PcKeyReader(int vk, int scanCode, bool shift, bool altGr);
+
 /// <summary>
 /// Decides, for every key the low-level hook sees, whether it goes to the device (and is swallowed) or stays with
 /// Windows, and translates it. Free of Win32 calls so it can be tested; <see cref="KeyboardHook"/> feeds it.
 /// </summary>
 /// <remarks>
 /// While the mirror window has the focus: Home = the home button and Ctrl+R = rotation (both handled by the bridge,
-/// never sent); keys with Alt or Win stay with Windows (Alt+Tab, Win+D...), and so do F1..F24 and the media keys;
+/// never sent); keys with Alt or Win stay with Windows (Alt+Tab, Win+D...), and so do F1..F24 and the media keys,
+/// except AltGr with a key that types a character on the PC's layout (@ on a German keyboard), which is that character;
 /// Ctrl is sent as Command (Ctrl+C = Command+C) except Ctrl+Space, which stays Ctrl+Space (the input source
 /// switch on iOS), and so does the Zenkaku/Hankaku key. Shift and Ctrl themselves are never swallowed (the mouse
-/// hook reads Ctrl for the pinch): each key carries the modifiers held when it went down. Called on the hook
-/// thread only.
+/// hook reads Ctrl for the pinch): each key carries the modifiers held when it went down. A dead key of the PC's
+/// layout is kept until the next key decides what it becomes, as Windows does. Called on the hook thread only, except
+/// <see cref="DropPendingDeadKey"/> and the shortcut presses.
 /// </remarks>
 public sealed class KeyboardForwarder
 {
@@ -26,17 +43,23 @@ public sealed class KeyboardForwarder
     // Presses of Home and Ctrl+R not yet taken by the bridge (written on the hook thread, taken on the bridge's).
     private readonly int[] _shortcutPresses = new int[2];
     private readonly Func<bool> _mirrorFocused;
-    private readonly Func<int, int, bool, char?> _toChar;
+    private readonly PcKeyReader _toChar;
     private readonly Action<KeyboardInputEvent> _emit;
+    private readonly Func<bool> _koreanPcLayout;
+
+    // The symbol of a dead key waiting for the next key. Never logged.
+    private char? _deadKey;
+    private volatile bool _dropDeadKey;
 
     /// <summary>Creates the forwarder.</summary>
     /// <param name="mirrorFocused">True while the mirror window has the keyboard focus.</param>
-    /// <param name="toChar">
-    /// The character the PC's keyboard layout types for (virtual key, scan code, Shift held), or null. Ctrl, Alt and
-    /// Caps Lock must not be applied.
-    /// </param>
+    /// <param name="toChar">What the PC's keyboard layout types for a key.</param>
     /// <param name="emit">Receives the translated events (must be quick, e.g. a channel write).</param>
-    public KeyboardForwarder(Func<bool> mirrorFocused, Func<int, int, bool, char?> toChar, Action<KeyboardInputEvent> emit)
+    /// <param name="koreanPcLayout">
+    /// Whether the PC's keyboard layout is Korean: its Hanja key has the number of the Japanese Kanji key, and is no
+    /// input source switch. Null = it is not.
+    /// </param>
+    public KeyboardForwarder(Func<bool> mirrorFocused, PcKeyReader toChar, Action<KeyboardInputEvent> emit, Func<bool>? koreanPcLayout = null)
     {
         ArgumentNullException.ThrowIfNull(mirrorFocused);
         ArgumentNullException.ThrowIfNull(toChar);
@@ -44,12 +67,13 @@ public sealed class KeyboardForwarder
         _mirrorFocused = mirrorFocused;
         _toChar = toChar;
         _emit = emit;
+        _koreanPcLayout = koreanPcLayout ?? (() => false);
     }
 
     /// <summary>Keys go to the device (off: only the shortcuts are taken, everything else stays with Windows).</summary>
     public bool Forwarding { get; set; } = true;
 
-    /// <summary>The hardware keyboard layout the device is set to (how characters become keys).</summary>
+    /// <summary>The layout the device reads the keys with (how characters become keys).</summary>
     public HidKeyboardLayout DeviceLayout { get; set; } = HidKeyboardLayout.Us;
 
     /// <summary>
@@ -78,6 +102,12 @@ public sealed class KeyboardForwarder
     public int TakeShortcutPresses(ShortcutKey key) =>
         Interlocked.Exchange(ref _shortcutPresses[key == ShortcutKey.Home ? 0 : 1], 0);
 
+    /// <summary>
+    /// Forgets a dead key that waits for its letter (any thread; it takes effect at the next key): another window came to
+    /// the front, or the mouse was clicked, so the next letter is not meant for it.
+    /// </summary>
+    public void DropPendingDeadKey() => _dropDeadKey = true;
+
     /// <summary>Handles one key transition. Returns true to swallow it (Windows and the focused window never see it).</summary>
     public bool OnKey(int vk, int scanCode, bool down)
     {
@@ -103,9 +133,44 @@ public sealed class KeyboardForwarder
             return true; // auto-repeat: the device repeats a held key by itself
         }
 
-        if (!_mirrorFocused() || IsWindowsKey(vk) || IsDown(VirtualKeys.Menu) || IsDown(VirtualKeys.LeftWin) || IsDown(VirtualKeys.RightWin))
+        if (_dropDeadKey)
+        {
+            _dropDeadKey = false;
+            _deadKey = null;
+        }
+
+        if (!_mirrorFocused())
+        {
+            _deadKey = null;
+            return false;
+        }
+
+        // Before anything that forgets the dead key: AltGr arrives as Ctrl and Alt going down, and Shift may belong to the
+        // letter that is still to come.
+        if (IsModifier(vk))
         {
             return false;
+        }
+
+        var dead = _deadKey;
+        if (vk != VirtualKeys.Capital)
+        {
+            _deadKey = null; // every other key uses it up or drops it; a new dead key sets it again below
+        }
+
+        if (IsWindowsKey(vk) || IsDown(VirtualKeys.LeftWin) || IsDown(VirtualKeys.RightWin))
+        {
+            return false;
+        }
+
+        var shift = IsDown(VirtualKeys.Shift);
+        if (IsDown(VirtualKeys.Menu))
+        {
+            // AltGr is Ctrl + right Alt to Windows, so the Ctrl in it is not a Command. Only when the layout has a character
+            // there: everything else with Alt stays with Windows.
+            return Forwarding && IsDown(VirtualKeys.RightMenu) && IsDown(VirtualKeys.Control)
+                && _toChar(vk, scanCode, shift, altGr: true) is { } level && !IsBlank(level.Symbol)
+                && TypeCharacter(vk, level, dead);
         }
 
         if (vk == VirtualKeys.Home || (vk == VirtualKeys.R && IsDown(VirtualKeys.Control)))
@@ -117,58 +182,164 @@ public sealed class KeyboardForwarder
             return true;
         }
 
-        if (!Forwarding || Translate(vk, scanCode) is not { } e)
+        if (!Forwarding)
         {
             return false;
         }
 
-        if (IsInputSourceToggle(vk))
+        var control = IsDown(VirtualKeys.Control);
+        if (dead is { } symbol && !control)
         {
-            // Zenkaku/Hankaku may never report its release: send a whole tap now. Not remembered as held: with no
-            // release to forget it, every later press (in any window) would be taken for auto-repeat and swallowed.
-            // A release that does come goes on to Windows, which ignores it.
+            switch (vk)
+            {
+                case VirtualKeys.Back or VirtualKeys.Escape:
+                    _swallowed.Add(vk); // takes the dead key back, as on Windows; nothing was typed yet
+                    return true;
+                case VirtualKeys.Space when Presses(symbol) is { Count: > 0 } alone:
+                    Send(vk, alone);
+                    return true;
+            }
+        }
+
+        if (Translate(vk, shift, control) is { } e)
+        {
+            if (IsInputSourceToggle(vk))
+            {
+                // Zenkaku/Hankaku may never report its release: send a whole tap now. Not remembered as held: with no
+                // release to forget it, every later press (in any window) would be taken for auto-repeat and swallowed.
+                // A release that does come goes on to Windows, which ignores it.
+                _emit(e);
+                _emit(e with { Down = false });
+                return true;
+            }
+
+            _forwarded[vk] = e;
             _emit(e);
-            _emit(e with { Down = false });
             return true;
         }
 
-        _forwarded[vk] = e;
-        _emit(e);
-        return true;
+        // The Hanja key ends here as well: it types nothing.
+        if (IsInputSourceToggle(vk) || _toChar(vk, scanCode, shift, altGr: false) is not { } typed || IsBlank(typed.Symbol))
+        {
+            return false;
+        }
+
+        return control ? SendWithCommand(vk, typed) : TypeCharacter(vk, typed, dead);
     }
 
     /// <summary>
-    /// What a key sends, with the modifiers held now already applied, or null when it has nothing to send (it stays
-    /// with Windows; Shift and Ctrl themselves are among those).
+    /// What a key that is not a character sends, with the modifiers held now already applied, or null for a key that may
+    /// type one.
     /// </summary>
-    internal KeyboardInputEvent? Translate(int vk, int scanCode)
+    private KeyboardInputEvent? Translate(int vk, bool shift, bool control)
     {
-        if (vk is VirtualKeys.Shift or VirtualKeys.LeftShift or VirtualKeys.RightShift
-            or VirtualKeys.Control or VirtualKeys.LeftControl or VirtualKeys.RightControl)
-        {
-            return null;
-        }
-
-        var shift = IsDown(VirtualKeys.Shift);
-        var control = IsDown(VirtualKeys.Control);
-        if (IsInputSourceToggle(vk) || (vk == VirtualKeys.Space && control))
+        if ((IsInputSourceToggle(vk) && !IsHanja(vk)) || (vk == VirtualKeys.Space && control))
         {
             return new(vk, true, new HidKey(HidKeyboard.Space, HidModifiers.LeftControl), KeyRole.Exact);
         }
 
         // Ctrl is Command on the device.
         var command = control ? HidModifiers.LeftGui : (byte)0;
-        if (NamedKey(vk) is { } usage)
-        {
-            return new(vk, true, new HidKey(usage, (byte)(command | (shift ? HidModifiers.LeftShift : 0))), KeyRole.Other);
-        }
-
-        // The character already has the PC's Shift in it; the device's key brings its own Shift.
-        var c = _toChar(vk, scanCode, shift);
-        return c is { } ch && ch is not ('\n' or '\t' or ' ') && HidKeyboard.TryMap(ch, DeviceLayout, out var key)
-            ? new KeyboardInputEvent(vk, true, key with { Modifiers = (byte)(key.Modifiers | command) }, KeyRole.Character)
+        return NamedKey(vk) is { } usage
+            ? new(vk, true, new HidKey(usage, (byte)(command | (shift ? HidModifiers.LeftShift : 0))), KeyRole.Other)
             : null;
     }
+
+    // Ctrl with a character: Command with its key. One that needs Option or two keys stays with Windows: Command+Option
+    // is another shortcut. So does a dead key.
+    private bool SendWithCommand(int vk, PcCharacter typed)
+    {
+        if (typed.Dead || !HidKeyboard.TryMap(typed.Symbol, DeviceLayout, out var key) || (key.Modifiers & HidModifiers.LeftAlt) != 0)
+        {
+            return false;
+        }
+
+        var e = new KeyboardInputEvent(vk, true, key with { Modifiers = (byte)(key.Modifiers | HidModifiers.LeftGui) }, KeyRole.Character);
+        _forwarded[vk] = e;
+        _emit(e);
+        return true;
+    }
+
+    // A character or a dead key of the PC's layout, after the dead key that was waiting (or null). Returns whether the key
+    // was taken.
+    private bool TypeCharacter(int vk, PcCharacter typed, char? waiting)
+    {
+        if (typed.Dead)
+        {
+            if (waiting == typed.Symbol)
+            {
+                Send(vk, [.. Presses(typed.Symbol), .. Presses(typed.Symbol)]); // twice the same: the symbol twice
+                return true;
+            }
+
+            // The new one waits; the one before stands alone.
+            _deadKey = typed.Symbol;
+            Send(vk, waiting is { } before ? Presses(before) : []);
+            return true;
+        }
+
+        IReadOnlyList<HidKey> presses;
+        if (waiting is not { } symbol)
+        {
+            presses = Presses(typed.Symbol);
+        }
+        else if (DeadKeyComposition.TryCompose(symbol, typed.Symbol, out var composed) && Presses(composed) is { Count: > 0 } one)
+        {
+            presses = one;
+        }
+        else
+        {
+            // They do not combine, or the device cannot type the result: whichever of the two it can type.
+            presses = [.. Presses(symbol), .. Presses(typed.Symbol)];
+        }
+
+        if (presses.Count == 0)
+        {
+            return false; // no key for it on the device
+        }
+
+        Send(vk, presses);
+        return true;
+    }
+
+    // Sends the presses of one key of the PC. One press is held down as long as the key is; more go out as one unit, and
+    // the key is only remembered so that its repeats and its release are swallowed. No press: just that.
+    private void Send(int vk, IReadOnlyList<HidKey> presses)
+    {
+        if (presses.Count == 1 && !IsHeldByAnotherKey(presses[0]))
+        {
+            var e = new KeyboardInputEvent(vk, true, presses[0], KeyRole.Character);
+            _forwarded[vk] = e;
+            _emit(e);
+            return;
+        }
+
+        _swallowed.Add(vk);
+        if (presses.Count > 0)
+        {
+            _emit(new KeyboardInputEvent(vk, true, default, KeyRole.Sequence, presses));
+        }
+    }
+
+    // On the language layouts, two keys of the PC may be the same key on the device (l and AltGr+Q = @ on German: typing
+    // "l@" quickly overlaps them). The device would see no new press while it is held: a unit releases it first.
+    private bool IsHeldByAnotherKey(HidKey key) =>
+        DeviceLayout is not (HidKeyboardLayout.Us or HidKeyboardLayout.Jis) && _forwarded.Values.Any(e => e.Key.Usage == key.Usage);
+
+    private IReadOnlyList<HidKey> Presses(char c) =>
+        !HidKeyboard.TryMapPresses(c, DeviceLayout, out var first, out var second) ? []
+        : second is { } next ? [first, next]
+        : [first];
+
+    private static bool IsBlank(char c) => c is '\n' or '\t' or ' ';
+
+    private bool IsHanja(int vk) => vk == VirtualKeys.Kanji && _koreanPcLayout();
+
+    private static bool IsModifier(int vk) =>
+        vk is VirtualKeys.Shift or VirtualKeys.LeftShift or VirtualKeys.RightShift
+        or VirtualKeys.Control or VirtualKeys.LeftControl or VirtualKeys.RightControl
+        or VirtualKeys.Menu or VirtualKeys.LeftMenu or VirtualKeys.RightMenu
+        or VirtualKeys.LeftWin or VirtualKeys.RightWin;
 
     private static bool IsInputSourceToggle(int vk) => vk is VirtualKeys.OemAuto or VirtualKeys.OemEnlw or VirtualKeys.Kanji;
 

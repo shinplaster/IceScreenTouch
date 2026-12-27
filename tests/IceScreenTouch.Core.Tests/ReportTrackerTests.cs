@@ -205,6 +205,66 @@ public class ReportTrackerTests
         Assert.True(tracker.HasHomeButton);
     }
 
+    private static readonly KeyboardReport[] Sequence = [new(0, [0x34]), KeyboardReport.Released, new(0, [0x04]), KeyboardReport.Released];
+
+    [Fact]
+    public async Task ASequenceIsHandedOverAsAWholeAndLeavesNothingHeld()
+    {
+        var device = new Device();
+        var tracker = new ReportTracker(device);
+
+        Assert.True(await tracker.SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+        Assert.Same(Sequence, Assert.Single(device.Sequences));
+        Assert.Empty(device.Keyboard); // not one by one: those may be skipped
+        Assert.False(tracker.Held.Keys);
+
+        device.SequenceResult = false;
+        Assert.False(await tracker.SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+        Assert.False(tracker.Held.Keys);
+    }
+
+    [Fact]
+    public async Task ASequenceAfterTheReleaseIsNotSent()
+    {
+        var device = new Device();
+        var tracker = new ReportTracker(device);
+        await tracker.ReleaseAllAsync();
+
+        Assert.False(await tracker.SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+        Assert.Empty(device.Sequences);
+        Assert.False(await new ReportTracker(new TouchOnly()).SendKeyboardSequenceAsync(Sequence, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task ReleasingEndsASequenceOnItsWayAndReleasesTheKeys()
+    {
+        var device = new Device { SequenceHangs = true };
+        var tracker = new ReportTracker(device);
+        var sending = tracker.SendKeyboardSequenceAsync(Sequence, CancellationToken.None).AsTask();
+        Assert.True(tracker.Held.Keys);
+
+        await tracker.ReleaseAllAsync();
+
+        Assert.False(await sending.WaitAsync(TimeSpan.FromSeconds(10)));
+        var release = Assert.Single(device.Keyboard);
+        Assert.Equal(0, release.Modifiers);
+        Assert.Empty(release.Keys);
+    }
+
+    [Fact]
+    public async Task ACancelledSequenceThrowsAndCountsAsHeldUntilTheKeysAreReleased()
+    {
+        var device = new Device { SequenceHangs = true };
+        var tracker = new ReportTracker(device);
+        using var stop = new CancellationTokenSource();
+        var sending = tracker.SendPressesAsync([new HidKey(0x34), new HidKey(0x04)], stop.Token).AsTask();
+        await stop.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => sending);
+        Assert.Single(device.Keyboard); // the release
+        Assert.False(tracker.Held.Keys);
+    }
+
     private sealed class TouchOnly : ITouchSink
     {
         public bool IsSubscribed => true;
@@ -246,6 +306,23 @@ public class ReportTrackerTests
         {
             Keyboard.Add((modifiers, keys.ToArray()));
             return ValueTask.CompletedTask;
+        }
+
+        public List<IReadOnlyList<KeyboardReport>> Sequences { get; } = [];
+
+        public bool SequenceResult { get; set; } = true;
+
+        public bool SequenceHangs { get; init; }
+
+        public async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+        {
+            Sequences.Add(reports);
+            if (SequenceHangs)
+            {
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+            }
+
+            return SequenceResult;
         }
 
         public int HomePresses { get; set; }

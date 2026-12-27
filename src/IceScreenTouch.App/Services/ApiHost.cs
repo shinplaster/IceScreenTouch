@@ -284,6 +284,9 @@ internal sealed class ApiHost : IApiHost
 
         public ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken) =>
             host.Session is { } session ? session.Keyboard.SendKeyboardAsync(modifiers, keys, cancellationToken) : ValueTask.CompletedTask;
+
+        public ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken) =>
+            host.Session is { } session ? session.Keyboard.SendKeyboardSequenceAsync(reports, cancellationToken) : ValueTask.FromResult(false);
     }
 
     private sealed class HomeForwarder(ApiHost host) : IHomeButtonSink

@@ -437,6 +437,17 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
             return host;
         }
 
+        // On the mouse hook's thread. A click may move the cursor on the device: a dead key typed before it is off.
+        private void OnMouseInput(MouseInputEvent e)
+        {
+            if (e.Kind == MouseInputKind.Press)
+            {
+                _keyboard?.Forwarder.DropPendingDeadKey();
+            }
+
+            _input.Writer.TryWrite(e);
+        }
+
         public async Task StartAsync(CancellationToken cancellationToken)
         {
             log.Write("[app ] starting the session");
@@ -459,7 +470,7 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
             try
             {
                 var activator = swallowPresses ? new ForegroundActivator(log.Write) : null;
-                _hook = new MouseHook(e => _input.Writer.TryWrite(e), activator is null ? null : activator.RequestAsync);
+                _hook = new MouseHook(OnMouseInput, activator is null ? null : activator.RequestAsync);
                 _hook.Start();
                 if (swallowPresses)
                 {
@@ -479,12 +490,12 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
                 sink,
                 () => _bridge is { } b && b.Status is { Suspended: false } st && focusDesktop.IsForeground(st.Window),
                 settings.KeyboardInput,
-                HidKeyboardLayout.Us, // iOS treats the HID keyboard as US whatever its own layout setting says
+                settings.DeviceKeyboardLayout, // iOS reads the keys with the layout of the keyboard language selected on it
                 log.Write,
                 settings.VerboseLog,
                 _arbiter);
             log.Write(_keyboard.Forwarding
-                ? "[keys] keys typed in the mirror window go to the device (as a US keyboard)"
+                ? $"[keys] keys typed in the mirror window go to the device (its keyboard layout: {settings.DeviceKeyboard})"
                 : $"[keys] keys stay with Windows ({(settings.KeyboardInput ? "no HID keyboard" : "turned off in the settings")})");
             var keyboard = _keyboard;
 
@@ -854,6 +865,8 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
         public bool HasKeyboard => false;
 
         public ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+
+        public ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken) => ValueTask.FromResult(false);
     }
 
     /// <summary>The session has no home button (dry run, no Bluetooth).</summary>

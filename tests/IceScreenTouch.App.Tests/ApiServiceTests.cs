@@ -53,6 +53,14 @@ internal sealed class FakeApiSession : IApiSession, ITouchSink, IKeyboardSink, I
 
     public ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
+    public List<IReadOnlyList<KeyboardReport>> Sequences { get; } = [];
+
+    public ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+    {
+        Sequences.Add(reports);
+        return ValueTask.FromResult(true);
+    }
+
     public ValueTask PressHomeAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
     public void SetRotation(Rotation? landscape, Rotation? portrait) => RotationSets.Add((landscape, portrait));
@@ -145,6 +153,7 @@ public sealed class ApiHostTests
         Assert.False(host.Keyboard.HasKeyboard);
         Assert.False(host.HomeButton.HasHomeButton);
         await host.Touch.SendAsync(new TouchContact[1], CancellationToken.None); // goes nowhere, throws nothing
+        Assert.False(await host.Keyboard.SendKeyboardSequenceAsync([KeyboardReport.Released], CancellationToken.None));
     }
 
     [Fact]
@@ -176,6 +185,11 @@ public sealed class ApiHostTests
         await host.Touch.SendAsync(new TouchContact[2], CancellationToken.None);
         Assert.Equal([2], next.TouchReports);
         Assert.Empty(session.TouchReports);
+
+        // Several key presses as one unit reach the session as one (one by one, a busy device would miss some).
+        KeyboardReport[] sequence = [new(0, [0x34]), KeyboardReport.Released];
+        Assert.True(await host.Keyboard.SendKeyboardSequenceAsync(sequence, CancellationToken.None));
+        Assert.Same(sequence, Assert.Single(next.Sequences));
     }
 
     [Fact]

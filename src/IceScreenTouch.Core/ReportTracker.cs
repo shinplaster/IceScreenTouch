@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Shin-plaster
 // SPDX-License-Identifier: MIT
 
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.ExceptionServices;
 
 namespace IceScreenTouch.Core;
@@ -15,6 +16,7 @@ namespace IceScreenTouch.Core;
 /// and was paused) is dropped when it would press a finger, a key or the home button again; a neutral send (every finger up, no key)
 /// still goes through, it cannot press anything.
 /// </summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "The token source has no timer and no wait handle: there is nothing to free.")]
 public sealed class ReportTracker : ITouchSink, IKeyboardSink, IHomeButtonSink
 {
     private static readonly TouchContact[] NoContacts = [];
@@ -26,6 +28,9 @@ public sealed class ReportTracker : ITouchSink, IKeyboardSink, IHomeButtonSink
     private TouchContact[] _lastContacts = NoContacts;
     private bool _keysHeld;
     private bool _closed;
+
+    // Ends a key sequence that is still going out when the tracker closes.
+    private readonly CancellationTokenSource _closing = new();
 
     /// <summary>
     /// Creates a tracker over <paramref name="inner"/>. Its keyboard and home button are those of <paramref name="inner"/> when it
@@ -91,6 +96,42 @@ public sealed class ReportTracker : ITouchSink, IKeyboardSink, IHomeButtonSink
     }
 
     /// <inheritdoc/>
+    /// <remarks>Nothing of it is sent once the tracker is closed, and closing it ends one that is on its way (false).</remarks>
+    public async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+    {
+        if (_keyboard is not { } keyboard)
+        {
+            return false;
+        }
+
+        lock (_gate)
+        {
+            if (_closed)
+            {
+                return false;
+            }
+
+            _keysHeld = true;
+        }
+
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _closing.Token);
+        try
+        {
+            var sent = await keyboard.SendKeyboardSequenceAsync(reports, stop.Token).ConfigureAwait(false);
+            lock (_gate)
+            {
+                _keysHeld = false; // it leaves everything released, sent or not
+            }
+
+            return sent;
+        }
+        catch (OperationCanceledException) when (_closing.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+        {
+            return false; // ReleaseAllAsync releases the keys
+        }
+    }
+
+    /// <inheritdoc/>
     public ValueTask PressHomeAsync(CancellationToken cancellationToken)
     {
         lock (_gate)
@@ -134,6 +175,8 @@ public sealed class ReportTracker : ITouchSink, IKeyboardSink, IHomeButtonSink
             _lastContacts = NoContacts;
             _keysHeld = false;
         }
+
+        await _closing.CancelAsync().ConfigureAwait(false);
 
         Exception? failure = null;
         if (contacts.Length > 0)

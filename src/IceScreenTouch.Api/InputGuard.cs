@@ -75,6 +75,16 @@ internal sealed class InputGuard
 
             return inner.SendKeyboardAsync(modifiers, keys, cancellationToken);
         }
+
+        // The user taking over ends it between two reports (through the lease's token), and it throws like the operation's
+        // own cancellation; the caller releases the keys.
+        public async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+        {
+            guard.ThrowIfInterrupted();
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, guard._lease?.UserInput ?? CancellationToken.None);
+            var sent = await inner.SendKeyboardSequenceAsync(reports, stop.Token).ConfigureAwait(false);
+            return sent;
+        }
     }
 
     private sealed class GuardedHome(IHomeButtonSink inner, InputGuard guard) : IHomeButtonSink
