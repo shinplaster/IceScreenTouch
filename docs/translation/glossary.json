@@ -1,0 +1,468 @@
+{
+  "about": "Terms of the app in every language; see README.md. A null means that no official page or screen was found: keep the English name, in parentheses after a plain translation.",
+  "names": [
+    "IceScreen Touch",
+    "IceScreenTouch",
+    "AirPlay",
+    "iPhone",
+    "iPad",
+    "Bluetooth",
+    "Safari",
+    "Windows",
+    "Microsoft Store",
+    "UxPlay",
+    "5KPlayer",
+    "AirServer",
+    "LonelyScreen",
+    "Reflector 4",
+    "API",
+    "QR",
+    "⌘",
+    "HID",
+    "BLE",
+    "GitHub",
+    "WebSocket",
+    "TCP",
+    "UAC",
+    "MIT License"
+  ],
+  "terms": {
+    "pcKeys": [
+      {
+        "en": "Ctrl",
+        "ja": "Ctrl",
+        "de": "Strg",
+        "es": "Ctrl",
+        "ko": "Ctrl"
+      },
+      {
+        "en": "Alt",
+        "ja": "Alt",
+        "de": "Alt",
+        "es": "Alt",
+        "ko": "Alt"
+      },
+      {
+        "en": "Shift",
+        "ja": "Shift",
+        "de": "Umschalt",
+        "es": "Mayús",
+        "ko": "Shift"
+      },
+      {
+        "en": "Home key",
+        "ja": [
+          "Home キー",
+          "ホームキー"
+        ],
+        "de": "Pos1",
+        "es": "Inicio",
+        "ko": "Home",
+        "note": "The key of the PC keyboard. The home button and the Home Screen of the iPhone are other words. Source of the key names: https://support.microsoft.com/<locale>/topic/dcc61a57-8ff0-cffe-9796-cb9706c75eec (German in capitals there; the Korean page calls the single key \"홈\")."
+      }
+    ],
+    "ios": [
+      {
+        "en": "Settings",
+        "match": "(?<!Windows )Settings >",
+        "ja": "設定",
+        "de": "Einstellungen",
+        "es": [
+          "Ajustes",
+          "Configuración"
+        ],
+        "ko": "설정",
+        "note": "Spanish: \"Ajustes\" in Spain, \"Configuración\" in Latin America. Write \"Ajustes (Configuración)\" the first time."
+      },
+      {
+        "en": "Accessibility",
+        "ja": "アクセシビリティ",
+        "de": "Bedienungshilfen",
+        "es": "Accesibilidad",
+        "ko": "손쉬운 사용"
+      },
+      {
+        "en": "Zoom",
+        "ja": "ズーム",
+        "de": "Zoom",
+        "es": "Zoom",
+        "ko": "확대/축소"
+      },
+      {
+        "en": "Control Center",
+        "ja": "コントロールセンター",
+        "de": "Kontrollzentrum",
+        "es": [
+          "Centro de control",
+          "centro de control"
+        ],
+        "ko": "제어 센터"
+      },
+      {
+        "en": "Screen Mirroring",
+        "ja": "画面ミラーリング",
+        "de": "Bildschirmsynchronisierung",
+        "es": [
+          "Duplicar pantalla",
+          "Duplicar Pantalla"
+        ],
+        "ko": "화면 미러링"
+      },
+      {
+        "en": "General > Keyboard",
+        "ja": "一般 > キーボード",
+        "de": "Allgemein > Tastatur",
+        "es": "General > Teclado",
+        "ko": "일반 > 키보드"
+      },
+      {
+        "en": "Hardware Keyboard",
+        "ja": "ハードウェアキーボード",
+        "de": "Hardwaretastatur",
+        "es": "Teclado físico",
+        "ko": "하드웨어 키보드"
+      },
+      {
+        "en": "Keyboards & Typing",
+        "ja": "キーボードと入力",
+        "de": "Tastaturen & Texteingabe",
+        "es": "Teclados y escritura",
+        "ko": "키보드 및 입력",
+        "note": "The name since iPadOS 26. iPadOS 18 has the next one, so texts give both. Source: https://support.apple.com/<locale>/guide/ipad/ipad5f765d6f/26/ipados"
+      },
+      {
+        "en": "Keyboards",
+        "match": "Keyboards(?! & Typing)",
+        "ja": "キーボード",
+        "de": [
+          "Tastatur"
+        ],
+        "es": "Teclados",
+        "ko": "키보드",
+        "note": "Accessibility > Keyboards in iPadOS 18 (German: \"Tastatur\"). The list under General > Keyboard is \"Tastaturen\" in German. Source: https://support.apple.com/<locale>/guide/ipad/ipad5f765d6f/18.0/ipados"
+      },
+      {
+        "en": "Full Keyboard Access",
+        "ja": "フルキーボードアクセス",
+        "de": "Tastatursteuerung",
+        "es": [
+          "Acceso total al teclado",
+          "Acceso total mediante teclado"
+        ],
+        "ko": "전체 키보드 접근",
+        "note": "Spain: Apple's page has both names. Mexico: \"Acceso total con teclado\"."
+      },
+      {
+        "en": "Forget This Device",
+        "ja": "このデバイスの登録を解除",
+        "de": "Dieses Gerät ignorieren",
+        "es": [
+          "Omitir (Olvidar) este dispositivo",
+          "Omitir este dispositivo"
+        ],
+        "ko": "이 기기 지우기",
+        "note": "Mexico: \"Olvidar este dispositivo\"."
+      },
+      {
+        "en": "Japanese – Romaji",
+        "ja": "日本語 - ローマ字",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Japanese – Kana",
+        "ja": "日本語 - かな",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "ABC – Extended",
+        "ja": null,
+        "de": "ABC – Erweitert",
+        "es": "ABC - Ampliado",
+        "ko": null
+      }
+    ],
+    "windows": [
+      {
+        "en": "Windows Settings",
+        "ja": [
+          "Windows の「設定"
+        ],
+        "de": "Einstellungen",
+        "es": "Configuración",
+        "ko": "설정",
+        "unconfirmed": [
+          "de",
+          "es",
+          "ko"
+        ]
+      },
+      {
+        "en": "Device Manager",
+        "ja": "デバイス マネージャー",
+        "de": "Geräte-Manager",
+        "es": "Administrador de dispositivos",
+        "ko": "장치 관리자"
+      },
+      {
+        "en": "Details",
+        "match": "\"Details\" tab",
+        "ja": "詳細",
+        "de": null,
+        "es": null,
+        "ko": null,
+        "note": "A tab of the device's properties in Device Manager."
+      },
+      {
+        "en": "Property",
+        "match": "\"Property\" list",
+        "ja": "プロパティ",
+        "de": null,
+        "es": null,
+        "ko": null,
+        "note": "The list on that tab."
+      },
+      {
+        "en": "Bluetooth radio supports Low Energy Peripheral Role",
+        "ja": "Bluetooth 無線は低エネルギー周辺ロールをサポートしています",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Windows display language",
+        "ja": "Windows の表示言語",
+        "de": "Windows-Anzeigesprache",
+        "es": "idioma para mostrar de Windows",
+        "ko": "Windows 표시 언어"
+      },
+      {
+        "en": "Windows app mode",
+        "ja": "Windows のアプリ モード",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "notification area",
+        "ja": "通知領域",
+        "de": "Infobereich",
+        "es": "área de notificación",
+        "ko": "알림 영역"
+      },
+      {
+        "en": "Windows Security",
+        "ja": "Windows セキュリティ",
+        "de": "Windows-Sicherheit",
+        "es": "Seguridad de Windows",
+        "ko": "Windows 보안"
+      },
+      {
+        "en": "Firewall & network protection",
+        "ja": "ファイアウォールとネットワーク保護",
+        "de": "Firewall & Netzwerkschutz",
+        "es": "Firewall y protección de red",
+        "ko": "방화벽 및 네트워크 보호",
+        "unconfirmed": [
+          "ja"
+        ]
+      },
+      {
+        "en": "App & browser control",
+        "ja": "アプリとブラウザーの制御",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Smart App Control",
+        "ja": "スマート アプリ コントロール",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Windows protected your PC",
+        "ja": "Windows によって PC が保護されました",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "More info",
+        "ja": "詳細情報",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Run anyway",
+        "ja": "実行",
+        "de": null,
+        "es": null,
+        "ko": null
+      },
+      {
+        "en": "Bluetooth & devices",
+        "ja": "Bluetooth とデバイス",
+        "de": "Bluetooth & Geräte",
+        "es": "Bluetooth & dispositivos",
+        "ko": "Bluetooth & 장치",
+        "unconfirmed": [
+          "de",
+          "es",
+          "ko"
+        ],
+        "note": "From Microsoft's support pages, some of which are machine translated: compare with the screen."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "en": "Status / Settings / Test / Log / About (tabs)",
+      "ja": "状態 / 設定 / 検証 / ログ / 情報",
+      "de": "Status / Einstellungen / Test / Protokoll / Info",
+      "es": "Estado / Ajustes / Prueba / Registro / Acerca de",
+      "ko": "상태 / 설정 / 테스트 / 로그 / 정보"
+    },
+    {
+      "en": "AirPlay receiver",
+      "ja": "受信ソフト",
+      "de": "AirPlay-Empfänger",
+      "es": "receptor AirPlay",
+      "ko": "AirPlay 수신 앱"
+    },
+    {
+      "en": "mirror window",
+      "ja": "ミラー画面",
+      "de": "Spiegelungsfenster",
+      "es": "ventana de duplicación",
+      "ko": "미러링 창"
+    },
+    {
+      "en": "touch / swipe / long press",
+      "ja": "タッチ / スワイプ / 長押し",
+      "de": "Berühren / Streichen / Langes Drücken",
+      "es": "toque / deslizar / pulsación larga",
+      "ko": "터치 / 쓸어넘기기 / 길게 누르기"
+    },
+    {
+      "en": "pinch",
+      "ja": "ピンチ",
+      "de": "Auf-/Zusammenziehen",
+      "es": "pellizcar",
+      "ko": "핀치"
+    },
+    {
+      "en": "Automation API",
+      "ja": "自動操作 API",
+      "de": "Automatisierungs-API",
+      "es": "API de automatización",
+      "ko": "자동화 API"
+    },
+    {
+      "en": "trial",
+      "ja": "試用",
+      "de": "Testversion",
+      "es": "prueba gratuita",
+      "ko": "무료 체험",
+      "note": "Spanish: always \"prueba gratuita\", because \"Prueba\" is the Test tab."
+    },
+    {
+      "en": "latency",
+      "ja": "遅延",
+      "de": "Verzögerung",
+      "es": "latencia",
+      "ko": "지연 시간"
+    },
+    {
+      "en": "version",
+      "ja": "バージョン",
+      "de": "Version",
+      "es": "versión",
+      "ko": "버전",
+      "note": "Japanese: never 版 for a version; it is only for an edition, as in Microsoft Store版."
+    },
+    {
+      "en": "user guide",
+      "ja": "ユーザーガイド",
+      "de": "Anleitung",
+      "es": "guía",
+      "ko": "가이드"
+    }
+  ],
+  "exceptions": {
+    "ja": {
+      "sameAsEnglish": [
+        "ButtonGitHub",
+        "FormatMomentum",
+        "FormatReceiverError",
+        "FormatTrayTooltip",
+        "FormatWheelStep"
+      ],
+      "spacing": [
+        "FormatKeysLatency",
+        "FormatLatencySplit",
+        "FormatScrollTail",
+        "FormatTouchLatency",
+        "KeysJapaneseHint",
+        "KeysLayoutHint",
+        "KeysNavigationTakenHint",
+        "LatencyPicturePart",
+        "LatencyTouchPart"
+      ],
+      "terms": {
+        "ApiNeedsPurchase": [
+          "IceScreen Touch"
+        ],
+        "FormatApiTrialNote": [
+          "IceScreen Touch"
+        ],
+        "FormatApiTrialUsedUp": [
+          "IceScreen Touch"
+        ],
+        "HeadlineWaitingPhone": [
+          "Bluetooth"
+        ],
+        "HintReadyLandscape": [
+          "iPhone"
+        ],
+        "LicenseIntro": [
+          "MIT License"
+        ],
+        "StepZoomUnchecked": [
+          "iPhone"
+        ],
+        "TipFirewall": [
+          "Windows"
+        ],
+        "TipReceiverGuide": [
+          "AirPlay"
+        ],
+        "TouchFailedNone": [
+          "Accessibility",
+          "Settings"
+        ],
+        "TrialEndedBody": [
+          "IceScreen Touch"
+        ],
+        "guide/(top)": [
+          "Windows"
+        ],
+        "guide/installing": [
+          "AirPlay"
+        ],
+        "guide/license-and-notes": [
+          "MIT License",
+          "iPad"
+        ],
+        "guide/the-test-tab": [
+          "IceScreen Touch"
+        ]
+      }
+    }
+  }
+}

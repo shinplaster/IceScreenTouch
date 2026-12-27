@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: MIT
 
 using System.Globalization;
+using IceScreenTouch.App.Resources;
 using IceScreenTouch.App.ViewModels;
 using IceScreenTouch.Core;
+using IceScreenTouch.Translations;
 
 namespace IceScreenTouch.App.Tests;
 
@@ -120,44 +122,31 @@ public sealed class AboutTests
     [Fact]
     public void TheGuideLinksAreTheGuideFilesOfTheRepository()
     {
-        // The About tab and the receiver list open the same two files on the main branch.
-        foreach (var culture in new[] { "en", "ja" })
+        // The About tab and the receiver list open the guide of the app's language on the main branch.
+        foreach (var culture in AppLanguage.Supported)
         {
             var top = AppInfo.UserGuideUri(CultureInfo.GetCultureInfo(culture));
             var chapter = AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture));
             Assert.StartsWith(AppInfo.RepositoryUrl + "/blob/main/docs/USER-GUIDE.", top.AbsoluteUri, StringComparison.Ordinal);
             Assert.Equal(top.AbsoluteUri, chapter.GetLeftPart(UriPartial.Path));
             Assert.Empty(top.Fragment);
-            Assert.True(File.Exists(Path.Combine(RepositoryRoot(), "docs", top.Segments[^1])));
+            Assert.Equal(TranslationSources.GuidePath(TranslationFiles.Root, culture), Path.Combine(TranslationFiles.Root, "docs", top.Segments[^1]));
         }
     }
 
     [Theory]
-    [InlineData("en", "USER-GUIDE.md")]
-    [InlineData("ja", "USER-GUIDE.ja.md")]
-    public void TheReceiverGuideAnchorIsAChapterOfTheGuide(string culture, string file)
+    [MemberData(nameof(LocalizationTests.Languages), MemberType = typeof(LocalizationTests))]
+    public void TheReceiverGuideAnchorIsAChapterOfTheGuide(string culture)
     {
-        // GitHub's anchor of a heading: lower case, spaces as hyphens, punctuation other than hyphens dropped.
-        var uri = AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture));
-        Assert.EndsWith("/docs/" + file, uri.GetLeftPart(UriPartial.Path), StringComparison.Ordinal);
-        var anchor = Uri.UnescapeDataString(uri.Fragment.TrimStart('#'));
-        var headings = File.ReadAllLines(Path.Combine(RepositoryRoot(), "docs", file))
-            .Where(l => l.StartsWith("## ", StringComparison.Ordinal))
-            .Select(l => new string([.. l[3..].Trim().ToLowerInvariant().Replace(' ', '-').Where(c => char.IsLetterOrDigit(c) || c == '-')]));
-        Assert.Contains(anchor, headings);
-    }
+        // The heading's own anchor, or an <a id> next to it (GuideTranslationTests: at the same heading as in English).
+        var anchor = Uri.UnescapeDataString(AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture)).Fragment.TrimStart('#'));
+        var guide = TranslationFiles.Guide(culture);
+        Assert.True(guide.HasAnchor(anchor), $"the '{culture}' guide has no #{anchor}");
 
-    // The nearest folder above the test assembly that has IceScreenTouch.slnx.
-    private static string RepositoryRoot()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        // Released builds open it, so it must not move with a new wording of the heading: later guides have the <a id>.
+        if (culture is not ("en" or "ja"))
         {
-            if (File.Exists(Path.Combine(dir.FullName, "IceScreenTouch.slnx")))
-            {
-                return dir.FullName;
-            }
+            Assert.Contains(anchor, guide.ExplicitAnchors);
         }
-
-        throw new InvalidOperationException("IceScreenTouch.slnx was not found above " + AppContext.BaseDirectory);
     }
 }

@@ -114,6 +114,7 @@
   <data name="StepAdapter" xml:space="preserve"><value>Bluetooth アダプタ</value></data>
   <data name="StepAdapterOk" xml:space="preserve"><value>使えます（BLE のペリフェラルになれます）</value></data>
   <data name="FormatStepAdapterUnsupported" xml:space="preserve"><value>この PC の Bluetooth は BLE ペリフェラル（周辺機器）に対応していません。ユーザーガイドの「PC の Bluetooth を確かめる」を見てください。（{0}）</value></data>
+  <data name="BleNoAdapter" xml:space="preserve"><value>Bluetooth アダプタなし</value></data>
   <data name="FormatStepAdapterError" xml:space="preserve"><value>HID サービスを公開できませんでした（{0}）。ほかに IceScreen Touch や PoC が動いていれば終了してから「再起動」を押してください。</value></data>
   <data name="StepAdapterDryRun" xml:space="preserve"><value>テスト用の設定（Bluetooth を使わない）になっています。「設定」タブで外してください。</value></data>
   <data name="StepAdapterStopped" xml:space="preserve"><value>停止中です。「開始」を押してください。</value></data>
@@ -171,6 +172,8 @@
   <data name="LabelLanguage" xml:space="preserve"><value>言語（Language）</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>自動（Windows の表示言語）</value></data>
   <data name="LanguageNote" xml:space="preserve"><value>言語の変更は、次に IceScreen Touch を起動したときに反映されます。</value></data>
+  <data name="AiTranslationNote" xml:space="preserve"><value>この翻訳は AI が作成したもので、誤りがあるかもしれません。見つけたら GitHub で知らせてください。</value></data>
+  <data name="ButtonReportTranslation" xml:space="preserve"><value>翻訳の誤りを知らせる</value></data>
   <data name="LabelTheme" xml:space="preserve"><value>画面の色（ライト／ダーク）</value></data>
   <data name="ThemeAuto" xml:space="preserve"><value>自動（Windows のアプリ モード）</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>ライト</value></data>
@@ -260,7 +263,7 @@
   <data name="FormatKeysLatency" xml:space="preserve"><value>キーがページに届くまで {0:0} ms（中央値）。</value></data>
   <data name="KeysLayoutHint" xml:space="preserve"><value>記号が JIS の配列の端末のように入りました。端末の「設定 &gt; 一般 &gt; キーボード &gt; ハードウェアキーボード」で配列を QWERTY（US）にしてください。</value></data>
   <data name="KeysJapaneseHint" xml:space="preserve"><value>端末の入力が日本語になっています。英語にして（ミラー画面で Ctrl+Space）もう一度試してください。</value></data>
-  <data name="KeysNavigationTakenHint" xml:space="preserve"><value>文字は届きましたが、Space か矢印キーがページに届きませんでした。端末の「設定 → アクセシビリティ → キーボード」で「フルキーボードアクセス」をオフにして、もう一度試してください。</value></data>
+  <data name="KeysNavigationTakenHint" xml:space="preserve"><value>文字は届きましたが、Space か矢印キーがページに届きませんでした。端末の「設定 → アクセシビリティ → キーボードと入力」（古いバージョンでは「キーボード」）で「フルキーボードアクセス」をオフにして、もう一度試してください。</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>不合格: タッチがページに届きませんでした。iPhone のズームがオンか、ページが前面にあるか確かめてください。</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value>（遅延の中央値 {0:0} ms）</value></data>
   <data name="FormatTouchPassed" xml:space="preserve"><value>合格: タッチは画面に 1:1 で届いています{0}。</value></data>

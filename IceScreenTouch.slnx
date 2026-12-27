@@ -19,5 +19,6 @@
   <Folder Name="/tools/">
     <Project Path="tools/IceScreenTouch.Bridge/IceScreenTouch.Bridge.csproj" />
     <Project Path="tools/IceScreenTouch.Probe/IceScreenTouch.Probe.csproj" />
+    <Project Path="tools/IceScreenTouch.Translations/IceScreenTouch.Translations.csproj" />
   </Folder>
 </Solution>
