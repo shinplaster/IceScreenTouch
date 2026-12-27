@@ -113,10 +113,10 @@
           <!-- The whole state in a few words, and the one thing to do next. -->
           <Border Classes="banner" Classes.ok="{Binding HeadlineOk}" Classes.waiting="{Binding HeadlineWaiting}" Classes.error="{Binding HeadlineError}">
             <StackPanel Spacing="4">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <Ellipse Classes="dot" Classes.ok="{Binding HeadlineOk}" Classes.waiting="{Binding HeadlineWaiting}" Classes.error="{Binding HeadlineError}" />
-                <TextBlock Text="{Binding Headline}" FontSize="17" FontWeight="SemiBold" />
-              </StackPanel>
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                <Ellipse Classes="dot" Classes.ok="{Binding HeadlineOk}" Classes.waiting="{Binding HeadlineWaiting}" Classes.error="{Binding HeadlineError}" VerticalAlignment="Top" Margin="0,7,0,0" />
+                <TextBlock Grid.Column="1" Text="{Binding Headline}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+              </Grid>
               <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Margin="18,0,0,0" />
               <Button Content="{x:Static res:Strings.ButtonBuy}" Command="{Binding BuyCommand}" IsVisible="{Binding IsExpired}" Margin="18,6,0,0" HorizontalAlignment="Left" />
             </StackPanel>
@@ -163,7 +163,7 @@
                       <Run Text="{Binding NumberText}" />
                       <Run Text="{Binding Title}" />
                     </TextBlock>
-                    <TextBlock Grid.Column="2" Text="{Binding Detail}" Opacity="0.7" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsOk}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Detail}" Opacity="0.7" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Detail}" IsVisible="{Binding IsOk}" VerticalAlignment="Center" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Detail}" TextWrapping="Wrap" Opacity="0.9" IsVisible="{Binding IsOpen}" Margin="0,2,0,0" />
                     <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,6,0,2" Content="{x:Static res:Strings.ButtonOpenProbe}"
                             Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenProbeCommand}">
@@ -190,7 +190,7 @@
                   <DataTemplate x:DataType="vm:ReceiverChoice">
                     <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,3">
                       <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
                         <TextBlock Text="{Binding Detail}" Classes="note" />
                       </StackPanel>
                       <Button Grid.Column="1" Content="{x:Static res:Strings.ButtonLaunch}" Command="{Binding LaunchCommand}" IsVisible="{Binding CanLaunch}" VerticalAlignment="Center" />
@@ -212,17 +212,17 @@
             <TextBlock Text="{x:Static res:Strings.SectionControls}" FontWeight="SemiBold" Margin="0,4,0,0" />
             <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="2">
               <TextBlock Grid.Row="0" Classes="label" Text="{x:Static res:Strings.ControlDragKey}" />
-              <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Static res:Strings.ControlDrag}" />
+              <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Static res:Strings.ControlDrag}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="1" Classes="label" Text="{x:Static res:Strings.ControlPinchKey}" />
-              <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static res:Strings.ControlPinch}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static res:Strings.ControlPinch}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="2" Classes="label" Text="{x:Static res:Strings.ControlAltKey}" />
               <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static res:Strings.ControlAlt}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="3" Classes="label" Text="{x:Static res:Strings.ControlRightKey}" />
-              <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static res:Strings.ControlRight}" />
+              <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static res:Strings.ControlRight}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="4" Classes="label" Text="{x:Static res:Strings.ControlWheelKey}" />
-              <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static res:Strings.ControlWheel}" />
+              <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static res:Strings.ControlWheel}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="5" Classes="label" Text="{x:Static res:Strings.ControlHomeKey}" />
-              <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Static res:Strings.ControlHome}" />
+              <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Static res:Strings.ControlHome}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="6" Classes="label" Text="Ctrl + R" />
               <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Static res:Strings.ControlRotate}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="7" Classes="label" Text="{x:Static res:Strings.ControlTypeKey}" />
@@ -245,11 +245,15 @@
         <ScrollViewer>
           <StackPanel Spacing="8" Margin="0,8,8,8">
             <TextBlock Classes="section" Text="{x:Static res:Strings.LabelReceiver}" Margin="0" />
-            <RadioButton GroupName="receiver" Content="{x:Static res:Strings.OptionStartUxPlay}" IsChecked="{Binding StartUxPlay}" />
-            <RadioButton GroupName="receiver" Content="{x:Static res:Strings.OptionAttach}" IsChecked="{Binding AttachToProcess}" />
+            <RadioButton GroupName="receiver" IsChecked="{Binding StartUxPlay}">
+              <TextBlock Text="{x:Static res:Strings.OptionStartUxPlay}" TextWrapping="Wrap" />
+            </RadioButton>
+            <RadioButton GroupName="receiver" IsChecked="{Binding AttachToProcess}">
+              <TextBlock Text="{x:Static res:Strings.OptionAttach}" TextWrapping="Wrap" />
+            </RadioButton>
 
             <StackPanel Spacing="6" IsVisible="{Binding StartUxPlay}">
-              <TextBlock Classes="label" Text="{x:Static res:Strings.LabelAirPlayName}" />
+              <TextBlock Classes="label" Text="{x:Static res:Strings.LabelAirPlayName}" TextWrapping="Wrap" />
               <TextBox Text="{Binding AirPlayName}" />
               <TextBlock Classes="label" Text="{x:Static res:Strings.LabelUxPlayPath}" />
               <DockPanel>
@@ -311,7 +315,13 @@
             <TextBlock Classes="section" Text="{x:Static res:Strings.SectionApp}" />
             <CheckBox Content="{x:Static res:Strings.OptionCloseToTray}" IsChecked="{Binding CloseToTray}" />
             <TextBlock Classes="label" Text="{x:Static res:Strings.LabelLanguage}" Margin="0,4,0,0" />
-            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" HorizontalAlignment="Stretch" />
+            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="res:LanguageChoice">
+                  <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
             <TextBlock Classes="note" Text="{x:Static res:Strings.LanguageNote}" />
             <!-- Only while the app shows a language that was translated by AI (never English or Japanese). -->
             <StackPanel Spacing="6" IsVisible="{Binding ShowAiTranslationNote}">
@@ -361,7 +371,10 @@
               </StackPanel>
             </Expander>
 
-            <Expander Header="{x:Static res:Strings.SectionAdvanced}">
+            <Expander>
+              <Expander.Header>
+                <TextBlock Text="{x:Static res:Strings.SectionAdvanced}" TextWrapping="Wrap" />
+              </Expander.Header>
               <StackPanel Spacing="8">
                 <StackPanel Spacing="6" IsVisible="{Binding StartUxPlay}">
                   <TextBlock Classes="label" Text="{x:Static res:Strings.LabelMsysBin}" TextWrapping="Wrap" />
@@ -382,8 +395,8 @@
     <TabItem Header="{x:Static res:Strings.TabProbe}" IsVisible="{Binding HasProbe}">
       <!-- The probes: Safari page on the iPhone, input sent over BLE, checked.
            Four equal buttons; the page's address shows (with a QR code) once a run waits for it. -->
-      <DockPanel DataContext="{Binding Probe}" x:DataType="vm:ProbeViewModel">
-        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,8,8,0">
+      <ScrollViewer DataContext="{Binding Probe}" x:DataType="vm:ProbeViewModel">
+        <StackPanel Spacing="10" Margin="0,8,8,8">
           <TextBlock TextWrapping="Wrap" Opacity="0.8" Text="{x:Static res:Strings.ProbeIntro}" />
 
           <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
@@ -406,13 +419,13 @@
           </DockPanel>
 
           <!-- While a run waits for its page: the address as a QR code for the iPhone's camera. -->
-          <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding ShowQr}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" IsVisible="{Binding ShowQr}">
             <ctl:QrCodeView Text="{Binding QrUrl}" Width="168" Height="168" />
-            <StackPanel VerticalAlignment="Center" Spacing="6" MaxWidth="260">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
               <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.QrHint}" />
               <SelectableTextBlock Text="{Binding QrUrl}" FontFamily="Cascadia Mono, Consolas, monospace" TextWrapping="Wrap" />
             </StackPanel>
-          </StackPanel>
+          </Grid>
 
           <ItemsControl ItemsSource="{Binding Checks}">
             <ItemsControl.ItemTemplate>
@@ -429,25 +442,27 @@
           <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
             <TextBlock Classes="label" Text="{x:Static res:Strings.LabelFirewall}" VerticalAlignment="Top" />
             <StackPanel Grid.Column="1" Spacing="6">
-              <StackPanel Orientation="Horizontal" Spacing="8">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                 <Ellipse Classes="dot" Classes.ok="{Binding FirewallOk}" Classes.waiting="{Binding FirewallWaiting}" VerticalAlignment="Top" Margin="0,5,0,0" />
-                <TextBlock Text="{Binding FirewallText}" TextWrapping="Wrap" MaxWidth="300" />
-              </StackPanel>
-              <Button Content="{x:Static res:Strings.ButtonFirewall}" Command="{Binding AllowFirewallCommand}" IsVisible="{Binding ShowFirewallButton}"
-                      ToolTip.Tip="{x:Static res:Strings.TipFirewall}" />
+                <TextBlock Grid.Column="1" Text="{Binding FirewallText}" TextWrapping="Wrap" />
+              </Grid>
+              <Button Command="{Binding AllowFirewallCommand}" IsVisible="{Binding ShowFirewallButton}" ToolTip.Tip="{x:Static res:Strings.TipFirewall}">
+                <TextBlock Text="{x:Static res:Strings.ButtonFirewall}" TextWrapping="Wrap" />
+              </Button>
             </StackPanel>
           </Grid>
 
           <TextBlock Classes="section" Text="{x:Static res:Strings.SectionDetails}" />
+          <!-- A fixed height: inside the scroll viewer the list would otherwise grow with its lines. -->
+          <ListBox Classes="log" ItemsSource="{Binding Output}" FontFamily="Cascadia Mono, Consolas, monospace" FontSize="11" Height="200">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <SelectableTextBlock Text="{Binding}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
         </StackPanel>
-        <ListBox Classes="log" ItemsSource="{Binding Output}" FontFamily="Cascadia Mono, Consolas, monospace" FontSize="11" Margin="0,4,0,0">
-          <ListBox.ItemTemplate>
-            <DataTemplate x:DataType="x:String">
-              <SelectableTextBlock Text="{Binding}" TextWrapping="Wrap" />
-            </DataTemplate>
-          </ListBox.ItemTemplate>
-        </ListBox>
-      </DockPanel>
+      </ScrollViewer>
     </TabItem>
 
     <TabItem Header="{x:Static res:Strings.TabLog}">
