@@ -726,7 +726,7 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
                 var info = await BleAdapterInfo.GetDefaultAsync(cancellationToken).ConfigureAwait(false);
                 if (!info.CanBeHidPeripheral)
                 {
-                    _bleDetail = info.Describe();
+                    _bleDetail = info.Present ? info.Describe() : Strings.BleNoAdapter;
                     _ble = BleState.Unsupported;
                     log.Write($"[hid ] no Bluetooth LE adapter with peripheral role support ({info.Describe()})");
                     return OfflineSink.Instance;

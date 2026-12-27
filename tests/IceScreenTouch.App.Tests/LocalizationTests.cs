@@ -51,33 +51,38 @@ public sealed partial class LocalizationTests
     [GeneratedRegex(@"\{(\d+)(?:[,:][^}]*)?\}")]
     private static partial Regex Placeholder();
 
-    private static Dictionary<string, string> Entries(string culture)
+    /// <summary>The languages of the app, for the tests that go through all of them.</summary>
+    public static TheoryData<string> Languages => [.. AppLanguage.Supported];
+
+    // The built resources of one language, without a fallback (English is the neutral culture).
+    private static Dictionary<string, string> Entries(string language)
     {
-        var set = Strings.ResourceManager.GetResourceSet(CultureInfo.GetCultureInfo(culture), createIfNotExists: true, tryParents: false)
-            ?? throw new InvalidOperationException($"no resources for '{culture}'");
+        var culture = language == "en" ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(language);
+        var set = Strings.ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)
+            ?? throw new InvalidOperationException($"no resources for '{language}'");
         return set.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!, StringComparer.Ordinal);
     }
 
     private static int[] Placeholders(string text) =>
         [.. Placeholder().Matches(text).Select(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture)).Distinct().Order()];
 
-    [Fact]
-    public void JapaneseHasTheSameNamesAsEnglish()
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void EveryLanguageHasTheSameNamesAsEnglish(string culture)
     {
-        var en = Entries(CultureInfo.InvariantCulture.Name);
-        var ja = Entries("ja");
+        var en = Entries("en");
+        var other = Entries(culture);
 
         Assert.NotEmpty(en);
-        Assert.Empty(en.Keys.Except(ja.Keys));
-        Assert.Empty(ja.Keys.Except(en.Keys));
+        Assert.Empty(en.Keys.Except(other.Keys));
+        Assert.Empty(other.Keys.Except(en.Keys));
     }
 
     [Theory]
-    [InlineData("")]
-    [InlineData("ja")]
+    [MemberData(nameof(Languages))]
     public void EveryTextIsFilledAndFormatsHaveTheirPlaceholders(string culture)
     {
-        var en = Entries(CultureInfo.InvariantCulture.Name);
+        var en = Entries("en");
         foreach (var (name, text) in Entries(culture))
         {
             Assert.False(string.IsNullOrWhiteSpace(text), $"{culture}/{name} is empty");
@@ -111,10 +116,36 @@ public sealed partial class LocalizationTests
             Assert.Equal("Status", Strings.TabStatus);
         }
 
-        using (new UiCulture("de-DE"))
+        // A language without text of its own. "Status" alone would not tell it from German.
+        using (new UiCulture("fr-FR"))
         {
             Assert.Equal("Status", Strings.TabStatus);
+            Assert.Equal("Settings", Strings.TabSettings);
         }
+    }
+
+    [Theory]
+    [InlineData("en", "en")]
+    [InlineData("en-GB", "en")]
+    [InlineData("ja", "ja")]
+    [InlineData("ja-JP", "ja")]
+    [InlineData("fr-FR", "en")]
+    [InlineData("", "en")]
+    public void ACultureGetsTheLanguageOfItsText(string culture, string expected)
+    {
+        Assert.Equal(expected, AppLanguage.Of(CultureInfo.GetCultureInfo(culture)));
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void TheLanguageOfACultureIsTheOneTheResourcesUse(string culture)
+    {
+        // A region the app does not name gets the language's text and is told as that language (guide links, the AI note).
+        var region = CultureInfo.CreateSpecificCulture(culture);
+        using var _ = new UiCulture(region.Name);
+
+        Assert.Equal(culture, AppLanguage.Of(region));
+        Assert.Equal(Entries(culture)[nameof(Strings.TabSettings)], Strings.TabSettings);
     }
 
     [Fact]
@@ -141,7 +172,7 @@ public sealed partial class LocalizationTests
     [Fact]
     public void ScreenPresetsHaveTextInEveryLanguage()
     {
-        foreach (var culture in (string[])["en-US", "ja-JP"])
+        foreach (var culture in AppLanguage.Supported)
         {
             using var _ = new UiCulture(culture);
             foreach (var preset in ScreenPreset.All)
@@ -181,10 +212,18 @@ public sealed partial class LocalizationTests
         Assert.Equal(expected, new AppSettings { Language = stored }.Normalize().Language);
     }
 
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void EverySupportedLanguageCanBeStored(string code)
+    {
+        Assert.Equal(code, AppLanguage.Normalize(code));
+        Assert.Equal(code, new AppSettings { Language = code }.Normalize().Language);
+    }
+
     [Fact]
     public void LanguageChoicesStartWithAutomatic()
     {
-        Assert.Equal([null, "en", "ja"], AppLanguage.Choices.Select(c => c.Code));
+        Assert.Equal([null, .. AppLanguage.Supported], AppLanguage.Choices.Select(c => c.Code));
         Assert.All(AppLanguage.Choices, c => Assert.False(string.IsNullOrWhiteSpace(c.Name)));
     }
 }

@@ -108,7 +108,7 @@ public sealed record AppSettings
     /// <summary>Do not use Bluetooth; record the touches instead (for testing).</summary>
     public bool DryRun { get; init; }
 
-    /// <summary>Language of the user interface ("en", "ja"); null = the OS display language.</summary>
+    /// <summary>Language of the user interface (a code of <see cref="AppLanguage.Supported"/>); null = the OS display language.</summary>
     public string? Language { get; init; }
 
     /// <summary>Light or dark ("light", "dark"); null = the Windows app mode.</summary>

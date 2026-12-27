@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Shin-plaster
 // SPDX-License-Identifier: MIT
 
+using System.Collections;
 using System.Diagnostics;
 using System.Globalization;
 using System.Net;
@@ -114,20 +115,27 @@ internal static class SelfCheck
 
         await Check("strings", () =>
         {
-            // The neutral text is in the main assembly, every other language in a satellite assembly of the bundle.
-            var en = Strings.ResourceManager.GetString(nameof(Strings.TabStatus), CultureInfo.InvariantCulture);
-            var found = new List<string>();
-            foreach (var code in AppLanguage.Supported.Where(c => c != "en"))
+            // The neutral text is in the main assembly, every other language in a satellite assembly of the bundle. A language is
+            // told by its own resource set, not by a text that differs from English: "Status" is "Status" in German too.
+            Dictionary<string, string?> Texts(string code)
             {
-                var culture = CultureInfo.GetCultureInfo(code);
+                var culture = code == "en" ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(code);
                 var set = Strings.ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
-                var text = set?.GetString(nameof(Strings.TabStatus));
-                Expect(!string.IsNullOrEmpty(text) && text != en, $"no '{code}' text (satellite assembly missing?)");
-                found.Add($"{code} \"{text}\"");
+                Expect(set is not null, $"no '{code}' text (satellite assembly missing?)");
+                return set!.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => e.Value as string, StringComparer.Ordinal);
             }
 
-            Expect(!string.IsNullOrEmpty(en), "no neutral (English) text");
-            return Task.FromResult($"en \"{en}\", {string.Join(", ", found)}; UI language {CultureInfo.CurrentUICulture.Name}");
+            var names = Texts("en").Keys;
+            var found = new List<string>();
+            foreach (var code in AppLanguage.Supported)
+            {
+                var texts = Texts(code);
+                var missing = names.Where(n => string.IsNullOrWhiteSpace(texts.GetValueOrDefault(n))).ToList();
+                Expect(names.Count > 0 && missing.Count == 0, $"'{code}' has no text for: {string.Join(", ", missing)}");
+                found.Add($"{code} \"{texts[nameof(Strings.TabStatus)]}\"");
+            }
+
+            return Task.FromResult($"{string.Join(", ", found)}, {names.Count} texts each; UI language {CultureInfo.CurrentUICulture.Name}");
         }).ConfigureAwait(false);
 
         await Check("about", () =>

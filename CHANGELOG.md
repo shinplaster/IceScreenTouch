@@ -22,6 +22,26 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Keyboard layout on the device** (Settings > Keyboard): iPhone and iPad read the PC's keys with the layout of the
+  keyboard language selected on them. Choose German or Spanish here to type symbols, umlauts and accented letters
+  correctly. The default is US, as before.
+- Characters typed with AltGr and with dead keys (´, ^, ¨…) on the PC are sent to the device. This includes `^` and `` ` ``
+  typed as a dead key and Space, and `'` and `"` on the U.S. International layout, with the device's layout set to US.
+
+### Changed
+
+- **Typing test**: it types with the layout chosen under "Keyboard layout on the device", and when the device reads the keys
+  with another one, the hint names the layout to choose.
+- **Typing test**: when Space and the arrow keys do not arrive, the hint names the setting of current iPadOS versions too
+  (Settings > Accessibility > Keyboards & Typing; "Keyboards" on older versions).
+- **Japanese**: with no Bluetooth adapter in the PC, the Status tab says so in Japanese (it said "no Bluetooth adapter").
+
+### Fixed
+
+- On a PC with a Korean keyboard, the Hanja key no longer switches the device's input source.
+
 ## [0.5.1] - 2026-12-24
 
 ### Changed

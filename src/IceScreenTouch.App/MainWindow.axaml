@@ -313,6 +313,11 @@
             <TextBlock Classes="label" Text="{x:Static res:Strings.LabelLanguage}" Margin="0,4,0,0" />
             <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" HorizontalAlignment="Stretch" />
             <TextBlock Classes="note" Text="{x:Static res:Strings.LanguageNote}" />
+            <!-- Only while the app shows a language that was translated by AI (never English or Japanese). -->
+            <StackPanel Spacing="6" IsVisible="{Binding ShowAiTranslationNote}">
+              <TextBlock Classes="note" Text="{x:Static res:Strings.AiTranslationNote}" />
+              <Button Content="{x:Static res:Strings.ButtonReportTranslation}" Click="OpenIssues" />
+            </StackPanel>
             <TextBlock Classes="label" Text="{x:Static res:Strings.LabelTheme}" Margin="0,4,0,0" />
             <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" />
 
