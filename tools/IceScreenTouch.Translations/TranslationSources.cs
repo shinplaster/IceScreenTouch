@@ -73,7 +73,8 @@ public static class TranslationSources
     /// <summary>
     /// The texts of one language of the listing CSV by field name (columns Field, ID, Type, default, then one per language
     /// such as <c>de-de</c>). Empty fields, pictures and switches are left out, and so are the search terms, which every
-    /// language chooses for itself.
+    /// language chooses for itself. Of a language with several columns (<c>es-es</c>, <c>es-mx</c>) the first one is read, and
+    /// only the fields that all of them have.
     /// </summary>
     public static IReadOnlyDictionary<string, string> Listing(string csv, string language)
     {
@@ -81,13 +82,13 @@ public static class TranslationSources
         var header = rows[0];
         var columns = Enumerable.Range(4, Math.Max(0, header.Count - 4))
             .Where(i => IsLanguage(header[i], language)).ToList();
-        if (columns.Count != 1)
+        if (columns.Count == 0)
         {
-            throw new InvalidDataException($"the CSV has {columns.Count} columns for '{language}', not one: {string.Join(", ", header)}");
+            throw new InvalidDataException($"the CSV has no column for '{language}': {string.Join(", ", header)}");
         }
 
         return rows.Skip(1)
-            .Where(r => r.Count > columns[0] && r[2] == "Text" && !r[0].StartsWith("SearchTerm", StringComparison.Ordinal) && r[columns[0]].Length > 0)
+            .Where(r => r.Count > columns[^1] && r[2] == "Text" && !r[0].StartsWith("SearchTerm", StringComparison.Ordinal) && columns.All(c => r[c].Length > 0))
             .ToDictionary(r => r[0], r => r[columns[0]], StringComparer.Ordinal);
     }
 

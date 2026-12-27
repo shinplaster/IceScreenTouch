@@ -156,7 +156,10 @@
         "en": "Forget This Device",
         "ja": "このデバイスの登録を解除",
         "de": "Dieses Gerät ignorieren",
-        "es": "Omitir este dispositivo",
+        "es": [
+          "Omitir (Olvidar) este dispositivo",
+          "Omitir este dispositivo"
+        ],
         "ko": "이 기기 지우기",
         "note": "Mexico: \"Olvidar este dispositivo\"."
       },

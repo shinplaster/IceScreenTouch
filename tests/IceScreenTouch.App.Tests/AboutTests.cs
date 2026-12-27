@@ -138,7 +138,7 @@ public sealed class AboutTests
     [MemberData(nameof(LocalizationTests.Languages), MemberType = typeof(LocalizationTests))]
     public void TheReceiverGuideAnchorIsAChapterOfTheGuide(string culture)
     {
-        // The heading's own anchor, or an <a id> next to it (its place among the chapters is the same in every guide).
+        // The heading's own anchor, or an <a id> next to it (GuideTranslationTests: at the same heading as in English).
         var anchor = Uri.UnescapeDataString(AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture)).Fragment.TrimStart('#'));
         var guide = TranslationFiles.Guide(culture);
         Assert.True(guide.HasAnchor(anchor), $"the '{culture}' guide has no #{anchor}");

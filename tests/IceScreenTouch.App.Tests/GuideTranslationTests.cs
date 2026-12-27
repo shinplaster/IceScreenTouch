@@ -36,6 +36,19 @@ public sealed partial class GuideTranslationTests
     }
 
     [Fact]
+    public void EveryGuideBeginsWithLinksToTheOtherLanguages()
+    {
+        TranslationFiles.AssertNone(AppLanguage.Supported.SelectMany(language =>
+        {
+            var links = GuideDocument.Links(TranslationFiles.Guide(language).Chapters[0].Text);
+            return AppLanguage.Supported.Where(l => l != language)
+                .Select(l => Path.GetFileName(TranslationSources.GuidePath(TranslationFiles.Root, l)))
+                .Where(file => !links.Contains(file))
+                .Select(file => $"{language}: no link to {file} before the first chapter");
+        }));
+    }
+
+    [Fact]
     public void TheComparisonFindsWhatATranslationLost()
     {
         const string English = """
@@ -78,6 +91,10 @@ public sealed partial class GuideTranslationTests
         Assert.Contains(Find("(#the-end)", "(#ende)"), d => d.Contains("links", StringComparison.Ordinal));
         Assert.Contains(Find("### Alpha", "### Beta"), d => d.StartsWith("receivers", StringComparison.Ordinal));
         Assert.Contains(Find("| [Alpha](https://a.example/) | x |\n| [Beta](https://b.example/) | x |", "| [Beta](https://b.example/) | x |\n| [Alpha](https://a.example/) | x |"), d => d.StartsWith("receivers", StringComparison.Ordinal));
+        Assert.Contains(Find("<a id=\"the-end\"></a>\n## Ende\n", "## Ende\n<a id=\"the-end\"></a>\n"), d => d.StartsWith("anchors", StringComparison.Ordinal));
+        Assert.Contains(Find("<a id=\"the-end\"></a>", "<a id=\"the-end\"></a>\nText"), d => d.StartsWith("anchors", StringComparison.Ordinal));
+        Assert.Contains(Find("### Alpha", "<a id=\"the-end\"></a>\n### Alpha"), d => d.StartsWith("anchors", StringComparison.Ordinal));
+        Assert.Empty(Find("<a id=\"the-end\"></a>", "<a id=\"other\"></a>\n<a id=\"the-end\"></a>\n"));
         Assert.Contains(BrokenLinks(GuideDocument.Parse(German.Replace("<a id=\"the-end\"></a>", string.Empty, StringComparison.Ordinal))), l => l == "#the-end");
     }
 
@@ -134,9 +151,14 @@ public sealed partial class GuideTranslationTests
             }
         }
 
-        if (!headingAnchors && en.ExplicitAnchors.Except(other.ExplicitAnchors).ToList() is { Count: > 0 } lost)
+        // An <a id> with the anchor of an English heading is at the same heading: links and released builds open it.
+        foreach (var (heading, index) in en.Headings.Select((h, i) => (h, i)))
         {
-            yield return $"no <a id> for: {string.Join(", ", lost)}";
+            var ids = other.ExplicitAnchors.Count(a => a == heading.Anchor);
+            if (ids > 1 || (ids == 1 && other.AnchoredHeadings.GetValueOrDefault(heading.Anchor, -1) != index))
+            {
+                yield return $"anchors: <a id=\"{heading.Anchor}\"> has to be once, just before the heading of \"{heading.Text}\"";
+            }
         }
     }
 

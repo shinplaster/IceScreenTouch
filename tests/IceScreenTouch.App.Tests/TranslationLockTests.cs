@@ -83,6 +83,10 @@ public sealed class TranslationLockTests
         Assert.Equal("One, \"two\"\nthree", en["Description"].ReplaceLineEndings("\n"));
         Assert.Equal("Eins", TranslationSources.Listing(Csv, "de")["Description"]);
         Assert.Throws<InvalidDataException>(() => TranslationSources.Listing(Csv, "ko"));
+
+        // Two columns of one language: a field that one of them does not have is missing.
+        var es = TranslationSources.Listing("Field,ID,Type,default,es-es,es-mx\nTitle,4,Text,,Uno,Dos\nDescription,2,Text,,Tres,\n", "es");
+        Assert.Equal([KeyValuePair.Create("Title", "Uno")], es);
     }
 
     [Theory]

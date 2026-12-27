@@ -23,9 +23,10 @@ public sealed partial class GuideDocument
     /// <summary>The name of the part before the first chapter (no anchor can have parentheses).</summary>
     public const string Top = "(top)";
 
-    private GuideDocument(IReadOnlyList<GuideChapter> chapters, string text)
+    private GuideDocument(IReadOnlyList<GuideChapter> chapters, IReadOnlyDictionary<string, int> anchoredHeadings, string text)
     {
         Chapters = chapters;
+        AnchoredHeadings = anchoredHeadings;
         ExplicitAnchors = [.. IdPattern().Matches(text).Select(m => m.Groups[1].Value)];
     }
 
@@ -34,6 +35,12 @@ public sealed partial class GuideDocument
 
     /// <summary>The anchors set with <c>&lt;a id="..."&gt;</c>, in order.</summary>
     public IReadOnlyList<string> ExplicitAnchors { get; }
+
+    /// <summary>
+    /// The index in <see cref="Headings"/> of the heading below each <c>&lt;a id&gt;</c>, with nothing but empty lines and other
+    /// anchors in between. An anchor that is somewhere else is not here.
+    /// </summary>
+    public IReadOnlyDictionary<string, int> AnchoredHeadings { get; }
 
     /// <summary>All headings.</summary>
     public IEnumerable<GuideHeading> Headings => Chapters.SelectMany(c => c.Headings);
@@ -50,6 +57,9 @@ public sealed partial class GuideDocument
         var anchor = Top;
         var headings = new List<GuideHeading>();
         var lines = new List<string>();
+        var anchored = new Dictionary<string, int>(StringComparer.Ordinal);
+        var waiting = new List<string>();
+        var count = 0;
         var fenced = false;
         foreach (var line in markdown.ReplaceLineEndings("\n").Split('\n'))
         {
@@ -69,13 +79,24 @@ public sealed partial class GuideDocument
                 }
 
                 headings.Add(heading);
+                waiting.ForEach(id => anchored.TryAdd(id, count));
+                waiting.Clear();
+                count++;
+            }
+            else if (!fenced && AnchorLine().IsMatch(line))
+            {
+                waiting.AddRange(IdPattern().Matches(line).Select(m => m.Groups[1].Value));
+            }
+            else if (line.Trim().Length > 0)
+            {
+                waiting.Clear();
             }
 
             lines.Add(line);
         }
 
         chapters.Add(new(anchor, headings, Join(lines)));
-        return new(chapters, markdown);
+        return new(chapters, anchored, markdown);
     }
 
     /// <summary>
@@ -113,6 +134,9 @@ public sealed partial class GuideDocument
 
     [GeneratedRegex(@"<a id=""([^""]+)"">")]
     private static partial Regex IdPattern();
+
+    [GeneratedRegex(@"^\s*(<a id=""[^""]+""></a>\s*)+$")]
+    private static partial Regex AnchorLine();
 
     [GeneratedRegex(@"\]\(([^)\s]+)\)|<(https?://[^>\s]+)>")]
     private static partial Regex LinkPattern();

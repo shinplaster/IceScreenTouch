@@ -126,7 +126,7 @@ public sealed class TranslationTests
         Assert.False(AppLanguage.IsAiTranslated("ja"));
 
         // A new language counts as translated by AI until a person has checked it.
-        Assert.True(AppLanguage.IsAiTranslated("de"));
+        Assert.True(AppLanguage.IsAiTranslated("fr"));
 
         foreach (var language in AppLanguage.Supported)
         {

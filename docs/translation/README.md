@@ -17,7 +17,7 @@ How the text of IceScreen Touch is translated and kept in step. English is the s
 - Keep `{0}`, line breaks, and spaces at the start and the end: some texts are put after another one.
 - Style: German uses "Sie", Spanish uses "tú" in one version for all regions, Korean uses 합니다 / 하세요. Buttons are infinitives in German and Spanish, nouns in Korean.
 - The user guide does not recommend a receiver. A translation keeps the name order and the links, and adds no praise.
-- The guide of a language other than English and Japanese has an `<a id>` for each place that a link leads to, with the English anchor (`<a id="installing-an-airplay-receiver"></a>` and so on), because released builds open them.
+- The guide of a language other than English and Japanese has an `<a id>` for each place that a link leads to, with the English anchor (`<a id="installing-an-airplay-receiver"></a>` and so on) on a line of its own before the heading, because released builds open them.
 - Every language that no person has checked says that it was translated by AI and where to report mistakes: the settings tab does it by itself (`AppLanguage.IsAiTranslated`), the guide before its first chapter.
 
 ## When the English text changes
@@ -53,7 +53,7 @@ Search terms are left out: every language chooses its own. Screenshot captions a
 
 1. `Strings.<code>.resx`, with every name of `Strings.resx`.
 2. The code in `AppLanguage.Supported` and `AppLanguage.Choices`.
-3. `docs/USER-GUIDE.<code>.md`, and its line in the table of `AppInfo.cs`.
+3. `docs/USER-GUIDE.<code>.md`, its line in the table of `AppInfo.cs`, and links between it and the guides of all other languages before the first chapter of each.
 4. `<Resource Language="..." />` in `packaging/msix/Package.appxmanifest` (the Store then asks for a listing in that language).
 5. In `glossary.json`, the language's word for each of the `terms` (German, Spanish and Korean are there), and its `exceptions` as far as the tests ask for them.
 6. After the translation was read against the English text: `accept app <code> --all` and `accept guide <code> --all`.
