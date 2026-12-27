@@ -22,6 +22,11 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Small windows**: on the Test tab the text beside the QR code is no longer cut off at the smallest window size, and the
+  tab scrolls. Long texts wrap instead of being cut off.
+
 ## [0.5.1] - 2026-12-24
 
 ### Changed
