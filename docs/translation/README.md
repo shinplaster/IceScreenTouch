@@ -55,5 +55,5 @@ Search terms are left out: every language chooses its own. Screenshot captions a
 2. The code in `AppLanguage.Supported` and `AppLanguage.Choices`.
 3. `docs/USER-GUIDE.<code>.md`, and its line in the table of `AppInfo.cs`.
 4. `<Resource Language="..." />` in `packaging/msix/Package.appxmanifest` (the Store then asks for a listing in that language).
-5. The exceptions of the language in `glossary.json`, as far as the tests ask for them.
+5. In `glossary.json`, the language's word for each of the `terms` (German, Spanish and Korean are there), and its `exceptions` as far as the tests ask for them.
 6. After the translation was read against the English text: `accept app <code> --all` and `accept guide <code> --all`.

@@ -84,4 +84,17 @@ public sealed class TranslationLockTests
         Assert.Equal("Eins", TranslationSources.Listing(Csv, "de")["Description"]);
         Assert.Throws<InvalidDataException>(() => TranslationSources.Listing(Csv, "ko"));
     }
+
+    [Theory]
+    [InlineData("de-de", "de", true)]
+    [InlineData("de", "de", true)]
+    [InlineData("pt-br", "pt-BR", true)]
+    [InlineData("zh-hans", "zh-Hans", true)]
+    [InlineData("zh-CN", "zh-Hans", true)]
+    [InlineData("zh-TW", "zh-Hans", false)]
+    [InlineData("pt-pt", "pt-BR", false)]
+    [InlineData("fr-fr", "en", false)]
+    [InlineData("", "en", false)]
+    public void ATagWithARegionBelongsToTheLanguageAboveIt(string tag, string language, bool expected) =>
+        Assert.Equal(expected, TranslationSources.IsLanguage(tag, language));
 }

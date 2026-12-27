@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Shin-plaster
 // SPDX-License-Identifier: MIT
 
+using System.Text.Json;
+using System.Xml;
 using IceScreenTouch.App.Resources;
 using IceScreenTouch.Translations;
 
@@ -30,12 +32,12 @@ if (arguments.IndexOf("--store") is var option and >= 0)
     arguments.RemoveRange(option, 2);
 }
 
-var root = TranslationSources.RepositoryRoot(Directory.GetCurrentDirectory());
-var lockPath = TranslationSources.LockPath(root);
-var record = File.Exists(lockPath) ? TranslationLock.Parse(File.ReadAllText(lockPath)) : TranslationLock.Empty();
-
+var root = string.Empty;
 try
 {
+    root = TranslationSources.RepositoryRoot(Directory.GetCurrentDirectory());
+    var lockPath = TranslationSources.LockPath(root);
+    var record = File.Exists(lockPath) ? ReadRecord(lockPath) : TranslationLock.Empty();
     switch (arguments)
     {
         case ["check"]:
@@ -47,7 +49,9 @@ try
             Console.WriteLine(problems.Count == 0 ? "Every translation follows the English text." : $"{problems.Count} to look at.");
             return problems.Count == 0 ? 0 : 1;
 
-        case ["accept", (TranslationSources.App or TranslationSources.Guide or TranslationSources.Store) and var section, var language, _, ..] when language != "en":
+        case ["accept", (TranslationSources.App or TranslationSources.Guide or TranslationSources.Store) and var section, var code, _, ..] when AppLanguage.Normalize(code) != "en":
+            // Windows finds the files of "JA" too, but the record would get a second language.
+            var language = AppLanguage.Normalize(code) ?? code;
             var english = Texts(section, "en");
             var translated = Texts(section, language);
             var names = arguments.Skip(3).ToList();
@@ -76,7 +80,7 @@ try
             return Fail(Usage);
     }
 }
-catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException)
+catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or ArgumentException or XmlException)
 {
     return Fail(ex.Message);
 }
@@ -87,6 +91,18 @@ IReadOnlyDictionary<string, string> Texts(string section, string language) => se
     TranslationSources.Guide => TranslationSources.Chapters(File.ReadAllText(TranslationSources.GuidePath(root, language))),
     _ => TranslationSources.Listing(File.ReadAllText(csvPath ?? throw new ArgumentException("the Store texts need --store <listing.csv>")), language),
 };
+
+static TranslationLock ReadRecord(string path)
+{
+    try
+    {
+        return TranslationLock.Parse(File.ReadAllText(path));
+    }
+    catch (JsonException ex)
+    {
+        throw new InvalidDataException($"{path} is not valid JSON (a merge conflict?): {ex.Message}", ex);
+    }
+}
 
 static int Fail(string message)
 {

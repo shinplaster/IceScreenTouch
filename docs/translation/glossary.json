@@ -58,7 +58,7 @@
         "de": "Pos1",
         "es": "Inicio",
         "ko": "Home",
-        "note": "The key of the PC keyboard. The home button and the Home Screen of the iPhone are other words."
+        "note": "The key of the PC keyboard. The home button and the Home Screen of the iPhone are other words. Source of the key names: https://support.microsoft.com/<locale>/topic/dcc61a57-8ff0-cffe-9796-cb9706c75eec (German in capitals there; the Korean page calls the single key \"홈\")."
       }
     ],
     "ios": [
@@ -128,7 +128,7 @@
         "de": "Tastaturen & Texteingabe",
         "es": "Teclados y escritura",
         "ko": "키보드 및 입력",
-        "note": "The name since iPadOS 26. iPadOS 18 has the next one, so texts give both."
+        "note": "The name since iPadOS 26. iPadOS 18 has the next one, so texts give both. Source: https://support.apple.com/<locale>/guide/ipad/ipad5f765d6f/26/ipados"
       },
       {
         "en": "Keyboards",
@@ -139,7 +139,7 @@
         ],
         "es": "Teclados",
         "ko": "키보드",
-        "note": "Accessibility > Keyboards in iPadOS 18 (German: \"Tastatur\"). The list under General > Keyboard is \"Tastaturen\" in German."
+        "note": "Accessibility > Keyboards in iPadOS 18 (German: \"Tastatur\"). The list under General > Keyboard is \"Tastaturen\" in German. Source: https://support.apple.com/<locale>/guide/ipad/ipad5f765d6f/18.0/ipados"
       },
       {
         "en": "Full Keyboard Access",

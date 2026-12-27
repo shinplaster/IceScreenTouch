@@ -50,9 +50,10 @@ public sealed partial class GuideTranslationTests
             ## The end
             <https://c.example/>
             """;
-        const string German = """
+        const string German = $"""
             # Anleitung
             [English](USER-GUIDE.md)
+            Von einer KI übersetzt, [Fehler melden]({AppInfo.IssuesUrl}).
             <a id="installing-an-airplay-receiver"></a>
             ## Einen Empfänger installieren
             | [Alpha](https://a.example/) | x |
@@ -73,6 +74,7 @@ public sealed partial class GuideTranslationTests
         Assert.Contains(Find("## Ende", "Ende"), d => d.StartsWith("headings", StringComparison.Ordinal));
         Assert.Contains(Find("`a.exe`", "a.exe"), d => d.Contains("code", StringComparison.Ordinal));
         Assert.Contains(Find("https://c.example/", "https://d.example/"), d => d.Contains("links", StringComparison.Ordinal));
+        Assert.Contains(Find("<https://c.example/>", $"<https://c.example/> <{AppInfo.IssuesUrl}>"), d => d.Contains("links", StringComparison.Ordinal));
         Assert.Contains(Find("(#the-end)", "(#ende)"), d => d.Contains("links", StringComparison.Ordinal));
         Assert.Contains(Find("### Alpha", "### Beta"), d => d.StartsWith("receivers", StringComparison.Ordinal));
         Assert.Contains(Find("| [Alpha](https://a.example/) | x |\n| [Beta](https://b.example/) | x |", "| [Beta](https://b.example/) | x |\n| [Alpha](https://a.example/) | x |"), d => d.StartsWith("receivers", StringComparison.Ordinal));
@@ -105,9 +107,10 @@ public sealed partial class GuideTranslationTests
 
         foreach (var (e, o) in en.Chapters.Zip(other.Chapters))
         {
-            // The first part links to the guides of the other languages: every guide to other ones.
+            // The first part links to the guides of the other languages (every guide to other ones), and that of an AI
+            // translation to the page for reporting mistakes (TranslationTests.OnlyAnAiTranslationSaysSo).
             string[] Links(string text) => [.. GuideDocument.Links(text)
-                .Where(l => e.Anchor != GuideDocument.Top || !l.StartsWith("USER-GUIDE", StringComparison.Ordinal))
+                .Where(l => e.Anchor != GuideDocument.Top || !(l.StartsWith("USER-GUIDE", StringComparison.Ordinal) || l == AppInfo.IssuesUrl))
                 .Select(l => l.StartsWith('#') && headingAnchors ? "#" : TranslatedDocument().Replace(l, "$1.md"))
                 .Order(StringComparer.Ordinal)];
             if (OnlyInOne(Links(e.Text), Links(o.Text)) is { Length: > 0 } links)

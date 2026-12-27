@@ -111,9 +111,6 @@ public sealed class TranslationLock
         return Encoding.UTF8.GetString(stream.ToArray()) + "\n";
     }
 
-    /// <summary>The languages recorded for a section.</summary>
-    public IReadOnlyCollection<string> Languages(string section) => _sections.TryGetValue(section, out var languages) ? languages.Keys : [];
-
     /// <summary>The translations of one language that do not follow <paramref name="english"/>.</summary>
     public IReadOnlyList<TranslationProblem> Check(string section, string language, IReadOnlyDictionary<string, string> english)
     {

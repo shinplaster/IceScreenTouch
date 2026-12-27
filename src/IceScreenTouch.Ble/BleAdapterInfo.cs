@@ -31,7 +31,7 @@ public sealed record BleAdapterInfo(bool Present, bool LowEnergySupported, bool 
             adapter.BluetoothAddress.ToString("X12", System.Globalization.CultureInfo.InvariantCulture));
     }
 
-    /// <summary>A one-line explanation in English, for the log and the tools. The app has its own text for "no adapter".</summary>
+    /// <summary>A one-line explanation in English, for the log, the tools and the Status tab, which has its own text only for "no adapter".</summary>
     public string Describe() => !Present
         ? "no Bluetooth adapter"
         : $"adapter {Address}: LE supported = {LowEnergySupported}, peripheral role supported = {PeripheralRoleSupported}";

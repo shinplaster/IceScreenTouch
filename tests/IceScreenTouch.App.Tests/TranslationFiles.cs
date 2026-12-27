@@ -76,9 +76,14 @@ internal sealed class Glossary
         }
 
         return new(
-            Texts(own.GetProperty("sameAsEnglish")).ToHashSet(StringComparer.Ordinal),
-            Texts(own.GetProperty("spacing")).ToHashSet(StringComparer.Ordinal),
-            own.GetProperty("terms").EnumerateObject().ToDictionary(p => p.Name, p => (IReadOnlySet<string>)Texts(p.Value).ToHashSet(StringComparer.Ordinal), StringComparer.Ordinal));
+            Names("sameAsEnglish"),
+            Names("spacing"),
+            own.TryGetProperty("terms", out var terms)
+                ? terms.EnumerateObject().ToDictionary(p => p.Name, p => (IReadOnlySet<string>)Texts(p.Value).ToHashSet(StringComparer.Ordinal), StringComparer.Ordinal)
+                : new Dictionary<string, IReadOnlySet<string>>());
+
+        // A language lists only the kinds it needs.
+        HashSet<string> Names(string kind) => own.TryGetProperty(kind, out var names) ? Texts(names).ToHashSet(StringComparer.Ordinal) : [];
     }
 
     private static GlossaryTerm ReadTerm(JsonElement term)

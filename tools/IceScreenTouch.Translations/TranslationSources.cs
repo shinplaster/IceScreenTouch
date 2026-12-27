@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Shin-plaster
 // SPDX-License-Identifier: MIT
 
+using System.Globalization;
 using System.Text;
 using System.Xml.Linq;
 
@@ -43,6 +44,23 @@ public static class TranslationSources
     public static string GuidePath(string root, string language) =>
         Path.Combine(root, "docs", language == "en" ? "USER-GUIDE.md" : $"USER-GUIDE.{language}.md");
 
+    /// <summary>
+    /// True when a tag of the Store or of the package manifest belongs to a language of the app: the same one, or one below
+    /// it (<c>de-de</c> and <c>de</c>, <c>zh-CN</c> and <c>zh-Hans</c>).
+    /// </summary>
+    public static bool IsLanguage(string tag, string language)
+    {
+        for (var culture = CultureInfo.GetCultureInfo(tag); culture.Name.Length > 0; culture = culture.Parent)
+        {
+            if (string.Equals(culture.Name, language, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>The texts of a resource file by name.</summary>
     public static IReadOnlyDictionary<string, string> Resources(string xml) =>
         XDocument.Parse(xml, LoadOptions.PreserveWhitespace).Root!.Elements("data")
@@ -62,7 +80,7 @@ public static class TranslationSources
         var rows = CsvRows(csv.TrimStart('\uFEFF'));
         var header = rows[0];
         var columns = Enumerable.Range(4, Math.Max(0, header.Count - 4))
-            .Where(i => string.Equals(header[i].Split('-')[0], language, StringComparison.OrdinalIgnoreCase)).ToList();
+            .Where(i => IsLanguage(header[i], language)).ToList();
         if (columns.Count != 1)
         {
             throw new InvalidDataException($"the CSV has {columns.Count} columns for '{language}', not one: {string.Join(", ", header)}");

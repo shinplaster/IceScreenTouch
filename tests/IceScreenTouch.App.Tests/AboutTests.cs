@@ -140,6 +140,13 @@ public sealed class AboutTests
     {
         // The heading's own anchor, or an <a id> next to it (its place among the chapters is the same in every guide).
         var anchor = Uri.UnescapeDataString(AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture)).Fragment.TrimStart('#'));
-        Assert.True(TranslationFiles.Guide(culture).HasAnchor(anchor), $"the '{culture}' guide has no #{anchor}");
+        var guide = TranslationFiles.Guide(culture);
+        Assert.True(guide.HasAnchor(anchor), $"the '{culture}' guide has no #{anchor}");
+
+        // Released builds open it, so it must not move with a new wording of the heading: later guides have the <a id>.
+        if (culture is not ("en" or "ja"))
+        {
+            Assert.Contains(anchor, guide.ExplicitAnchors);
+        }
     }
 }

@@ -116,8 +116,7 @@ public sealed class TranslationTests
         Assert.All(AppLanguage.Supported, l => Assert.True(File.Exists(TranslationSources.ResourcePath(TranslationFiles.Root, l)), $"no resources for '{l}'"));
 
         // The tag itself when the app does not have the language, so that the difference shows.
-        static string AppLanguageOf(string tag) =>
-            CultureInfo.GetCultureInfo(tag) is var culture && AppLanguage.Of(culture) is var code && culture.Name.StartsWith(code, StringComparison.OrdinalIgnoreCase) ? code : tag;
+        static string AppLanguageOf(string tag) => AppLanguage.Supported.FirstOrDefault(l => TranslationSources.IsLanguage(tag, l)) ?? tag;
     }
 
     [Fact]
