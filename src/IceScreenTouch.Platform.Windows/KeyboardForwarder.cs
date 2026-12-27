@@ -38,6 +38,7 @@ public sealed class KeyboardForwarder
 {
     private readonly bool[] _down = new bool[256];
     private readonly Dictionary<int, KeyboardInputEvent> _forwarded = [];
+    private readonly HashSet<int> _pressAgain = []; // those of _forwarded typed with AltGr or a dead key (see Send)
     private readonly HashSet<int> _swallowed = [];
 
     // Presses of Home and Ctrl+R not yet taken by the bridge (written on the hook thread, taken on the bridge's).
@@ -121,6 +122,7 @@ public sealed class KeyboardForwarder
         {
             if (_forwarded.Remove(vk, out var pressed))
             {
+                _pressAgain.Remove(vk);
                 _emit(pressed with { Down = false });
                 return true;
             }
@@ -307,13 +309,19 @@ public sealed class KeyboardForwarder
     //
     // Two keys of the PC may be the same key on the device: l and AltGr+Q (@) on German, AltGr+8 and AltGr+7 ([ and {) on
     // US. Typed quickly they overlap, and the device sees no new press of a key that is down: a unit releases it first.
-    // With again false (a plain key), a US or JIS device gets what it always got.
+    // Between two plain keys (again is false for both), a US or JIS device gets what it always got.
     private void Send(int vk, IReadOnlyList<HidKey> presses, bool again = false)
     {
-        if (presses.Count == 1 && !((again || DeviceLayout is not (HidKeyboardLayout.Us or HidKeyboardLayout.Jis)) && IsHeldByAnotherKey(presses[0])))
+        again |= DeviceLayout is not (HidKeyboardLayout.Us or HidKeyboardLayout.Jis);
+        if (presses.Count == 1 && !_forwarded.Any(held => held.Value.Key.Usage == presses[0].Usage && (again || _pressAgain.Contains(held.Key))))
         {
             var e = new KeyboardInputEvent(vk, true, presses[0], KeyRole.Character);
             _forwarded[vk] = e;
+            if (again)
+            {
+                _pressAgain.Add(vk);
+            }
+
             _emit(e);
             return;
         }
@@ -324,8 +332,6 @@ public sealed class KeyboardForwarder
             _emit(new KeyboardInputEvent(vk, true, default, KeyRole.Sequence, presses));
         }
     }
-
-    private bool IsHeldByAnotherKey(HidKey key) => _forwarded.Values.Any(e => e.Key.Usage == key.Usage);
 
     private IReadOnlyList<HidKey> Presses(char c) =>
         !HidKeyboard.TryMapPresses(c, DeviceLayout, out var first, out var second) ? []

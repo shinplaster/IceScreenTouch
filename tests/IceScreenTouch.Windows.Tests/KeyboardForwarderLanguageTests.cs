@@ -214,6 +214,15 @@ public class KeyboardForwarderLanguageTests
         Assert.True(f.OnKey('7', 0, false));
 
         Assert.Equal("00:2F [02:2F]", Sent());
+
+        // The other way round: "@2", with AltGr up again but Q still down. Both are the 2 key on US.
+        Assert.True(f.OnKey('Q', 0, true));
+        f.OnKey(VirtualKeys.LeftControl, 0x21D, false);
+        f.OnKey(VirtualKeys.RightMenu, 0, false);
+        Assert.True(f.OnKey('2', 0, true));
+        Assert.True(f.OnKey('Q', 0, false));
+        Assert.True(f.OnKey('2', 0, false));
+        Assert.Equal("02:1F [00:1F]", Sent());
     }
 
     [Fact]
