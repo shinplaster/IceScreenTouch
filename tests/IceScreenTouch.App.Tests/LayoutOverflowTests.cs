@@ -48,7 +48,10 @@ public sealed class HeadlessWindows : IDisposable
 [Collection(LayoutTestGroup.Name)]
 public sealed class LayoutOverflowTests(HeadlessWindows headless)
 {
-    /// <summary>What the window shows. Together they show every row that comes and goes.</summary>
+    /// <summary>
+    /// What the window shows. Together they show every text row that comes and goes, but for the AI translation note
+    /// (<see cref="ShownWindow.ShowTheAiTranslationNote"/>).
+    /// </summary>
     private enum Scene
     {
         /// <summary>A new PC in the trial: UxPlay is started by the app, no iPhone yet, no firewall rule.</summary>
@@ -59,6 +62,9 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
 
         /// <summary>The trial has ended and the purchase could not be opened; no receiver was found.</summary>
         Expired,
+
+        /// <summary>Things that go wrong: Bluetooth cannot be used, no receiver was found, the license could not be read.</summary>
+        Trouble,
     }
 
     private static readonly (int Width, int Height)[] Sizes = [(480, 680), (400, 440)];
@@ -193,11 +199,12 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
                 Status = new MirrorStatus
                 {
                     Running = scene != Scene.Expired,
-                    Ble = inUse ? BleState.Connected : BleState.Advertising,
-                    Receiver = inUse ? ReceiverState.Showing : ReceiverState.Waiting,
+                    Ble = inUse ? BleState.Connected : scene == Scene.Trouble ? BleState.Unsupported : BleState.Advertising,
+                    BleDetail = scene == Scene.Trouble ? Strings.BleNoAdapter : null,
+                    Receiver = inUse ? ReceiverState.Showing : scene == Scene.Trouble ? ReceiverState.NotFound : ReceiverState.Waiting,
                     ReceiverName = inUse ? "AirServer" : "UxPlay",
                     Device = inUse ? "iPhone (iPhone16,1)" : null,
-                    DeviceWithoutWindow = !inUse,
+                    DeviceWithoutWindow = scene is Scene.Setup or Scene.Expired,
                     Devices = inUse ? [phone, new HidClient("b", "iPad", 2)] : [],
                     Target = inUse ? new TargetChoice(phone, TargetReason.Mirrored) : TargetChoice.None,
                     Bridge = inUse
@@ -206,7 +213,7 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
                 },
             };
             var finder = new FakeFinder();
-            if (scene != Scene.Expired)
+            if (FindsReceivers(scene))
             {
                 finder.Candidates.Add(new("AirServer", ReceiverCandidateKind.Attach, "AirServer", @"C:\a.exe", inUse));
                 finder.Candidates.Add(new(Strings.ReceiverUxPlayLocal, ReceiverCandidateKind.StartUxPlay, "uxplay", @"C:\u.exe", false));
@@ -215,7 +222,12 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
             _probe.Firewall = inUse ? FirewallState.TooBroad : FirewallState.Missing;
             var source = new FakeLicenseSource
             {
-                Next = scene == Scene.Expired ? LicenseState.Expired : LicenseState.Trial(TimeProvider.System.GetUtcNow().AddDays(6.5)),
+                Next = scene switch
+                {
+                    Scene.Expired => LicenseState.Expired,
+                    Scene.Trouble => LicenseState.Unknown,
+                    _ => LicenseState.Trial(TimeProvider.System.GetUtcNow().AddDays(6.5)),
+                },
                 Outcome = PurchaseOutcome.Failed,
             };
             _license = new LicenseService(source, TimeProvider.System, _log);
@@ -230,11 +242,21 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
 
         public MainWindow Window { get; }
 
+        private static bool FindsReceivers(Scene scene) => scene is Scene.Setup or Scene.InUse;
+
         public static async Task<ShownWindow> OpenAsync(Scene scene, int width, int height)
         {
             var app = new ShownWindow(scene, width, height);
-            await app.PrepareAsync(scene);
-            return app;
+            try
+            {
+                await app.PrepareAsync(scene);
+                return app;
+            }
+            catch
+            {
+                await app.DisposeAsync();
+                throw;
+            }
         }
 
         private async Task PrepareAsync(Scene scene)
@@ -249,12 +271,13 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
             _vm.About.Copied = true;
 
             // The receivers and the firewall are looked up on other threads.
-            await TestWait.UntilAsync(() => _vm.Probe!.Firewall == _probe.Firewall && _vm.Setup.NoReceivers == (scene == Scene.Expired), "the receivers and the firewall");
-            Assert.Equal(scene != Scene.Expired, _vm.IsTrial);
+            await TestWait.UntilAsync(() => _vm.Probe!.Firewall == _probe.Firewall && _vm.Setup.NoReceivers != FindsReceivers(scene), "the receivers and the firewall");
+            Assert.Equal(scene is Scene.Setup or Scene.InUse, _vm.IsTrial);
             Assert.Equal(scene == Scene.Expired, _vm.IsExpired);
+            Assert.Equal(scene == Scene.Trouble, _vm.ApiLicenseUnknown);
             Assert.True(_vm.HasPurchaseMessage);
             Assert.True(_vm.HasApiStatus);
-            Assert.Equal(scene != Scene.Expired, _vm.ApiConfirmingRegenerate); // no token after the trial
+            Assert.Equal(_vm.IsTrial, _vm.ApiConfirmingRegenerate); // without a license for the API there is no token
             Window.Show();
             Pump();
         }
