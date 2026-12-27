@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- User-facing text, English (the neutral language). Strings.ja.resx has the Japanese text with the same names;
-     a test checks that both files have the same names and the same {n} placeholders. Names starting with
-     "Format" are composite format strings (Loc.Format). Log lines stay in English and are not here. -->
+<!-- User-facing text, English (the neutral language). Strings.<code>.resx has the text of another language with the same
+     names; tests check the names, the {n} placeholders, the terms and that every translation was looked at after the last
+     change of the English text (docs/translation/README.md). Names starting with "Format" are composite format strings
+     (Loc.Format). Log lines stay in English and are not here. -->
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -116,6 +117,7 @@
   <data name="StepAdapter" xml:space="preserve"><value>Bluetooth adapter</value></data>
   <data name="StepAdapterOk" xml:space="preserve"><value>Ready (it can act as a BLE peripheral)</value></data>
   <data name="FormatStepAdapterUnsupported" xml:space="preserve"><value>This PC's Bluetooth cannot act as a BLE peripheral (the accessory role). See "Checking your PC's Bluetooth" in the user guide. ({0})</value></data>
+  <data name="BleNoAdapter" xml:space="preserve"><value>no Bluetooth adapter</value></data>
   <data name="FormatStepAdapterError" xml:space="preserve"><value>Could not publish the HID service ({0}). If another IceScreen Touch or a PoC is running, quit it, then press "Restart".</value></data>
   <data name="StepAdapterDryRun" xml:space="preserve"><value>Test mode (no Bluetooth) is on. Turn it off in the Settings tab.</value></data>
   <data name="StepAdapterStopped" xml:space="preserve"><value>Stopped. Press "Start".</value></data>
@@ -173,6 +175,8 @@
   <data name="LabelLanguage" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageAuto" xml:space="preserve"><value>Automatic (the Windows display language)</value></data>
   <data name="LanguageNote" xml:space="preserve"><value>A new language takes effect the next time IceScreen Touch starts.</value></data>
+  <data name="AiTranslationNote" xml:space="preserve"><value>This translation was made by AI and may contain mistakes. If you find one, please tell us on GitHub.</value></data>
+  <data name="ButtonReportTranslation" xml:space="preserve"><value>Report a translation mistake</value></data>
   <data name="LabelTheme" xml:space="preserve"><value>Appearance (light / dark)</value></data>
   <data name="ThemeAuto" xml:space="preserve"><value>Automatic (Windows app mode)</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
@@ -262,7 +266,7 @@
   <data name="FormatKeysLatency" xml:space="preserve"><value> A key takes {0:0} ms (median) to reach the page.</value></data>
   <data name="KeysLayoutHint" xml:space="preserve"><value> The symbols look like a device set to JIS: set the layout to QWERTY (US) in Settings &gt; General &gt; Keyboard &gt; Hardware Keyboard on the device.</value></data>
   <data name="KeysJapaneseHint" xml:space="preserve"><value> The device's input is Japanese: switch it to English (Ctrl+Space in the mirror window) and run again.</value></data>
-  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Letters arrived, but Space or the arrow keys did not reach the page: turn off Full Keyboard Access on the device (Settings &gt; Accessibility &gt; Keyboards) and run again.</value></data>
+  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Letters arrived, but Space or the arrow keys did not reach the page: turn off Full Keyboard Access on the device (Settings &gt; Accessibility &gt; Keyboards &amp; Typing, or Keyboards on older versions) and run again.</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>Failed: no touch reached the page. On the iPhone, check that Settings &gt; Accessibility &gt; Zoom is turned on and that the page is in front.</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value> (median latency {0:0} ms)</value></data>
   <data name="FormatTouchPassed" xml:space="preserve"><value>Passed: touches land 1:1 on the screen{0}.</value></data>

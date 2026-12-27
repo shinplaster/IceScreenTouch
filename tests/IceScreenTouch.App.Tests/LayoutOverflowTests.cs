@@ -100,6 +100,11 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
                 foreach (var tab in new[] { MainViewModel.StatusTab, MainViewModel.SettingsTab, MainViewModel.ProbeTab, MainViewModel.LogTab, MainViewModel.AboutTab })
                 {
                     app.ShowTab(tab);
+                    if (tab == MainViewModel.SettingsTab && longer > 0)
+                    {
+                        app.ShowTheAiTranslationNote();
+                    }
+
                     var where = $"{scene} {width}x{height} tab {tab}";
                     if (tab == MainViewModel.ProbeTab && scene == Scene.InUse)
                     {
@@ -266,6 +271,15 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
             Pump();
         }
 
+        // Never shown in English or Japanese; the longer English stands for the languages to come, which show it.
+        public void ShowTheAiTranslationNote()
+        {
+            var note = Window.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == Strings.AiTranslationNote);
+            note.GetVisualParent()!.IsVisible = true;
+            Pump();
+            Assert.True(note.IsEffectivelyVisible);
+        }
+
         public async Task WaitForThePageAsync()
         {
             _vm.Probe!.StartTouchCommand.Execute(null);
@@ -321,6 +335,7 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
         [
             nameof(Strings.ControlDrag), nameof(Strings.ControlPinch), nameof(Strings.ControlRight), nameof(Strings.ControlWheel), nameof(Strings.ControlHome),
             nameof(Strings.ReceiverUxPlayLocal), nameof(Strings.OptionStartUxPlay), nameof(Strings.OptionAttach), nameof(Strings.ButtonFirewall),
+            nameof(Strings.ButtonReportTranslation),
         ];
 
         private const string Filler = " verlängert";
