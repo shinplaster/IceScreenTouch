@@ -64,7 +64,9 @@ public sealed partial class GuideTranslationTests
             ## Ende
             <https://c.example/>
             """;
-        string[] Find(string from, string to) => [.. Differences(GuideDocument.Parse(English), GuideDocument.Parse(German.Replace(from, to, StringComparison.Ordinal)), headingAnchors: false)];
+        // The line ends of the literals are those of the checkout.
+        string[] Find(string from, string to) =>
+            [.. Differences(GuideDocument.Parse(English), GuideDocument.Parse(German.ReplaceLineEndings("\n").Replace(from, to, StringComparison.Ordinal)), headingAnchors: false)];
 
         Assert.Empty(Find("-", "-"));
         Assert.Empty(BrokenLinks(GuideDocument.Parse(German)));
