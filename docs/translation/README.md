@@ -56,4 +56,4 @@ Search terms are left out: every language chooses its own. Screenshot captions a
 3. `docs/USER-GUIDE.<code>.md`, its line in the table of `AppInfo.cs`, and links between it and the guides of all other languages before the first chapter of each.
 4. `<Resource Language="..." />` in `packaging/msix/Package.appxmanifest` (the Store then asks for a listing in that language).
 5. In `glossary.json`, the language's word for each of the `terms` (German, Spanish and Korean are there), and its `exceptions` as far as the tests ask for them.
-6. After the translation was read against the English text: `accept app <code> --all` and `accept guide <code> --all`.
+6. After the translation was read against the English text: `accept app <code> --all` and `accept guide <code> --all`. The link that step 3 added to the English guide counts as a change for the other languages: `accept guide <other code> "(top)"`, once their guides have it too.

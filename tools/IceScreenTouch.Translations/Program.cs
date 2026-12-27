@@ -45,9 +45,17 @@ try
             var problems = sections
                 .SelectMany(s => AppLanguage.Supported.Where(l => l != "en").SelectMany(l => record.Check(s, l, Texts(s, "en"))))
                 .ToList();
-            problems.ForEach(Console.WriteLine);
-            Console.WriteLine(problems.Count == 0 ? "Every translation follows the English text." : $"{problems.Count} to look at.");
-            return problems.Count == 0 ? 0 : 1;
+            var lines = problems.Select(p => p.ToString()).ToList();
+            if (csvPath is not null)
+            {
+                // No test looks at the listing, so a field that a language does not have shows only here.
+                lines.AddRange(AppLanguage.Supported.Where(l => l != "en").SelectMany(l =>
+                    Texts(TranslationSources.Store, "en").Keys.Except(Texts(TranslationSources.Store, l).Keys).Select(n => $"store {l} {n}: no text")));
+            }
+
+            lines.ForEach(Console.WriteLine);
+            Console.WriteLine(lines.Count == 0 ? "Every translation follows the English text." : $"{lines.Count} to look at.");
+            return lines.Count == 0 ? 0 : 1;
 
         case ["accept", (TranslationSources.App or TranslationSources.Guide or TranslationSources.Store) and var section, var code, _, ..] when AppLanguage.Normalize(code) != "en":
             // Windows finds the files of "JA" too, but the record would get a second language.

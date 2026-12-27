@@ -73,7 +73,7 @@ public sealed class TranslationTests
             // The chapters of a translated guide are in the order of the English ones (GuideTranslationTests).
             var texts = TranslationFiles.Resources(language).Select(t => (Name: t.Key, English: en[t.Key], Translation: t.Value))
                 .Concat(enGuide.Chapters.Zip(TranslationFiles.Guide(language).Chapters, (e, t) => (Name: "guide/" + e.Anchor, English: e.Text, Translation: t.Text)));
-            var missing = texts.SelectMany(t => glossary.Terms.Where(term => term.IsMissing(t.English, language, t.Translation)).Select(term => $"{t.Name}: {term.English}"));
+            var missing = texts.SelectMany(t => glossary.Terms.Where(term => term.IsMissing(t.English, language, t.Translation, glossary.Terms)).Select(term => $"{t.Name}: {term.English}"));
             return Unexpected(
                 language,
                 "is not in the translation (or not as glossary.json has it)",
@@ -87,10 +87,11 @@ public sealed class TranslationTests
     {
         var glossary = Glossary.Parse("""
             { "names": ["⌘", "Alt"],
-              "terms": { "x": [ { "en": "Settings", "match": "Settings >", "de": ["A", "B"] }, { "en": "More info", "de": null } ] },
+              "terms": { "x": [ { "en": "Settings", "match": "Settings >", "de": ["A", "B"] }, { "en": "More info", "de": null },
+                { "en": "Keys", "match": "Keys(?! & Typing)", "de": "Tasten" }, { "en": "Keys & Typing", "de": "Tasten & Text" } ] },
               "exceptions": {} }
             """);
-        string[] Missing(string english, string german) => [.. glossary.Terms.Where(t => t.IsMissing(english, "de", german)).Select(t => t.English)];
+        string[] Missing(string english, string german) => [.. glossary.Terms.Where(t => t.IsMissing(english, "de", german, glossary.Terms)).Select(t => t.English)];
 
         Assert.Equal(["⌘"], Missing("⌘A selects all", "alles"));
         Assert.Equal(["Alt"], Missing("Hold Alt.", "Halten"));
@@ -101,6 +102,10 @@ public sealed class TranslationTests
         // Without an official translation the English name has to stay.
         Assert.Equal(["More info"], Missing("Click \"More info\"", "Klicken"));
         Assert.Empty(Missing("Click \"More info\"", "Weitere (More info)"));
+
+        // The longer name does not count for the one inside it.
+        Assert.Equal(["Keys"], Missing("Keys & Typing, or Keys", "Tasten & Text"));
+        Assert.Empty(Missing("Keys & Typing, or Keys", "Tasten & Text oder Tasten"));
     }
 
     [Fact]

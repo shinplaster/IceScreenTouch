@@ -39,9 +39,22 @@ internal sealed partial record GlossaryTerm(string English, Regex Pattern, Func<
         + (char.IsLetterOrDigit(term[^1]) ? @"(?![\p{L}\p{N}])" : string.Empty),
         RegexOptions.CultureInvariant);
 
-    /// <summary>True when the English text uses the term and the translation does not have it.</summary>
-    public bool IsMissing(string english, string language, string translation) =>
-        Pattern.IsMatch(english) && !Accepted(language).Any(a => translation.Contains(a, StringComparison.Ordinal));
+    /// <summary>
+    /// True when the English text uses the term and the translation does not have it. A longer term does not count for the
+    /// one inside it: "Teclados y escritura" (Keyboards &amp; Typing) does not say "Teclados" (Keyboards).
+    /// </summary>
+    public bool IsMissing(string english, string language, string translation, IEnumerable<GlossaryTerm> terms)
+    {
+        if (!Pattern.IsMatch(english))
+        {
+            return false;
+        }
+
+        var others = terms.Where(t => !Pattern.IsMatch(t.English)).SelectMany(t => t.Accepted(language)).ToList();
+        return !Accepted(language).Any(a => others.Where(o => o.Length > a.Length && o.Contains(a, StringComparison.Ordinal))
+            .Aggregate(translation, (text, longer) => text.Replace(longer, "\n", StringComparison.Ordinal))
+            .Contains(a, StringComparison.Ordinal));
+    }
 }
 
 /// <summary>What a language is allowed to do differently, by text name.</summary>
