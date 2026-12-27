@@ -271,7 +271,7 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
             _vm.About.Copied = true;
 
             // The receivers and the firewall are looked up on other threads.
-            await TestWait.UntilAsync(() => _vm.Probe!.Firewall == _probe.Firewall && _vm.Setup.NoReceivers != FindsReceivers(scene), "the receivers and the firewall");
+            await TestWait.UntilAsync(() => _vm.Probe!.Firewall == _probe.Firewall && (FindsReceivers(scene) ? _vm.Setup.Receivers.Count > 0 : _vm.Setup.NoReceivers), "the receivers and the firewall");
             Assert.Equal(scene is Scene.Setup or Scene.InUse, _vm.IsTrial);
             Assert.Equal(scene == Scene.Expired, _vm.IsExpired);
             Assert.Equal(scene == Scene.Trouble, _vm.ApiLicenseUnknown);
