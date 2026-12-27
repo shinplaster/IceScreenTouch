@@ -4,6 +4,7 @@
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using IceScreenTouch.App.Resources;
 using IceScreenTouch.App.Settings;
 using IceScreenTouch.Core;
 
@@ -24,16 +25,16 @@ public static class AppInfo
     /// <summary>Where users report problems.</summary>
     public const string IssuesUrl = RepositoryUrl + "/issues";
 
-    /// <summary>The user guide on GitHub (English); the Japanese one is <see cref="UserGuideJaUrl"/>.</summary>
-    public const string UserGuideUrl = RepositoryUrl + "/blob/main/docs/USER-GUIDE.md";
+    private const string GuideFolderUrl = RepositoryUrl + "/blob/main/docs/";
 
-    /// <summary>The Japanese user guide on GitHub.</summary>
-    public const string UserGuideJaUrl = RepositoryUrl + "/blob/main/docs/USER-GUIDE.ja.md";
-
-    // The GitHub anchors of the chapter "Installing an AirPlay receiver" / "受信ソフトを入れる". Released builds open
-    // them on main, so once released the headings must keep these anchors (or the guide must keep an <a id> for them).
-    private const string ReceiverChapterAnchor = "installing-an-airplay-receiver";
-    private const string ReceiverChapterAnchorJa = "受信ソフトを入れる";
+    // The user guide of each language (docs/) and the GitHub anchor of its chapter "Installing an AirPlay receiver". Released
+    // builds open them on main, so once released a guide must keep its anchor: as the heading in English and Japanese, as an
+    // <a id> in every other language (their headings are translations that may still change).
+    private static readonly Dictionary<string, (string File, string ReceiverChapter)> Guides = new(StringComparer.Ordinal)
+    {
+        ["en"] = ("USER-GUIDE.md", "installing-an-airplay-receiver"),
+        ["ja"] = ("USER-GUIDE.ja.md", "受信ソフトを入れる"),
+    };
 
     private const string LicenseResource = "IceScreenTouch.App.LICENSE.txt";
     private const string NoticesResource = "IceScreenTouch.App.THIRD-PARTY-NOTICES.txt";
@@ -83,9 +84,8 @@ public static class AppInfo
         $"OS: {RuntimeInformation.OSDescription}",
         $"UI language: {CultureInfo.CurrentUICulture.Name}");
 
-    /// <summary>The user guide, in the language of <paramref name="uiCulture"/> (Japanese for <c>ja</c>, English otherwise).</summary>
-    public static Uri UserGuideUri(CultureInfo uiCulture) =>
-        new(IsJapanese(uiCulture) ? UserGuideJaUrl : UserGuideUrl);
+    /// <summary>The user guide on GitHub, in the language the app shows for <paramref name="uiCulture"/>.</summary>
+    public static Uri UserGuideUri(CultureInfo uiCulture) => new(GuideFolderUrl + GuideOf(uiCulture).File);
 
     /// <summary>
     /// The user guide's chapter on installing an AirPlay receiver, in the language of <paramref name="uiCulture"/>
@@ -93,15 +93,11 @@ public static class AppInfo
     /// official sites only, so the button that opens it names none of them.
     /// </summary>
     public static Uri ReceiverGuideUri(CultureInfo uiCulture) =>
-        IsJapanese(uiCulture)
-            ? new Uri(UserGuideJaUrl + "#" + Uri.EscapeDataString(ReceiverChapterAnchorJa))
-            : new Uri(UserGuideUrl + "#" + ReceiverChapterAnchor);
+        new(UserGuideUri(uiCulture).AbsoluteUri + "#" + Uri.EscapeDataString(GuideOf(uiCulture).ReceiverChapter));
 
-    private static bool IsJapanese(CultureInfo uiCulture)
-    {
-        ArgumentNullException.ThrowIfNull(uiCulture);
-        return string.Equals(uiCulture.TwoLetterISOLanguageName, "ja", StringComparison.OrdinalIgnoreCase);
-    }
+    // A language without a guide of its own (a test finds it) opens the English one.
+    private static (string File, string ReceiverChapter) GuideOf(CultureInfo uiCulture) =>
+        Guides.TryGetValue(AppLanguage.Of(uiCulture), out var guide) ? guide : Guides["en"];
 
     /// <summary>Splits <c>version+metadata</c>; the metadata is a commit when it starts with 7 hex digits.</summary>
     internal static (string Version, string? Commit) SplitVersion(string informational)

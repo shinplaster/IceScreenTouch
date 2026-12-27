@@ -16,8 +16,8 @@
        at the repository root, which the exe embeds for its About tab. When they differ (packages changed), the
        file is rewritten and steps 1-3 run again; commit the new file.
     4. Runs "IceScreenTouch.exe --self-check" (JSON, firewall COM, WinRT Bluetooth, Kestrel, P/Invoke, About).
-    5. Zips the exe, LICENSE, TRADEMARKS.md, CHANGELOG.md, THIRD-PARTY-NOTICES.txt and the user guides (README.md in English,
-       README.ja.md in Japanese) into artifacts\IceScreenTouch-<version>-win-x64.zip.
+    5. Zips the exe, LICENSE, TRADEMARKS.md, CHANGELOG.md, THIRD-PARTY-NOTICES.txt and the user guide in every language of the
+       app (README.md in English, README.<code>.md in the others) into artifacts\IceScreenTouch-<version>-win-x64.zip.
     6. With -Msix: lays out the package under artifacts\msix\layout (the exe, packaging\msix\Package.appxmanifest
        with its placeholders filled in as AppxManifest.xml, the logo images from packaging\msix\Assets, LICENSE.txt and
        THIRD-PARTY-NOTICES.txt), builds resources.pri with makepri (the scale and targetsize qualifiers of the logos
@@ -100,6 +100,12 @@ $knownPackages = [ordered]@{
 
 # Names that must never be in the bundle: the AirPlay receiver stays outside the distribution (GPL, FairPlay).
 $forbidden = '(?i)uxplay|gstreamer|\bgst|playfair|fairplay|airplay|libplist|plist\.dll|msys|libcrypto|libssl|openssl|dnssd|avahi'
+
+# The languages of the app, from the one place that lists them; each has a user guide that goes into the zip.
+$languageSource = [System.IO.File]::ReadAllText((Join-Path $root 'src\IceScreenTouch.App\Resources\Loc.cs'))
+if ($languageSource -notmatch 'Supported\s*\{\s*get;\s*\}\s*=\s*\[([^\]]*)\]') { throw 'AppLanguage.Supported not found' }
+$languages = @([regex]::Matches($Matches[1], '"([A-Za-z0-9-]+)"') | ForEach-Object { $_.Groups[1].Value })
+if ($languages -notcontains 'en') { throw "AppLanguage.Supported has no 'en': $($languages -join ', ')" }
 
 function Step([string]$text) { Write-Host "== $text" -ForegroundColor Cyan }
 
@@ -244,12 +250,18 @@ if (-not $NoZip) {
     if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
     New-Item -ItemType Directory $staging | Out-Null
     Copy-Item $exe $staging
-    # The user guides become README.md (English) and README.ja.md (Japanese); their links to each other follow.
-    foreach ($guide in @(@{ From = 'USER-GUIDE.md'; To = 'README.md' }, @{ From = 'USER-GUIDE.ja.md'; To = 'README.ja.md' })) {
-        $text = [System.IO.File]::ReadAllText((Join-Path $root "docs\$($guide.From)"))
-        # TRADEMARKS.md sits in docs\.. on GitHub ("../TRADEMARKS.md") and next to the guide in the zip. The build guides are not in the zip: their links go to GitHub.
-        $text = $text.Replace('(USER-GUIDE.ja.md)', '(README.ja.md)').Replace('(USER-GUIDE.md)', '(README.md)').Replace('(../TRADEMARKS.md)', '(TRADEMARKS.md)').Replace('(BUILD-UXPLAY.md)', '(https://github.com/shinplaster/IceScreenTouch/blob/main/docs/BUILD-UXPLAY.md)').Replace('(BUILD-UXPLAY.ja.md)', '(https://github.com/shinplaster/IceScreenTouch/blob/main/docs/BUILD-UXPLAY.ja.md)')
-        [System.IO.File]::WriteAllText((Join-Path $staging $guide.To), $text, [System.Text.UTF8Encoding]::new($false))
+    # The user guides (USER-GUIDE.md, USER-GUIDE.<code>.md) become README.md and README.<code>.md; their links to each other follow.
+    foreach ($language in $languages) {
+        $suffix = if ($language -eq 'en') { '.md' } else { ".$language.md" }
+        $text = [System.IO.File]::ReadAllText((Join-Path $root "docs\USER-GUIDE$suffix"))
+        foreach ($other in $languages) {
+            $otherSuffix = if ($other -eq 'en') { '.md' } else { ".$other.md" }
+            $text = $text.Replace("(USER-GUIDE$otherSuffix)", "(README$otherSuffix)")
+        }
+        # TRADEMARKS.md sits in docs\.. on GitHub ("../TRADEMARKS.md") and next to the guide in the zip. The other documents of docs\ are not in the zip: their links go to GitHub.
+        $text = $text.Replace('(../TRADEMARKS.md)', '(TRADEMARKS.md)')
+        $text = $text -replace '\]\(((?!README\.|TRADEMARKS\.)[A-Za-z0-9.-]+\.md(#[^)]*)?)\)', '](https://github.com/shinplaster/IceScreenTouch/blob/main/docs/$1)'
+        [System.IO.File]::WriteAllText((Join-Path $staging "README$suffix"), $text, [System.Text.UTF8Encoding]::new($false))
     }
     Copy-Item (Join-Path $root 'LICENSE') (Join-Path $staging 'LICENSE.txt')
     # The license file is LICENSE.txt in the zip, so its link follows.

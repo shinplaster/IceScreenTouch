@@ -165,7 +165,7 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         var taken = !japanese && ((letters != Letters && letters == Letters.Replace(" ", string.Empty, StringComparison.Ordinal)) || Normalize(edited) == "\nxy");
         if (taken)
         {
-            output.WriteLine("  -> Space or the arrow keys did not reach the page: turn off Full Keyboard Access on the device (Settings > Accessibility > Keyboards) and run again");
+            output.WriteLine("  -> Space or the arrow keys did not reach the page: turn off Full Keyboard Access on the device (Settings > Accessibility > Keyboards & Typing, or Keyboards on older versions) and run again");
         }
 
         // 4. Command+A selects everything; Command+C, Right (to the end), Command+V doubles the text.

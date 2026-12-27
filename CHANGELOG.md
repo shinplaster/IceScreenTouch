@@ -22,6 +22,12 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Typing test**: when Space and the arrow keys do not arrive, the hint names the setting of current iPadOS versions too
+  (Settings > Accessibility > Keyboards & Typing; "Keyboards" on older versions).
+- **Japanese**: with no Bluetooth adapter in the PC, the Status tab says so in Japanese (it said "no Bluetooth adapter").
+
 ## [0.5.1] - 2026-12-24
 
 ### Changed

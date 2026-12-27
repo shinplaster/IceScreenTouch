@@ -737,6 +737,9 @@ public sealed class MainViewModel : ObservableObject
     /// <summary>Settings form: language of the user interface (used from the next start).</summary>
     public LanguageChoice? Language { get => _language; set => SetForm(ref _language, value ?? Languages[0]); }
 
+    /// <summary>Settings form: the language the app shows now was translated by AI (says so, with a button to report mistakes).</summary>
+    public bool ShowAiTranslationNote { get; } = AppLanguage.IsAiTranslated(AppLanguage.Of(CultureInfo.CurrentUICulture));
+
     /// <summary>Settings form: the light/dark choices, "automatic" first.</summary>
     public IReadOnlyList<ThemeChoice> Themes { get; } = AppTheme.Choices;
 

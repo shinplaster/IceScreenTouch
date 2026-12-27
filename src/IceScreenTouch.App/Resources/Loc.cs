@@ -28,8 +28,14 @@ public sealed record LanguageChoice(string? Code, string Name)
 /// </summary>
 public static class AppLanguage
 {
-    /// <summary>The languages the app has text for (English is the neutral resources).</summary>
+    /// <summary>
+    /// The languages the app has text for (English is the neutral resources). The tests, the self-check and tools/publish.ps1
+    /// (which reads this line) go through this list; docs/translation/README.md says what else a new language needs.
+    /// </summary>
     public static IReadOnlyList<string> Supported { get; } = ["en", "ja"];
+
+    // The languages whose text a person wrote or checked. Every other language is an AI translation and says so.
+    private static readonly string[] CheckedByAPerson = ["en", "ja"];
 
     /// <summary>The choices of the settings form, "automatic" first.</summary>
     public static IReadOnlyList<LanguageChoice> Choices =>
@@ -45,6 +51,27 @@ public static class AppLanguage
         var trimmed = code?.Trim();
         return Supported.FirstOrDefault(s => string.Equals(s, trimmed, StringComparison.OrdinalIgnoreCase));
     }
+
+    /// <summary>
+    /// The supported language whose text <paramref name="uiCulture"/> gets: itself or the nearest parent (<c>ja</c> for
+    /// <c>ja-JP</c>), English for the rest. The same steps as the resource lookup.
+    /// </summary>
+    public static string Of(CultureInfo uiCulture)
+    {
+        ArgumentNullException.ThrowIfNull(uiCulture);
+        for (var culture = uiCulture; culture.Name.Length > 0; culture = culture.Parent)
+        {
+            if (Normalize(culture.Name) is { } code)
+            {
+                return code;
+            }
+        }
+
+        return "en";
+    }
+
+    /// <summary>True when the text of the language <paramref name="code"/> was translated by AI: the settings tab then says so.</summary>
+    public static bool IsAiTranslated(string code) => !CheckedByAPerson.Contains(code, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Uses <paramref name="code"/> for the text of every thread (null = keep the OS display language). Number

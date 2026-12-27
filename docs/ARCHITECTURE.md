@@ -61,6 +61,7 @@ While the mirror window is in front, a low-level keyboard hook sends keys to the
 | `src/IceScreenTouch.Probe.Core` | The test pages (touch, scroll, latency, keys) opened in Safari on the device |
 | `tools/IceScreenTouch.Probe` | Console tool: checks the Bluetooth adapter and runs the device tests |
 | `tools/IceScreenTouch.Bridge` | Console version of the bridge |
+| `tools/IceScreenTouch.Translations` | Console tool: lists the translations to look at after the English text changed ([docs/translation](translation/README.md)) |
 | `clients/python` | The `icescreentouch` package: a Python client (standard library only) and an MCP server for the Automation API |
 | `tests/` | xUnit tests (a few move the real mouse and run only with `ICESCREENTOUCH_INPUT_TESTS=1`) |
 | `packaging/msix/` | The Microsoft Store package manifest |

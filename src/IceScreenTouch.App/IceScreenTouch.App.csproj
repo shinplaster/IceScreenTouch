@@ -5,7 +5,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <!-- English is in the main assembly; other languages (ja) are satellite assemblies. -->
+    <!-- English is in the main assembly; every other language (Strings.<code>.resx) is a satellite assembly. -->
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
 

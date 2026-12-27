@@ -25,6 +25,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\IceScreenTouch.App\IceScreenTouch.App.csproj" />
+    <!-- The record of the translations and the reader of the user guides. -->
+    <ProjectReference Include="..\..\tools\IceScreenTouch.Translations\IceScreenTouch.Translations.csproj" />
   </ItemGroup>
 
 </Project>

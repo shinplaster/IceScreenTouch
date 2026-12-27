@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Console tool of the translation record (docs/translation/translations.lock.json): which English text each translation
+       was made from. The app's tests use the same code, so a changed English text fails them until its translations were
+       looked at. See docs/translation/README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- For AppLanguage.Supported only. -->
+    <ProjectReference Include="..\..\src\IceScreenTouch.App\IceScreenTouch.App.csproj" />
+  </ItemGroup>
+
+</Project>
