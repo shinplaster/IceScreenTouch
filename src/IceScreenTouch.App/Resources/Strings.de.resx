@@ -199,23 +199,23 @@
   <data name="ProbeIntro" xml:space="preserve"><value>Mit einer Testseite in Safari auf dem iPhone wird hier geprüft, ob Berührungen 1:1 auf dem Bildschirm landen und getippte Tasten ankommen. Außerdem werden Scrollen und Verzögerung gemessen. Halten Sie das iPhone im Hochformat und schalten Sie Zoom ein (Bedienungshilfen).</value></data>
   <data name="LabelFirewall" xml:space="preserve"><value>Firewall</value></data>
   <data name="ButtonFirewall" xml:space="preserve"><value>Firewall einrichten (Administrator)</value></data>
-  <data name="TipFirewall" xml:space="preserve"><value>Erstellt eine Regel, die den Port der Testseite nur aus demselben Netzwerk (lokales Subnetz) zulässt. Windows fragt nach der Erlaubnis (UAC).</value></data>
+  <data name="TipFirewall" xml:space="preserve"><value>Erstellt eine Regel, die den Zugriff auf den Port der Testseite nur aus demselben Netzwerk (lokales Subnetz) zulässt. Windows fragt nach der Erlaubnis (UAC).</value></data>
   <data name="ButtonTouchProbe" xml:space="preserve"><value>Berührungen testen</value></data>
   <data name="TipTouchProbe" xml:space="preserve"><value>Tippt auf der Seite /touch an 9 Stellen, streicht einmal, macht eine Auf-/Zusammenziehen-Geste und vergleicht, wo die Berührungen auf der Seite angekommen sind (etwa 15 Sekunden)</value></data>
   <data name="ButtonScrollProbe" xml:space="preserve"><value>Scrollen messen</value></data>
   <data name="TipScrollProbe" xml:space="preserve"><value>Scrollt die Seite /scroll mit den aktuellen Mausrad-Einstellungen und misst, wie weit und wie sie gleitet (etwa 1 Minute)</value></data>
   <data name="ButtonLatencyProbe" xml:space="preserve"><value>Verzögerung messen</value></data>
   <data name="ButtonKeysProbe" xml:space="preserve"><value>Tastatureingabe testen</value></data>
-  <data name="TipKeysProbe" xml:space="preserve"><value>Tippt Buchstaben, Symbole, Eingabetaste, Pfeiltasten, Rücktaste und ⌘A / ⌘C / ⌘V in das Feld der Seite /keys und prüft, was angekommen ist (etwa 15 Sekunden). Tippen Sie vorher auf das Feld. Die Eingabesprache des Geräts muss die sein, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US).</value></data>
+  <data name="TipKeysProbe" xml:space="preserve"><value>Tippt Buchstaben, Symbole, Eingabetaste, Pfeiltasten, Rücktaste und ⌘A / ⌘C / ⌘V in das Feld der Seite /keys und prüft, was angekommen ist (etwa 15 Sekunden). Tippen Sie vorher auf das Feld. Die Tastatursprache des Geräts muss die sein, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US).</value></data>
   <data name="TipLatencyProbe" xml:space="preserve"><value>Drückt 10-mal auf die Mitte der Seite /latency und misst, wie lange es dauert, bis das Spiegelungsfenster weiß wird (etwa 20 Sekunden). Verdecken Sie das Spiegelungsfenster nicht.</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="SectionDetails" xml:space="preserve"><value>Details</value></data>
-  <data name="PageTouch" xml:space="preserve"><value>„Berührungen“ (/touch)</value></data>
-  <data name="PageScroll" xml:space="preserve"><value>„Scrollen“ (/scroll)</value></data>
-  <data name="PageLatency" xml:space="preserve"><value>„Verzögerung“ (/latency)</value></data>
+  <data name="PageTouch" xml:space="preserve"><value>/touch (Berührungen)</value></data>
+  <data name="PageScroll" xml:space="preserve"><value>/scroll (Scrollen)</value></data>
+  <data name="PageLatency" xml:space="preserve"><value>/latency (Verzögerung)</value></data>
   <data name="QrHint" xml:space="preserve"><value>Richten Sie die Kamera des iPhone auf diesen Code und tippen Sie auf den Link, der erscheint. Die Seite öffnet sich in Safari.</value></data>
-  <data name="PageKeys" xml:space="preserve"><value>„Tastatureingabe“ (/keys)</value></data>
-  <data name="WaitFieldNotFocused" xml:space="preserve"><value>Tippen Sie auf der Seite „Tastatureingabe“ auf das Feld, damit der Cursor darin steht.</value></data>
+  <data name="PageKeys" xml:space="preserve"><value>/keys (Tastatureingabe)</value></data>
+  <data name="WaitFieldNotFocused" xml:space="preserve"><value>Tippen Sie auf der Seite /keys auf das Feld, damit der Cursor darin steht.</value></data>
   <data name="WaitBluetooth" xml:space="preserve"><value>Das iPhone ist nicht über Bluetooth verbunden. Öffnen Sie auf dem iPhone Einstellungen &gt; Bluetooth und verbinden Sie es mit diesem PC.</value></data>
   <data name="FormatWaitWrongPage" xml:space="preserve"><value>Eine andere Testseite ist geöffnet. Öffnen Sie in Safari auf dem iPhone die URL der Seite {0}.</value></data>
   <data name="WaitFirewallHint" xml:space="preserve"><value>Wenn sie sich nicht öffnet, klicken Sie unten auf „Firewall einrichten“.</value></data>
@@ -257,7 +257,7 @@
   <data name="CheckPinch" xml:space="preserve"><value>Auf-/Zusammenziehen (zwei Finger)</value></data>
   <data name="CheckPinchLift" xml:space="preserve"><value>Auf-/Zusammenziehen: Abheben der Finger</value></data>
   <data name="ProbeRunningKeys" xml:space="preserve"><value>Es wird getippt (etwa 15 Sekunden). Berühren Sie das iPhone nicht. Das Spiegelungsfenster steuert das iPhone währenddessen nicht.</value></data>
-  <data name="ProbeNoKeyboard" xml:space="preserve"><value>Die HID-Tastatur ist nicht bereitgestellt (Kopplung mit einem älteren Aufbau). Starten Sie IceScreen Touch neu, entfernen Sie dann auf dem Gerät diesen PC mit „Dieses Gerät ignorieren“ und koppeln Sie erneut.</value></data>
+  <data name="ProbeNoKeyboard" xml:space="preserve"><value>Die HID-Tastatur ist nicht bereitgestellt (die Kopplung stammt von einer älteren Version). Starten Sie IceScreen Touch neu, entfernen Sie dann auf dem Gerät diesen PC mit „Dieses Gerät ignorieren“ und koppeln Sie erneut.</value></data>
   <data name="CheckKeysArrive" xml:space="preserve"><value>Tasten kommen auf der Seite an</value></data>
   <data name="CheckLetters" xml:space="preserve"><value>Buchstaben und Ziffern</value></data>
   <data name="CheckSymbols" xml:space="preserve"><value>Symbole (Tastaturlayout)</value></data>
@@ -269,7 +269,7 @@
   <data name="FormatKeysFailed" xml:space="preserve"><value>Nicht bestandene Prüfungen: {0}.{1}</value></data>
   <data name="FormatKeysLatency" xml:space="preserve"><value> Eine Taste braucht {0:0} ms (Median), bis sie auf der Seite ankommt.</value></data>
   <data name="FormatKeysLayoutHint" xml:space="preserve"><value> Das Gerät liest die Tasten anscheinend mit dem Layout „{0}“. Wählen Sie es im Tab „Einstellungen“ unter „Tastaturlayout auf dem Gerät“ und starten Sie den Test noch einmal.</value></data>
-  <data name="KeysJapaneseHint" xml:space="preserve"><value> Die Eingabe des Geräts steht auf Japanisch. Wechseln Sie mit Strg+Leertaste im Spiegelungsfenster oder auf der Bildschirmtastatur zu der Sprache, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US), und starten Sie den Test noch einmal.</value></data>
+  <data name="KeysJapaneseHint" xml:space="preserve"><value> Die Tastatursprache des Geräts ist Japanisch. Wechseln Sie mit Strg+Leertaste im Spiegelungsfenster oder auf der Bildschirmtastatur zu der Sprache, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US), und starten Sie den Test noch einmal.</value></data>
   <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Buchstaben sind angekommen, aber die Leertaste oder die Pfeiltasten haben die Seite nicht erreicht. Schalten Sie auf dem Gerät die Tastatursteuerung aus (Einstellungen &gt; Bedienungshilfen &gt; Tastaturen &amp; Texteingabe, in älteren Versionen „Tastatur“) und starten Sie den Test noch einmal.</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>Nicht bestanden: Auf der Seite ist keine Berührung angekommen. Prüfen Sie auf dem iPhone, ob Einstellungen &gt; Bedienungshilfen &gt; Zoom eingeschaltet ist und die Seite im Vordergrund ist.</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value> (Verzögerung im Median: {0:0} ms)</value></data>
@@ -285,7 +285,7 @@
   <data name="LatencyRelease" xml:space="preserve"><value>Loslassen → Anzeige auf dem PC</value></data>
   <data name="LatencyResolution" xml:space="preserve"><value>Auflösung der Messung</value></data>
   <data name="FormatLatencyResolution" xml:space="preserve"><value>einmal Bildschirm auslesen {0:0.0} ms, Uhrenabgleich hin und zurück {1:0.0} ms</value></data>
-  <data name="FormatLatencyTooFew" xml:space="preserve"><value>Nur {1} von {0} Mal hat sich das Spiegelungsfenster nach dem Drücken geändert. Prüfen Sie, ob /latency in Safari im Vordergrund ist und das Spiegelungsfenster nicht verdeckt ist.</value></data>
+  <data name="FormatLatencyTooFew" xml:space="preserve"><value>Das Spiegelungsfenster hat sich nur bei {1} von {0} Versuchen nach dem Drücken geändert. Prüfen Sie, ob /latency in Safari im Vordergrund ist und das Spiegelungsfenster nicht verdeckt ist.</value></data>
   <data name="FormatLatencySplit" xml:space="preserve"><value> (Berührung {0:0} ms + Bild {1:0} ms und mehr)</value></data>
   <data name="FormatLatencyPassed" xml:space="preserve"><value>Vom Drücken bis zur Reaktion auf dem PC-Bildschirm: Median {0:0} ms{1}. Nicht enthalten: die Verzögerung des Monitors selbst und die wenigen ms von der Maus bis zum Senden.</value></data>
   <data name="ScrollOneNotch" xml:space="preserve"><value>1 Raste</value></data>
