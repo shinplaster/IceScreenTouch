@@ -671,8 +671,8 @@ paths:
         Characters that the layout has no key for (Japanese, emoji, and on US also accented letters) are **not typed**; they
         are returned in `skipped`, and so is a character of two key presses that the device was too slow to take.
         Japanese cannot be typed directly: switch the device to its "Japanese - Romaji" keyboard (for example with `ctrl` +
-        `Space`), type the romaji and confirm with the keys. That keyboard reads the keys as US, so choose US in the app
-        for it.
+        `Space`), type the romaji and confirm with the keys. That keyboard reads the keys as US, so from 0.6.0 on,
+        choose US in the app for it.
 
         Needs the keyboard in the published HID map (`409` `no_keyboard` otherwise).
       requestBody:
@@ -1451,7 +1451,7 @@ components:
             "Keyboard layout on the device" in the app's settings; while the session runs, the one it was started with.
             Left out by versions before 0.6.0, which always type on US.
       examples:
-        - version: 0.3.0
+        - version: 0.6.0
           apiVersion: 1
           running: true
           bleState: connected

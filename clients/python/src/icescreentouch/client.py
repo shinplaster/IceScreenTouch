@@ -381,9 +381,10 @@ class Client:
         """Types ``text`` one character at a time (at most 1000 characters, 60 seconds).
 
         The keys are those of the layout chosen under "Keyboard layout on the device" in the app's settings (US by default;
-        ``get_status().keyboard_layout``). An app older than 0.6.0 always types on a US keyboard. Returns the characters that were not typed: those without a key on that layout (for
-        example Japanese), and those of two key presses that the device was too slow to take. It is ``""`` when everything was
-        typed.
+        ``get_status().keyboard_layout``). An app older than 0.6.0 always types on a US keyboard.
+
+        Returns the characters that were not typed: those without a key on that layout (for example Japanese), and those of
+        two key presses that the device was too slow to take. It is ``""`` when everything was typed.
         """
         body: Dict[str, Any] = {"text": text}
         _put(body, "intervalMs", interval_ms)
