@@ -145,12 +145,9 @@
         "en": "Full Keyboard Access",
         "ja": "フルキーボードアクセス",
         "de": "Tastatursteuerung",
-        "es": [
-          "Acceso total al teclado",
-          "Acceso total mediante teclado"
-        ],
+        "es": "Acceso total mediante teclado",
         "ko": "전체 키보드 접근",
-        "note": "Spain: Apple's page has both names. Mexico: \"Acceso total con teclado\"."
+        "note": "Spain: https://support.apple.com/es-es/guide/ipad/ipad5f765d6f/ipados (one line there has \"Acceso total al teclado\"). Latin America: \"Acceso total con teclado\"."
       },
       {
         "en": "Forget This Device",
@@ -167,23 +164,25 @@
         "en": "Japanese – Romaji",
         "ja": "日本語 - ローマ字",
         "de": "Japanisch – Romaji",
-        "es": null,
+        "es": "Japonés: romaji",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft. Spanish: Apple's guide of iOS 13 has only the heading \"Japonés: Romaji y kana\"."
       },
       {
         "en": "Japanese – Kana",
         "ja": "日本語 - かな",
         "de": "Japanisch – Kana",
-        "es": null,
+        "es": "Japonés: kana",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft. Spanish: see Romaji."
       },
       {
         "en": "ABC – Extended",
@@ -251,12 +250,13 @@
         "en": "Windows app mode",
         "ja": "Windows のアプリ モード",
         "de": "App-Modus von Windows",
-        "es": null,
+        "es": "modo de aplicación de Windows",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: a plain translation; the setting is quoted as \"Standard-App-Modus\"."
+        "note": "German: a plain translation; the setting is quoted as \"Standard-App-Modus\". Spanish: a plain translation."
       },
       {
         "en": "notification area",
@@ -286,58 +286,66 @@
         "en": "App & browser control",
         "ja": "アプリとブラウザーの制御",
         "de": "App- & Browsersteuerung",
-        "es": null,
+        "es": "Control de aplicaciones y explorador",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: Microsoft's support page, which also has \"App- und Browsersteuerung\"."
+        "note": "German: Microsoft's support page, which also has \"App- und Browsersteuerung\". Spanish: the text of Microsoft's page; its title has \"Control de explorador & aplicación\"."
       },
       {
         "en": "Smart App Control",
         "ja": "スマート アプリ コントロール",
         "de": "Smart App Control",
-        "es": null,
-        "ko": null
+        "es": "Control Inteligente de Aplicaciones",
+        "ko": null,
+        "note": "Spanish: Microsoft's support page; the guide has the English name too."
       },
       {
         "en": "Windows protected your PC",
         "ja": "Windows によって PC が保護されました",
         "de": "Der Computer wurde durch Windows geschützt",
-        "es": null,
+        "es": "Windows protegió su PC",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft. Spanish: from sites that quote the screen; Microsoft Learn has \"Windows ha protegido su PC\"."
       },
       {
         "en": "More info",
         "ja": "詳細情報",
         "de": "Weitere Informationen",
-        "es": null,
+        "es": "Más información",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft. Spanish: the same."
       },
       {
         "en": "Run anyway",
         "ja": "実行",
         "de": "Trotzdem ausführen",
-        "es": null,
+        "es": "Ejecutar de todas formas",
         "ko": null,
         "unconfirmed": [
-          "de"
+          "de",
+          "es"
         ],
-        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft. Spanish: from sites that quote the screen; Microsoft Learn has \"Ejecutar de todos modos\"."
       },
       {
         "en": "Bluetooth & devices",
         "ja": "Bluetooth とデバイス",
         "de": "Bluetooth & Geräte",
-        "es": "Bluetooth & dispositivos",
+        "es": [
+          "Bluetooth y dispositivos",
+          "Bluetooth & dispositivos"
+        ],
         "ko": "Bluetooth & 장치",
         "unconfirmed": [
           "de",
@@ -513,6 +521,18 @@
           "Home key"
         ]
       }
+    },
+    "es": {
+      "sameAsEnglish": [
+        "ButtonGitHub",
+        "ControlRotateKey",
+        "FormatError",
+        "FormatPictureSize",
+        "FormatReceiverError",
+        "FormatTrayTooltip",
+        "LabelFirewall",
+        "SectionApp"
+      ]
     }
   }
 }
