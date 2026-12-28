@@ -1,6 +1,6 @@
 # Using IceScreen Touch
 
-[日本語](USER-GUIDE.ja.md)
+[日本語](USER-GUIDE.ja.md) | [Deutsch](USER-GUIDE.de.md)
 
 IceScreen Touch lets you control an iPhone from its mirrored screen on a Windows PC, with the mouse and the keyboard. The PC poses as a Bluetooth touch input device and keyboard: clicks and drags on the mirrored screen go to the iPhone as touches, and the keys you type go to it as keyboard input.
 

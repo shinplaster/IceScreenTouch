@@ -48,6 +48,7 @@
   <data name="ControlWheel" xml:space="preserve"><value>スクロール（Shift で横）</value></data>
   <data name="ControlHomeKey" xml:space="preserve"><value>Home キー</value></data>
   <data name="ControlHome" xml:space="preserve"><value>ホーム</value></data>
+  <data name="ControlRotateKey" xml:space="preserve"><value>Ctrl + R</value></data>
   <data name="ControlRotate" xml:space="preserve"><value>回転を切り替え（横向きは 90° ⇄ 270°、縦向きは 0° ⇄ 180°。上下逆の iPad 用）</value></data>
   <data name="ControlTypeKey" xml:space="preserve"><value>そのほかのキー</value></data>
   <data name="ControlType" xml:space="preserve"><value>端末で文字入力（Ctrl は ⌘、Ctrl+Space か 半角/全角 で入力切替）</value></data>

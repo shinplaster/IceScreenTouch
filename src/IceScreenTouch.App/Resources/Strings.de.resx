@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User-facing text, German (translated by AI). Same names and {n} placeholders as Strings.resx (checked by a test). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Tabs -->
+  <data name="TabStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="TabSettings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="TabProbe" xml:space="preserve"><value>Test</value></data>
+  <data name="TabLog" xml:space="preserve"><value>Protokoll</value></data>
+  <data name="HeadlineStarting" xml:space="preserve"><value>Wird gestartet…</value></data>
+  <data name="HeadlineSuspended" xml:space="preserve"><value>Messung läuft</value></data>
+  <data name="HeadlineProblem" xml:space="preserve"><value>Bitte prüfen</value></data>
+  <data name="HeadlineWaitingPhone" xml:space="preserve"><value>Warten auf das iPhone (Bluetooth)</value></data>
+  <data name="HeadlineWaitingMirroring" xml:space="preserve"><value>Warten auf Bildschirmsynchronisierung</value></data>
+  <data name="HeadlineDeviceWithoutWindow" xml:space="preserve"><value>Spiegelungsfenster nicht gefunden</value></data>
+  <data name="HeadlineReady" xml:space="preserve"><value>Bereit</value></data>
+  <data name="FormatTrayTooltip" xml:space="preserve"><value>IceScreen Touch: {0}</value></data>
+  <data name="ButtonOpenLogFolder" xml:space="preserve"><value>Protokollordner öffnen</value></data>
+
+  <!-- Status tab -->
+  <data name="LabelReceiver" xml:space="preserve"><value>Empfänger</value></data>
+  <data name="LabelPicture" xml:space="preserve"><value>Bild</value></data>
+  <data name="LabelRotation" xml:space="preserve"><value>Drehung</value></data>
+  <data name="ButtonHome" xml:space="preserve"><value>Home</value></data>
+  <data name="TipHome" xml:space="preserve"><value>Zum Home-Bildschirm wechseln (Taste Pos1, wenn das Spiegelungsfenster im Vordergrund ist)</value></data>
+  <data name="ButtonRotate" xml:space="preserve"><value>Drehung umschalten</value></data>
+  <data name="TipRotate" xml:space="preserve"><value>Umschalten, wenn Berührungen auf der gegenüberliegenden Seite landen (Strg+R): im Querformat 90° ⇄ 270°, im Hochformat 0° ⇄ 180° (iPad, das auf dem Kopf steht)</value></data>
+  <data name="ButtonRestart" xml:space="preserve"><value>Neu starten</value></data>
+  <data name="TipRestart" xml:space="preserve"><value>Bluetooth und den Empfänger stoppen und dann neu starten</value></data>
+  <data name="ButtonStart" xml:space="preserve"><value>Starten</value></data>
+  <data name="TipStart" xml:space="preserve"><value>Bluetooth und den Empfänger starten</value></data>
+  <data name="ButtonStop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="TipStop" xml:space="preserve"><value>Bluetooth und den Empfänger stoppen (die Verbindung zum iPhone wird getrennt)</value></data>
+  <data name="SectionControls" xml:space="preserve"><value>Bedienung</value></data>
+  <data name="ControlDragKey" xml:space="preserve"><value>Ziehen (linke Taste)</value></data>
+  <data name="ControlDrag" xml:space="preserve"><value>Berühren, streichen</value></data>
+  <data name="ControlPinchKey" xml:space="preserve"><value>Strg + Ziehen (linke Taste)</value></data>
+  <data name="ControlPinch" xml:space="preserve"><value>Auf-/Zusammenziehen (zwei Finger)</value></data>
+  <data name="ControlAltKey" xml:space="preserve"><value>Alt + Klicken oder Ziehen</value></data>
+  <data name="ControlAlt" xml:space="preserve"><value>Geht an den Empfänger (zum Beispiel, um sein Fenster zu verschieben)</value></data>
+  <data name="ControlRightKey" xml:space="preserve"><value>Rechtsklick</value></data>
+  <data name="ControlRight" xml:space="preserve"><value>Langes Drücken</value></data>
+  <data name="ControlWheelKey" xml:space="preserve"><value>Mausrad</value></data>
+  <data name="ControlWheel" xml:space="preserve"><value>Scrollen (Umschalt: seitwärts)</value></data>
+  <data name="ControlHomeKey" xml:space="preserve"><value>Taste Pos1</value></data>
+  <data name="ControlHome" xml:space="preserve"><value>Home</value></data>
+  <data name="ControlRotateKey" xml:space="preserve"><value>Strg + R</value></data>
+  <data name="ControlRotate" xml:space="preserve"><value>Drehung umschalten (im Querformat 90° ⇄ 270°; im Hochformat 0° ⇄ 180° für ein iPad, das auf dem Kopf steht)</value></data>
+  <data name="ControlTypeKey" xml:space="preserve"><value>Andere Tasten</value></data>
+  <data name="ControlType" xml:space="preserve"><value>Eingabe auf dem Gerät (Strg = ⌘, Strg+Leertaste oder Zenkaku/Hankaku wechselt die Eingabequelle)</value></data>
+  <data name="ControlsNote" xml:space="preserve"><value>Die Tasten wirken, solange das Spiegelungsfenster im Vordergrund ist. Bei japanischer Eingabe übernimmt das Gerät die Umwandlung selbst (fügen Sie dort die Tastatur „Japanisch – Romaji“ hinzu).</value></data>
+  <data name="SectionSetup" xml:space="preserve"><value>Einrichtung</value></data>
+  <data name="FormatSetupProgress" xml:space="preserve"><value>{0} von {1} erledigt</value></data>
+  <data name="ButtonOpenProbe" xml:space="preserve"><value>Berührungen im Tab „Test“ testen…</value></data>
+  <data name="Portrait" xml:space="preserve"><value>Hochformat</value></data>
+  <data name="Landscape" xml:space="preserve"><value>Querformat</value></data>
+  <data name="FormatPictureSize" xml:space="preserve"><value>{0:0}×{1:0} ({2})</value></data>
+  <data name="FormatPictureOnScreen" xml:space="preserve"><value>{0:0}×{1:0} auf dem Bildschirm ({2})</value></data>
+  <data name="FormatRotationLandscape" xml:space="preserve"><value>Querformat {0}°</value></data>
+  <data name="RotationPortraitUpsideDown" xml:space="preserve"><value>Hochformat 180° (auf dem Kopf)</value></data>
+  <data name="FormatStats" xml:space="preserve"><value>Berührungen: {0} (langes Drücken: {1}) · Scrollen: {2} · nicht gesendet: {3}</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Gestoppt</value></data>
+  <data name="BleStarting" xml:space="preserve"><value>Wird gestartet…</value></data>
+  <data name="FormatBleUnsupported" xml:space="preserve"><value>Nicht verwendbar ({0})</value></data>
+  <data name="FormatError" xml:space="preserve"><value>Fehler: {0}</value></data>
+  <data name="BleAdvertising" xml:space="preserve"><value>Warten auf die Verbindung des iPhone</value></data>
+  <data name="BleConnected" xml:space="preserve"><value>Mit dem iPhone verbunden</value></data>
+  <data name="BleDryRun" xml:space="preserve"><value>Testmodus (ohne Bluetooth)</value></data>
+  <data name="FormatReceiverWaiting" xml:space="preserve"><value>{0}: Warten auf Bildschirmsynchronisierung</value></data>
+  <data name="FormatReceiverDeviceWithoutWindow" xml:space="preserve"><value>{0}: Ein Gerät ist verbunden, aber sein Fenster wurde nicht gefunden</value></data>
+  <data name="FormatReceiverShowingDevice" xml:space="preserve"><value>{0}: zeigt das Bild an ({1})</value></data>
+  <data name="FormatReceiverShowing" xml:space="preserve"><value>{0}: zeigt das Bild an</value></data>
+  <data name="FormatReceiverNotFound" xml:space="preserve"><value>{0} nicht gefunden</value></data>
+  <data name="FormatReceiverExited" xml:space="preserve"><value>{0} wurde beendet ({1})</value></data>
+  <data name="FormatReceiverError" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="FormatExitCode" xml:space="preserve"><value>Exitcode {0}</value></data>
+  <data name="FormatBridgeStopped" xml:space="preserve"><value>Eingabeverarbeitung gestoppt: {0}</value></data>
+
+  <!-- Status tab: what to do next -->
+  <data name="HintStarting" xml:space="preserve"><value>Wird gestartet…</value></data>
+  <data name="HintStopped" xml:space="preserve"><value>Gestoppt. Klicken Sie auf „Starten“.</value></data>
+  <data name="HintSuspended" xml:space="preserve"><value>Im Tab „Test“ läuft eine Messung. Bis sie endet, steuert das Spiegelungsfenster das iPhone nicht.</value></data>
+  <data name="HintBleStarting" xml:space="preserve"><value>Bluetooth wird vorbereitet…</value></data>
+  <data name="HintBleUnsupported" xml:space="preserve"><value>Der Bluetooth-Adapter dieses PCs kann nicht als BLE-Peripheriegerät arbeiten. Siehe „Bluetooth Ihres PCs prüfen“ in der Anleitung.</value></data>
+  <data name="HintBleError" xml:space="preserve"><value>Der Bluetooth-HID-Dienst konnte nicht bereitgestellt werden. Falls ein PoC oder IceScreenTouch.Probe / Bridge läuft, beenden Sie das Programm und klicken Sie dann auf „Neu starten“.</value></data>
+  <data name="HintUxPlayNotFound" xml:space="preserve"><value>uxplay.exe wurde nicht gefunden. Wählen Sie unten in der Liste einen Empfänger aus oder geben Sie den Speicherort im Tab „Einstellungen“ ein.</value></data>
+  <data name="FormatHintProcessNotRunning" xml:space="preserve"><value>{0} läuft nicht. Starten Sie den Empfänger (das geht auch unten in der Liste).</value></data>
+  <data name="HintReceiverStopped" xml:space="preserve"><value>Der Empfänger wurde beendet. Klicken Sie auf „Neu starten“ (Details im Tab „Protokoll“).</value></data>
+  <data name="HintPair" xml:space="preserve"><value>Öffnen Sie auf dem iPhone Einstellungen &gt; Bluetooth und wählen Sie diesen PC aus (beim ersten Mal koppeln; danach verbindet sich das iPhone von selbst). Der Name dieses PCs kann in der Liste zweimal stehen. Wenn Sie nur einen Eintrag koppeln, kommen keine Berührungen an. Wählen und koppeln Sie deshalb beide.</value></data>
+  <data name="FormatHintMirrorUxPlay" xml:space="preserve"><value>Öffnen Sie auf dem iPhone Kontrollzentrum &gt; Bildschirmsynchronisierung und wählen Sie „{0}“.</value></data>
+  <data name="FormatHintMirrorAttach" xml:space="preserve"><value>Öffnen Sie auf dem iPhone Kontrollzentrum &gt; Bildschirmsynchronisierung und wählen Sie den Eintrag von {0} (IceScreen Touch wartet auf das Videofenster).</value></data>
+  <data name="HintReadyLandscape" xml:space="preserve"><value>Klicken Sie in das Spiegelungsfenster, um das iPhone zu steuern. Wenn Berührungen im Querformat auf der gegenüberliegenden Seite landen, klicken Sie auf „Drehung umschalten“.</value></data>
+  <data name="HintReady" xml:space="preserve"><value>Klicken Sie in das Spiegelungsfenster, um das iPhone zu steuern (Rechtsklick = langes Drücken, Mausrad = scrollen). Wenn das iPhone nicht reagiert, prüfen Sie, ob Bedienungshilfen &gt; Zoom eingeschaltet ist.</value></data>
+
+  <!-- Setup tab -->
+  <data name="SectionReceivers" xml:space="preserve"><value>AirPlay-Empfänger auf diesem PC</value></data>
+  <data name="ReceiversIntro" xml:space="preserve"><value>IceScreen Touch empfängt das Bild nicht selbst. Es folgt dem Fenster eines AirPlay-Empfängers und macht aus Klicks darauf Berührungen auf dem iPhone.</value></data>
+  <data name="ButtonLaunch" xml:space="preserve"><value>Starten</value></data>
+  <data name="NoReceivers" xml:space="preserve"><value>Keiner gefunden. Installieren und starten Sie einen AirPlay-Empfänger („Anleitung für Empfänger“ öffnet die Liste der getesteten Empfänger auf GitHub) und klicken Sie dann auf „Erneut suchen“. Einem Empfänger, der nicht in der Liste steht, kann IceScreen Touch folgen, wenn Sie seinen Prozessnamen im Tab „Einstellungen“ eingeben.</value></data>
+  <data name="ButtonSearch" xml:space="preserve"><value>Erneut suchen</value></data>
+  <data name="ButtonReceiverGuide" xml:space="preserve"><value>Anleitung für Empfänger</value></data>
+  <data name="TipReceiverGuide" xml:space="preserve"><value>Öffnet im Webbrowser das Kapitel „Einen AirPlay-Empfänger installieren“ der Anleitung auf GitHub: die getesteten Empfänger nach Namen sortiert, mit Links zu ihren offiziellen Websites.</value></data>
+  <data name="ReceiverRunning" xml:space="preserve"><value>Läuft</value></data>
+  <data name="ReceiverInstalled" xml:space="preserve"><value>Installiert (läuft nicht)</value></data>
+  <data name="ReceiverInUse" xml:space="preserve"><value>In Verwendung</value></data>
+  <data name="ReceiverUse" xml:space="preserve"><value>Verwenden</value></data>
+  <data name="ReceiverUxPlayRunning" xml:space="preserve"><value>UxPlay (läuft)</value></data>
+  <data name="ReceiverUxPlayLocal" xml:space="preserve"><value>UxPlay (von dieser App gestartet)</value></data>
+  <data name="StepChecking" xml:space="preserve"><value>Wird geprüft…</value></data>
+  <data name="StepStopped" xml:space="preserve"><value>Gestoppt.</value></data>
+  <data name="StepAdapter" xml:space="preserve"><value>Bluetooth-Adapter</value></data>
+  <data name="StepAdapterOk" xml:space="preserve"><value>Bereit (kann als BLE-Peripheriegerät arbeiten)</value></data>
+  <data name="FormatStepAdapterUnsupported" xml:space="preserve"><value>Das Bluetooth dieses PCs kann nicht als BLE-Peripheriegerät (in der Rolle des Zubehörs) arbeiten. Siehe „Bluetooth Ihres PCs prüfen“ in der Anleitung. ({0})</value></data>
+  <data name="BleNoAdapter" xml:space="preserve"><value>kein Bluetooth-Adapter</value></data>
+  <data name="FormatStepAdapterError" xml:space="preserve"><value>Der HID-Dienst konnte nicht bereitgestellt werden ({0}). Falls ein weiteres IceScreen Touch oder ein PoC läuft, beenden Sie das Programm und klicken Sie dann auf „Neu starten“.</value></data>
+  <data name="StepAdapterDryRun" xml:space="preserve"><value>Der Testmodus (ohne Bluetooth) ist eingeschaltet. Schalten Sie ihn im Tab „Einstellungen“ aus.</value></data>
+  <data name="StepAdapterStopped" xml:space="preserve"><value>Gestoppt. Klicken Sie auf „Starten“.</value></data>
+  <data name="StepPairing" xml:space="preserve"><value>iPhone verbinden (Bluetooth)</value></data>
+  <data name="StepPairingOk" xml:space="preserve"><value>Verbunden.</value></data>
+  <data name="FormatStepPairingWaiting" xml:space="preserve"><value>Öffnen Sie auf dem iPhone Einstellungen &gt; Bluetooth und wählen Sie „{0}“. Bestätigen Sie beim ersten Mal die Kopplung. Danach verbindet sich das iPhone von selbst. In der Liste kann „{0}“ zweimal stehen. Wenn Sie nur einen Eintrag koppeln, kommen keine Berührungen an. Wählen und koppeln Sie deshalb beide.</value></data>
+  <data name="StepPairingIdle" xml:space="preserve"><value>Sobald Bluetooth bereit ist.</value></data>
+  <data name="StepZoom" xml:space="preserve"><value>Zoom auf dem iPhone</value></data>
+  <data name="StepZoomOk" xml:space="preserve"><value>Der Berührungstest hat bestätigt, dass Berührungen ankommen.</value></data>
+  <data name="StepZoomTodo" xml:space="preserve"><value>Schalten Sie auf dem iPhone Einstellungen &gt; Bedienungshilfen &gt; Zoom ein (vergrößern müssen Sie nichts). Ohne Zoom kommen keine Berührungen an. Ein Berührungstest zeigt, ob sie ankommen.</value></data>
+  <data name="StepReceiver" xml:space="preserve"><value>AirPlay-Empfänger</value></data>
+  <data name="FormatStepReceiverOk" xml:space="preserve"><value>{0} läuft.</value></data>
+  <data name="StepReceiverUxPlayNotFound" xml:space="preserve"><value>uxplay.exe wurde nicht gefunden. Wählen Sie unten in der Liste einen Empfänger aus oder geben Sie den Speicherort im Tab „Einstellungen“ ein.</value></data>
+  <data name="FormatStepReceiverNotRunning" xml:space="preserve"><value>{0} läuft nicht. Starten Sie den Empfänger („Starten“ in der Liste unten).</value></data>
+  <data name="FormatStepReceiverStopped" xml:space="preserve"><value>{0} wurde beendet ({1}). Klicken Sie auf „Neu starten“.</value></data>
+  <data name="FormatMirrorItemUxPlay" xml:space="preserve"><value>„{0}“</value></data>
+  <data name="FormatMirrorItemAttach" xml:space="preserve"><value>den Eintrag von {0} (meist der Name des PCs)</value></data>
+  <data name="StepMirroring" xml:space="preserve"><value>Bildschirmsynchronisierung</value></data>
+  <data name="FormatStepMirroringOkDevice" xml:space="preserve"><value>Das Bild wird angezeigt ({0}).</value></data>
+  <data name="StepMirroringOk" xml:space="preserve"><value>Das Bild wird angezeigt.</value></data>
+  <data name="FormatStepMirroringWaiting" xml:space="preserve"><value>Öffnen Sie auf dem iPhone das Kontrollzentrum, tippen Sie auf „Bildschirmsynchronisierung“ und wählen Sie {0}. iPhone und PC müssen im selben Netzwerk sein.</value></data>
+  <data name="StepMirroringNoWindow" xml:space="preserve"><value>Mit dem Empfänger ist ein Gerät verbunden, aber das Spiegelungsfenster wurde nicht gefunden. Achten Sie darauf, dass das Fenster nicht minimiert ist.</value></data>
+  <data name="StepMirroringIdle" xml:space="preserve"><value>Sobald der Empfänger läuft.</value></data>
+
+  <!-- Settings tab -->
+  <data name="ButtonApply" xml:space="preserve"><value>Speichern und übernehmen</value></data>
+  <data name="ButtonRevert" xml:space="preserve"><value>Verwerfen</value></data>
+  <data name="OptionStartUxPlay" xml:space="preserve"><value>UxPlay starten</value></data>
+  <data name="OptionAttach" xml:space="preserve"><value>Dem Fenster eines laufenden Empfängers folgen</value></data>
+  <data name="LabelAirPlayName" xml:space="preserve"><value>AirPlay-Name (steht auf dem iPhone unter „Bildschirmsynchronisierung“)</value></data>
+  <data name="LabelUxPlayPath" xml:space="preserve"><value>Speicherort von uxplay.exe</value></data>
+  <data name="ButtonBrowse" xml:space="preserve"><value>Durchsuchen…</value></data>
+  <data name="LabelMsysBin" xml:space="preserve"><value>MSYS2 ucrt64\bin (leer = Standardordner von scoop)</value></data>
+  <data name="LabelProcessName" xml:space="preserve"><value>Prozessname (ohne .exe)</value></data>
+  <data name="SectionVideo" xml:space="preserve"><value>Bild</value></data>
+  <data name="OptionDetectPicture" xml:space="preserve"><value>Das Bild im Fenster suchen (für Empfänger mit schwarzen Rändern)</value></data>
+  <data name="OptionFollowVideoSize" xml:space="preserve"><value>Das Fenster anpassen, wenn sich das Bild dreht oder seine Größe ändert (nicht bei maximiertem Fenster oder Vollbild)</value></data>
+  <data name="LabelScreen" xml:space="preserve"><value>Bildschirm des gespiegelten Geräts (damit wird das Bild gesucht, wenn der Empfänger dessen Größe nicht meldet)</value></data>
+  <data name="SectionMouse" xml:space="preserve"><value>Maus</value></data>
+  <data name="OptionLongPress" xml:space="preserve"><value>Rechtsklick = langes Drücken</value></data>
+  <data name="LabelLongPressTime" xml:space="preserve"><value>Haltedauer</value></data>
+  <data name="OptionWheel" xml:space="preserve"><value>Mausrad = scrollen</value></data>
+  <data name="LabelWheelStep" xml:space="preserve"><value>Fingerweg pro Raste (Anteil der Bildhöhe)</value></data>
+  <data name="LabelMomentum" xml:space="preserve"><value>Nachlauf nach dem Anhalten des Mausrads</value></data>
+  <data name="FormatWheelStep" xml:space="preserve"><value>{0:0} %</value></data>
+  <data name="FormatMomentum" xml:space="preserve"><value>{0:0} %</value></data>
+  <data name="TipMomentum" xml:space="preserve"><value>Wie weit der Inhalt weiterläuft, nachdem das Mausrad angehalten hat. Bei 0 % hält er mit dem Mausrad an.</value></data>
+  <data name="SectionKeyboard" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="OptionKeyboardInput" xml:space="preserve"><value>Im Spiegelungsfenster gedrückte Tasten an das Gerät senden</value></data>
+  <data name="LabelDeviceKeyboard" xml:space="preserve"><value>Tastaturlayout auf dem Gerät</value></data>
+  <data name="DeviceKeyboardUs" xml:space="preserve"><value>US (Englisch, Japanisch, Koreanisch)</value></data>
+  <data name="DeviceKeyboardGerman" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="DeviceKeyboardSpanishSpain" xml:space="preserve"><value>Spanisch (Spanien)</value></data>
+  <data name="DeviceKeyboardSpanishMexico" xml:space="preserve"><value>Spanisch (Mexiko)</value></data>
+  <data name="DeviceKeyboardNote" xml:space="preserve"><value>Wählen Sie das Layout der Tastatursprache, die auf dem iPhone oder iPad ausgewählt ist. Wenn beide nicht übereinstimmen, erscheinen Symbole und einige Buchstaben als andere Zeichen.</value></data>
+  <data name="SectionApp" xml:space="preserve"><value>App</value></data>
+  <data name="SectionAdvanced" xml:space="preserve"><value>Erweitert (für Tests und Fehlersuche)</value></data>
+  <data name="OptionCloseToTray" xml:space="preserve"><value>Beim Schließen des Fensters im Infobereich weiterlaufen</value></data>
+  <data name="OptionVerboseLog" xml:space="preserve"><value>Jede Berührung protokollieren</value></data>
+  <data name="OptionDryRun" xml:space="preserve"><value>Bluetooth nicht verwenden (zum Testen)</value></data>
+  <data name="LabelLanguage" xml:space="preserve"><value>Sprache (Language)</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Automatisch (Windows-Anzeigesprache)</value></data>
+  <data name="LanguageNote" xml:space="preserve"><value>Eine neue Sprache gilt ab dem nächsten Start von IceScreen Touch.</value></data>
+  <data name="AiTranslationNote" xml:space="preserve"><value>Diese Übersetzung wurde von einer KI erstellt und kann Fehler enthalten. Wenn Sie einen finden, melden Sie ihn bitte auf GitHub.</value></data>
+  <data name="ButtonReportTranslation" xml:space="preserve"><value>Übersetzungsfehler melden</value></data>
+  <data name="LabelTheme" xml:space="preserve"><value>Darstellung (hell / dunkel)</value></data>
+  <data name="ThemeAuto" xml:space="preserve"><value>Automatisch (App-Modus von Windows)</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="PickUxPlay" xml:space="preserve"><value>uxplay.exe auswählen</value></data>
+  <data name="PickMsys" xml:space="preserve"><value>MSYS2 ucrt64\bin auswählen</value></data>
+  <data name="ScreenAuto" xml:space="preserve"><value>Automatisch (nach dem Modell, über Bluetooth)</value></data>
+  <data name="ScreenIphone" xml:space="preserve"><value>iPhone (ohne Home-Taste: ab iPhone X)</value></data>
+  <data name="ScreenIphoneHomeButton" xml:space="preserve"><value>iPhone (mit Home-Taste: SE, bis iPhone 8)</value></data>
+  <data name="ScreenIpad" xml:space="preserve"><value>iPad (ab 10. Generation), iPad Air 11" (ab 4. Generation)</value></data>
+  <data name="ScreenIpadPro11" xml:space="preserve"><value>iPad Pro 11"</value></data>
+  <data name="ScreenIpadMini" xml:space="preserve"><value>iPad mini (ab 6. Generation)</value></data>
+  <data name="ScreenIpad4x3" xml:space="preserve"><value>iPad (4:3: iPad Pro 12,9"/13", iPad Air 13", Modelle mit Home-Taste)</value></data>
+
+  <!-- Test tab -->
+  <data name="ProbeIntro" xml:space="preserve"><value>Mit einer Testseite in Safari auf dem iPhone wird hier geprüft, ob Berührungen 1:1 auf dem Bildschirm landen und getippte Tasten ankommen. Außerdem werden Scrollen und Verzögerung gemessen. Halten Sie das iPhone im Hochformat und schalten Sie Zoom ein (Bedienungshilfen).</value></data>
+  <data name="LabelFirewall" xml:space="preserve"><value>Firewall</value></data>
+  <data name="ButtonFirewall" xml:space="preserve"><value>Firewall einrichten (Administrator)</value></data>
+  <data name="TipFirewall" xml:space="preserve"><value>Erstellt eine Regel, die den Port der Testseite nur aus demselben Netzwerk (lokales Subnetz) zulässt. Windows fragt nach der Erlaubnis (UAC).</value></data>
+  <data name="ButtonTouchProbe" xml:space="preserve"><value>Berührungen testen</value></data>
+  <data name="TipTouchProbe" xml:space="preserve"><value>Tippt auf der Seite /touch an 9 Stellen, streicht einmal, macht eine Auf-/Zusammenziehen-Geste und vergleicht, wo die Berührungen auf der Seite angekommen sind (etwa 15 Sekunden)</value></data>
+  <data name="ButtonScrollProbe" xml:space="preserve"><value>Scrollen messen</value></data>
+  <data name="TipScrollProbe" xml:space="preserve"><value>Scrollt die Seite /scroll mit den aktuellen Mausrad-Einstellungen und misst, wie weit und wie sie gleitet (etwa 1 Minute)</value></data>
+  <data name="ButtonLatencyProbe" xml:space="preserve"><value>Verzögerung messen</value></data>
+  <data name="ButtonKeysProbe" xml:space="preserve"><value>Tastatureingabe testen</value></data>
+  <data name="TipKeysProbe" xml:space="preserve"><value>Tippt Buchstaben, Symbole, Eingabetaste, Pfeiltasten, Rücktaste und ⌘A / ⌘C / ⌘V in das Feld der Seite /keys und prüft, was angekommen ist (etwa 15 Sekunden). Tippen Sie vorher auf das Feld. Die Eingabesprache des Geräts muss die sein, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US).</value></data>
+  <data name="TipLatencyProbe" xml:space="preserve"><value>Drückt 10-mal auf die Mitte der Seite /latency und misst, wie lange es dauert, bis das Spiegelungsfenster weiß wird (etwa 20 Sekunden). Verdecken Sie das Spiegelungsfenster nicht.</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="SectionDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="PageTouch" xml:space="preserve"><value>„Berührungen“ (/touch)</value></data>
+  <data name="PageScroll" xml:space="preserve"><value>„Scrollen“ (/scroll)</value></data>
+  <data name="PageLatency" xml:space="preserve"><value>„Verzögerung“ (/latency)</value></data>
+  <data name="QrHint" xml:space="preserve"><value>Richten Sie die Kamera des iPhone auf diesen Code und tippen Sie auf den Link, der erscheint. Die Seite öffnet sich in Safari.</value></data>
+  <data name="PageKeys" xml:space="preserve"><value>„Tastatureingabe“ (/keys)</value></data>
+  <data name="WaitFieldNotFocused" xml:space="preserve"><value>Tippen Sie auf der Seite „Tastatureingabe“ auf das Feld, damit der Cursor darin steht.</value></data>
+  <data name="WaitBluetooth" xml:space="preserve"><value>Das iPhone ist nicht über Bluetooth verbunden. Öffnen Sie auf dem iPhone Einstellungen &gt; Bluetooth und verbinden Sie es mit diesem PC.</value></data>
+  <data name="FormatWaitWrongPage" xml:space="preserve"><value>Eine andere Testseite ist geöffnet. Öffnen Sie in Safari auf dem iPhone die URL der Seite {0}.</value></data>
+  <data name="WaitFirewallHint" xml:space="preserve"><value>Wenn sie sich nicht öffnet, klicken Sie unten auf „Firewall einrichten“.</value></data>
+  <data name="WaitFirewallHintPackaged" xml:space="preserve"><value>Wenn sie sich nicht öffnet, fehlt möglicherweise die Firewallregel, die mit der App installiert wurde. Reparieren Sie die App oder installieren Sie sie neu.</value></data>
+  <data name="WaitNetworkHint" xml:space="preserve"><value>Prüfen Sie, ob iPhone und PC im selben Netzwerk sind.</value></data>
+  <data name="FormatWaitPageNotOpened" xml:space="preserve"><value>Öffnen Sie in Safari auf dem iPhone die URL der Seite {0} (das geht auch über das Spiegelungsfenster). {1}</value></data>
+  <data name="FormatWaitPageNotInFront" xml:space="preserve"><value>Holen Sie in Safari die Seite {0} in den Vordergrund.</value></data>
+  <data name="WaitMirrorHidden" xml:space="preserve"><value>Die schwarze Testseite ist in der Mitte des Spiegelungsfensters nicht zu sehen. Verdecken Sie das Spiegelungsfenster nicht mit anderen Fenstern (auch nicht mit diesem).</value></data>
+  <data name="WaitSoon" xml:space="preserve"><value>Gleich geht es los…</value></data>
+  <data name="ProbePreparingTouch" xml:space="preserve"><value>Der Test wird vorbereitet…</value></data>
+  <data name="ProbePreparingMeasure" xml:space="preserve"><value>Die Messung wird vorbereitet…</value></data>
+  <data name="ProbePreparingPage" xml:space="preserve"><value>Die Testseite wird vorbereitet…</value></data>
+  <data name="ProbeCancelled" xml:space="preserve"><value>Abgebrochen.</value></data>
+  <data name="ProbeRunningTouch" xml:space="preserve"><value>Der Test läuft (etwa 15 Sekunden). Berühren Sie das iPhone nicht und lassen Sie die Seite im Vordergrund. Das Spiegelungsfenster steuert das iPhone währenddessen nicht.</value></data>
+  <data name="ProbeRunningScroll" xml:space="preserve"><value>Die Messung läuft (etwa 1 Minute). Berühren Sie das iPhone nicht und lassen Sie die Seite im Vordergrund. Das Spiegelungsfenster steuert das iPhone währenddessen nicht.</value></data>
+  <data name="ProbeRunningLatency" xml:space="preserve"><value>Die Messung läuft (etwa 20 Sekunden). Berühren Sie das iPhone nicht und verschieben oder verdecken Sie das Spiegelungsfenster nicht. Das Spiegelungsfenster steuert das iPhone währenddessen nicht.</value></data>
+  <data name="FormatProbeCountdown" xml:space="preserve"><value>Start in {0} s. Berühren Sie das iPhone nicht und lassen Sie die Seite im Vordergrund.</value></data>
+  <data name="ProbeIdleStopped" xml:space="preserve"><value>Gestoppt. Klicken Sie im Tab „Status“ auf „Starten“.</value></data>
+  <data name="ProbeIdleDryRun" xml:space="preserve"><value>Im Testmodus (ohne Bluetooth) sind keine Tests möglich.</value></data>
+  <data name="ProbeIdleNoBle" xml:space="preserve"><value>Tests sind nicht möglich, weil Bluetooth nicht verfügbar ist (siehe Tab „Status“).</value></data>
+  <data name="ProbeIdleReady" xml:space="preserve"><value>Schalten Sie auf dem iPhone Zoom ein und klicken Sie dann zuerst auf eine der Schaltflächen. Erst dadurch ist die Testseite erreichbar. Öffnen Sie danach die URL oben in Safari auf dem iPhone.</value></data>
+  <data name="FormatFirewallAllowed" xml:space="preserve"><value>Zugelassen (TCP {0}, nur lokales Subnetz)</value></data>
+  <data name="FormatFirewallAllowedByPackage" xml:space="preserve"><value>Zugelassen (TCP {0}, Regel bei der Installation der App erstellt)</value></data>
+  <data name="FormatFirewallMissing" xml:space="preserve"><value>Keine Regel lässt TCP {0} zu. Das iPhone kann die Seite möglicherweise nicht öffnen.</value></data>
+  <data name="FormatFirewallMissingPackaged" xml:space="preserve"><value>Für die Testseite (TCP {0}) gibt es keine Firewallregel. Reparieren Sie die App oder installieren Sie sie neu.</value></data>
+  <data name="FormatFirewallTooBroad" xml:space="preserve"><value>TCP {0} ist von überall zugelassen. Es wird empfohlen, den Zugriff auf das lokale Subnetz zu beschränken.</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Konnte nicht geprüft werden.</value></data>
+  <data name="FirewallWaitingUac" xml:space="preserve"><value>Warten auf die Zustimmung des Administrators (UAC)…</value></data>
+  <data name="FormatFirewallFailed" xml:space="preserve"><value>Die Einrichtung ist nicht gelungen (abgebrochen oder fehlgeschlagen; siehe Tab „Protokoll“). {0}</value></data>
+
+  <!-- Test results -->
+  <data name="ProbeAlreadyRunning" xml:space="preserve"><value>Es läuft bereits ein Test.</value></data>
+  <data name="FormatProbePortBusy" xml:space="preserve"><value>Die Testseite kann auf TCP {0} nicht bereitgestellt werden ({1}). Falls IceScreenTouch.Probe oder ein anderes Tool läuft, beenden Sie es.</value></data>
+  <data name="CheckTaps" xml:space="preserve"><value>Tippen an 9 Stellen</value></data>
+  <data name="CheckMapping" xml:space="preserve"><value>Übereinstimmung der Position (1:1)</value></data>
+  <data name="CheckOrientation" xml:space="preserve"><value>Ausrichtung (Hochformat)</value></data>
+  <data name="CheckSwipe" xml:space="preserve"><value>Streichen</value></data>
+  <data name="CheckSwipeLift" xml:space="preserve"><value>Streichen: Abheben des Fingers</value></data>
+  <data name="CheckPinch" xml:space="preserve"><value>Auf-/Zusammenziehen (zwei Finger)</value></data>
+  <data name="CheckPinchLift" xml:space="preserve"><value>Auf-/Zusammenziehen: Abheben der Finger</value></data>
+  <data name="ProbeRunningKeys" xml:space="preserve"><value>Es wird getippt (etwa 15 Sekunden). Berühren Sie das iPhone nicht. Das Spiegelungsfenster steuert das iPhone währenddessen nicht.</value></data>
+  <data name="ProbeNoKeyboard" xml:space="preserve"><value>Die HID-Tastatur ist nicht bereitgestellt (Kopplung mit einem älteren Aufbau). Starten Sie IceScreen Touch neu, entfernen Sie dann auf dem Gerät diesen PC mit „Dieses Gerät ignorieren“ und koppeln Sie erneut.</value></data>
+  <data name="CheckKeysArrive" xml:space="preserve"><value>Tasten kommen auf der Seite an</value></data>
+  <data name="CheckLetters" xml:space="preserve"><value>Buchstaben und Ziffern</value></data>
+  <data name="CheckSymbols" xml:space="preserve"><value>Symbole (Tastaturlayout)</value></data>
+  <data name="CheckEditing" xml:space="preserve"><value>Eingabetaste, Pfeiltasten, Rücktaste</value></data>
+  <data name="CheckSelectAll" xml:space="preserve"><value>⌘A (alles auswählen)</value></data>
+  <data name="CheckPaste" xml:space="preserve"><value>⌘C / ⌘V (kopieren und einsetzen)</value></data>
+  <data name="KeysFailedNone" xml:space="preserve"><value>Auf der Seite ist keine Taste angekommen. Ist die Seite im Vordergrund und steht der Cursor im Feld?</value></data>
+  <data name="FormatKeysPassed" xml:space="preserve"><value>Die Tastatureingabe funktioniert.{0}</value></data>
+  <data name="FormatKeysFailed" xml:space="preserve"><value>Nicht bestandene Prüfungen: {0}.{1}</value></data>
+  <data name="FormatKeysLatency" xml:space="preserve"><value> Eine Taste braucht {0:0} ms (Median), bis sie auf der Seite ankommt.</value></data>
+  <data name="FormatKeysLayoutHint" xml:space="preserve"><value> Das Gerät liest die Tasten anscheinend mit dem Layout „{0}“. Wählen Sie es im Tab „Einstellungen“ unter „Tastaturlayout auf dem Gerät“ und starten Sie den Test noch einmal.</value></data>
+  <data name="KeysJapaneseHint" xml:space="preserve"><value> Die Eingabe des Geräts steht auf Japanisch. Wechseln Sie mit Strg+Leertaste im Spiegelungsfenster oder auf der Bildschirmtastatur zu der Sprache, die unter „Tastaturlayout auf dem Gerät“ gewählt ist (Englisch bei US), und starten Sie den Test noch einmal.</value></data>
+  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Buchstaben sind angekommen, aber die Leertaste oder die Pfeiltasten haben die Seite nicht erreicht. Schalten Sie auf dem Gerät die Tastatursteuerung aus (Einstellungen &gt; Bedienungshilfen &gt; Tastaturen &amp; Texteingabe, in älteren Versionen „Tastatur“) und starten Sie den Test noch einmal.</value></data>
+  <data name="TouchFailedNone" xml:space="preserve"><value>Nicht bestanden: Auf der Seite ist keine Berührung angekommen. Prüfen Sie auf dem iPhone, ob Einstellungen &gt; Bedienungshilfen &gt; Zoom eingeschaltet ist und die Seite im Vordergrund ist.</value></data>
+  <data name="FormatTouchLatency" xml:space="preserve"><value> (Verzögerung im Median: {0:0} ms)</value></data>
+  <data name="FormatTouchPassed" xml:space="preserve"><value>Bestanden: Berührungen landen 1:1 auf dem Bildschirm{0}.</value></data>
+  <data name="FormatTouchFailedOrientation" xml:space="preserve"><value>Nicht bestanden: Das iPhone steht nicht im Hochformat. Halten Sie es im Hochformat und versuchen Sie es noch einmal{0}.</value></data>
+  <data name="FormatTouchFailed" xml:space="preserve"><value>Nicht bestandene Prüfungen: {0}{1}. Halten Sie das iPhone im Hochformat, lassen Sie die Seite im Vordergrund, berühren Sie das iPhone nicht und versuchen Sie es noch einmal.</value></data>
+  <data name="FormatLatencyRange" xml:space="preserve"><value>Median {0:0} ms ({1:0}–{2:0}, {3}-mal)</value></data>
+  <data name="LatencyPress" xml:space="preserve"><value>Drücken → Anzeige auf dem PC</value></data>
+  <data name="LatencyTouchPart" xml:space="preserve"><value>  davon Berührung</value></data>
+  <data name="FormatLatencyTouchDetail" xml:space="preserve"><value>{0} (Bluetooth und Eingabe in iOS)</value></data>
+  <data name="LatencyPicturePart" xml:space="preserve"><value>  davon Bild</value></data>
+  <data name="FormatLatencyPictureDetail" xml:space="preserve"><value>{0} (iPhone-Display → Empfänger → PC-Bildschirm)</value></data>
+  <data name="LatencyRelease" xml:space="preserve"><value>Loslassen → Anzeige auf dem PC</value></data>
+  <data name="LatencyResolution" xml:space="preserve"><value>Auflösung der Messung</value></data>
+  <data name="FormatLatencyResolution" xml:space="preserve"><value>einmal Bildschirm auslesen {0:0.0} ms, Uhrenabgleich hin und zurück {1:0.0} ms</value></data>
+  <data name="FormatLatencyTooFew" xml:space="preserve"><value>Nur {1} von {0} Mal hat sich das Spiegelungsfenster nach dem Drücken geändert. Prüfen Sie, ob /latency in Safari im Vordergrund ist und das Spiegelungsfenster nicht verdeckt ist.</value></data>
+  <data name="FormatLatencySplit" xml:space="preserve"><value> (Berührung {0:0} ms + Bild {1:0} ms und mehr)</value></data>
+  <data name="FormatLatencyPassed" xml:space="preserve"><value>Vom Drücken bis zur Reaktion auf dem PC-Bildschirm: Median {0:0} ms{1}. Nicht enthalten: die Verzögerung des Monitors selbst und die wenigen ms von der Maus bis zum Senden.</value></data>
+  <data name="ScrollOneNotch" xml:space="preserve"><value>1 Raste</value></data>
+  <data name="ScrollFiveFast" xml:space="preserve"><value>5 Rasten, schnell</value></data>
+  <data name="FormatScrollTail" xml:space="preserve"><value>, Bewegung bis {0:0} ms nach dem Loslassen</value></data>
+  <data name="FormatScrollRatio" xml:space="preserve"><value>Verhältnis {0:0.00} ({1}){2}</value></data>
+  <data name="FormatScrollSetting" xml:space="preserve"><value>{0:0} % pro Raste, Nachlauf {1:0} %</value></data>
+  <data name="FormatScrollPassed" xml:space="preserve"><value>Gemessen ({0}). Verhältnis = gescrollte Strecke ÷ Strecke des Mausrads. Bei etwa 0,7 hält der Inhalt mit dem Mausrad an; bei größeren Werten gleitet er mit Nachlauf weiter (kleine Strecken fallen kürzer aus, weil iOS etwa 28 pt Spiel hat).</value></data>
+  <data name="FormatScrollFailed" xml:space="preserve"><value>Einige Scrollbewegungen sind nicht auf der Seite angekommen ({0}). Prüfen Sie, ob /scroll in Safari im Vordergrund ist und Zoom eingeschaltet ist.</value></data>
+
+  <!-- Notification area and dialogs -->
+  <data name="TrayShow" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>IceScreen Touch läuft bereits. Öffnen Sie es über sein Symbol im Infobereich.</value></data>
+  <data name="LabelTarget" xml:space="preserve"><value>Eingabe an</value></data>
+  <data name="TipTarget" xml:space="preserve"><value>Berührungen und Tasten gehen nur an ein Gerät. Automatisch: an das Gerät, das im Spiegelungsfenster zu sehen ist, sonst an das zuletzt verbundene Gerät.</value></data>
+  <data name="TargetAuto" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="TargetUnnamed" xml:space="preserve"><value>Gerät ohne Namen</value></data>
+  <data name="FormatTargetNotConnected" xml:space="preserve"><value>{0} (nicht verbunden)</value></data>
+  <data name="FormatTargetChosen" xml:space="preserve"><value>Eingaben gehen an {0}, das von Ihnen gewählte Gerät.</value></data>
+  <data name="FormatTargetMirrored" xml:space="preserve"><value>Eingaben gehen an {0}, das Gerät im Spiegelungsfenster.</value></data>
+  <data name="FormatTargetLatest" xml:space="preserve"><value>Eingaben gehen an {0}, das zuletzt verbundene Gerät.</value></data>
+  <data name="TabAbout" xml:space="preserve"><value>Info</value></data>
+  <data name="FormatAboutVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="FormatAboutVersionCommit" xml:space="preserve"><value>Version {0} (Commit {1})</value></data>
+  <data name="ButtonUserGuide" xml:space="preserve"><value>Anleitung</value></data>
+  <data name="TipUserGuide" xml:space="preserve"><value>Öffnet die Anleitung auf GitHub im Webbrowser.</value></data>
+  <data name="ButtonGitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="ButtonReportIssue" xml:space="preserve"><value>Problem melden</value></data>
+  <data name="ButtonCopyInfo" xml:space="preserve"><value>Versionsinfo kopieren</value></data>
+  <data name="TipCopyInfo" xml:space="preserve"><value>Kopiert die Versionen der App, der HID-Map, von .NET und von Windows für eine Problemmeldung.</value></data>
+  <data name="InfoCopied" xml:space="preserve"><value>Kopiert.</value></data>
+  <data name="SectionLicense" xml:space="preserve"><value>Lizenz</value></data>
+  <data name="LicenseIntro" xml:space="preserve"><value>Der Quellcode von IceScreen Touch ist unter der MIT License veröffentlicht.</value></data>
+  <data name="LicenseFullText" xml:space="preserve"><value>MIT License (vollständigen Text anzeigen)</value></data>
+  <data name="SectionThirdParty" xml:space="preserve"><value>Software von Drittanbietern</value></data>
+  <data name="ThirdPartyIntro" xml:space="preserve"><value>IceScreenTouch.exe enthält diese Komponenten. Ein AirPlay-Empfänger ist nicht enthalten: Der AirPlay-Empfänger, den Sie installieren, ist ein eigenes Programm.</value></data>
+  <data name="ButtonShowNotices" xml:space="preserve"><value>Lizenztexte anzeigen</value></data>
+  <data name="NoticesTitle" xml:space="preserve"><value>Hinweise zu Drittanbietern</value></data>
+  <data name="SectionData" xml:space="preserve"><value>Datenordner</value></data>
+  <data name="DataNote" xml:space="preserve"><value>Einstellungen und Protokolle werden nur auf diesem PC gespeichert.</value></data>
+  <data name="ButtonOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="SectionVersions" xml:space="preserve"><value>Versionen</value></data>
+  <data name="FormatHidMapVersion" xml:space="preserve"><value>HID-Map: Version {0} ({1} Bytes). Bei einer neuen Version ist eine erneute Kopplung nötig.</value></data>
+  <data name="FormatSettingsVersion" xml:space="preserve"><value>Einstellungsdatei: Version {0}</value></data>
+  <data name="Trademarks" xml:space="preserve"><value>Apple®, iPhone®, iPad®, AirPlay® und Safari® sind Marken der Apple Inc., eingetragen in den USA und anderen Ländern. IceScreen Touch steht in keiner Verbindung zu Apple Inc. und wird von Apple Inc. nicht unterstützt oder empfohlen. Andere Produktnamen sind Marken ihrer jeweiligen Inhaber.</value></data>
+  <data name="FormatComponents" xml:space="preserve"><value>{0} Komponenten</value></data>
+
+  <!-- Store license (trial) -->
+  <data name="FormatTrialDaysLeft" xml:space="preserve"><value>Testversion: noch {0} Tage (bis {1})</value></data>
+  <data name="FormatTrialDayLeft" xml:space="preserve"><value>Testversion: noch 1 Tag (bis {0})</value></data>
+  <data name="FormatTrialHoursLeft" xml:space="preserve"><value>Testversion: noch {0} Stunden (bis {1})</value></data>
+  <data name="FormatTrialMinutesLeft" xml:space="preserve"><value>Testversion: noch {0} Minuten (bis {1})</value></data>
+  <data name="FormatTrialHourLeft" xml:space="preserve"><value>Testversion: noch 1 Stunde (bis {0})</value></data>
+  <data name="FormatTrialMinuteLeft" xml:space="preserve"><value>Testversion: noch 1 Minute (bis {0})</value></data>
+  <data name="ButtonBuy" xml:space="preserve"><value>Kaufen</value></data>
+  <data name="PurchaseFailed" xml:space="preserve"><value>Das Kauffenster des Microsoft Store konnte nicht geöffnet werden. Versuchen Sie es später noch einmal.</value></data>
+  <data name="PurchaseChecking" xml:space="preserve"><value>Der Kauf wird überprüft…</value></data>
+  <data name="LicenseChecking" xml:space="preserve"><value>Die Lizenz wird überprüft…</value></data>
+  <data name="LicenseCheckingHint" xml:space="preserve"><value>IceScreen Touch startet, sobald die Lizenz bestätigt ist.</value></data>
+  <data name="TrialEndedTitle" xml:space="preserve"><value>Die Testversion ist abgelaufen</value></data>
+  <data name="TrialEndedBody" xml:space="preserve"><value>Um IceScreen Touch weiter zu verwenden, kaufen Sie es im Microsoft Store. Danach funktioniert es sofort wieder.</value></data>
+  <data name="AboutLicensePurchased" xml:space="preserve"><value>Lizenz: Gekauft</value></data>
+  <data name="FormatAboutLicenseTrial" xml:space="preserve"><value>Lizenz: Testversion (bis {0})</value></data>
+  <data name="AboutLicenseTrialEnded" xml:space="preserve"><value>Lizenz: Testversion abgelaufen</value></data>
+  <data name="AboutLicenseNotPackaged" xml:space="preserve"><value>Lizenz: Selbst erstellt (keine Lizenzprüfung)</value></data>
+  <data name="AboutLicenseUnknown" xml:space="preserve"><value>Lizenz: Konnte nicht überprüft werden</value></data>
+
+  <!-- Automation API (settings tab, status tab, tray) -->
+  <data name="SectionApi" xml:space="preserve"><value>Automatisierungs-API</value></data>
+  <data name="OptionApiEnabled" xml:space="preserve"><value>Skripten auf diesem PC erlauben, das Gerät zu bedienen</value></data>
+  <data name="FormatApiTrialNote" xml:space="preserve"><value>In der Testversion funktioniert die Automatisierungs-API für insgesamt {0} Aktionen und {1} Screenshots oder Texterkennungen (sie werden nicht wieder aufgefüllt), und eine WebSocket-Verbindung bleibt höchstens {2} Minuten offen. Kaufen Sie IceScreen Touch, um sie unbegrenzt zu verwenden.</value></data>
+  <data name="LabelApiPort" xml:space="preserve"><value>Port (die API nimmt nur Verbindungen auf 127.0.0.1 an)</value></data>
+  <data name="LabelApiToken" xml:space="preserve"><value>Token (damit weisen sich Skripte aus)</value></data>
+  <data name="ApiTokenPending" xml:space="preserve"><value>Das Token wird erstellt, wenn Sie mit eingeschalteter Option speichern und übernehmen.</value></data>
+  <data name="ButtonShowToken" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="ButtonHideToken" xml:space="preserve"><value>Verbergen</value></data>
+  <data name="ButtonCopyToken" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="ButtonRegenerateToken" xml:space="preserve"><value>Neu erzeugen</value></data>
+  <data name="ButtonCancelRegenerate" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ApiRegenerateQuestion" xml:space="preserve"><value>Skripte mit dem aktuellen Token funktionieren nicht mehr, bis Sie ihnen das neue geben. Neu erzeugen?</value></data>
+  <data name="FormatApiConnectionFile" xml:space="preserve"><value>Solange die API eingeschaltet ist, finden Skripte den Port und das Token in {0} (nur Sie können die Datei lesen).</value></data>
+  <data name="ApiWarning" xml:space="preserve"><value>Ein Skript kann auf dem Gerät alles tun, was Sie tun können, auch den Gerätecode eingeben und Käufe bestätigen. Schalten Sie die API nur für Skripte ein, denen Sie vertrauen. Nur Programme auf diesem PC können die API erreichen.</value></data>
+  <data name="FormatApiListening" xml:space="preserve"><value>Automatisierungs-API: bereit auf 127.0.0.1:{0}</value></data>
+  <data name="FormatApiListeningTrial" xml:space="preserve"><value>Automatisierungs-API: bereit auf 127.0.0.1:{0} (Testversion: noch {1} Aktionen und {2} Screenshots oder Texterkennungen)</value></data>
+  <data name="FormatApiTrialUsedUp" xml:space="preserve"><value>Automatisierungs-API: Die Grenze der Testversion ist erreicht (noch {0} Aktionen und {1} Screenshots oder Texterkennungen). Kaufen Sie IceScreen Touch, um sie weiter zu verwenden</value></data>
+  <data name="FormatApiTrialLeft" xml:space="preserve"><value>In der Testversion noch übrig: {0} Aktionen, {1} Screenshots oder Texterkennungen.</value></data>
+  <data name="ApiOperating" xml:space="preserve"><value>Automatisierungs-API: Ein Skript bedient das Gerät</value></data>
+  <data name="FormatApiPortInUse" xml:space="preserve"><value>Automatisierungs-API: konnte nicht starten (Port {0} wird von einem anderen Programm verwendet)</value></data>
+  <data name="ApiFailed" xml:space="preserve"><value>Automatisierungs-API: konnte nicht starten (siehe Tab „Protokoll“)</value></data>
+  <data name="ApiNeedsPurchase" xml:space="preserve"><value>Automatisierungs-API: verfügbar, nachdem Sie IceScreen Touch gekauft haben</value></data>
+  <data name="ApiUnknownNote" xml:space="preserve"><value>Die Automatisierungs-API ist aus, weil die Lizenz aus dem Microsoft Store nicht überprüft werden konnte. Sie startet von selbst, sobald die Lizenz gelesen wurde.</value></data>
+  <data name="ApiLicenseUnknown" xml:space="preserve"><value>Automatisierungs-API: aus, bis die Lizenz aus dem Microsoft Store überprüft werden kann</value></data>
+  <data name="HeadlineNeedsReceiver" xml:space="preserve"><value>AirPlay-Empfänger installieren</value></data>
+  <data name="HintNeedsReceiver" xml:space="preserve"><value>IceScreen Touch zeigt den Bildschirm des iPhone im Fenster eines separaten AirPlay-Empfängers auf diesem PC. Installieren und starten Sie einen („Anleitung für Empfänger“ in der Liste unten hilft dabei).</value></data>
+  <data name="StepReceiverInstall" xml:space="preserve"><value>Noch kein AirPlay-Empfänger. Installieren und starten Sie einen („Anleitung für Empfänger“ in der Liste unten).</value></data>
+  <data name="StepZoomUnchecked" xml:space="preserve"><value>Die App kann das nicht prüfen. Berührungen erreichen das iPhone nur, solange Zoom eingeschaltet ist. Wenn Klicks in das Spiegelungsfenster wirken, ist Zoom also an. Ein Berührungstest bestätigt es.</value></data>
+  <data name="SetupAllDone" xml:space="preserve"><value>Alles erledigt</value></data>
+  <data name="TrialWorked" xml:space="preserve"><value>Es funktioniert. Kaufen Sie die App, um sie nach der Testversion weiter zu verwenden.</value></data>
+  <data name="FormatTrialApiNote" xml:space="preserve"><value>Die Automatisierungs-API funktioniert in der Testversion für insgesamt {0} Aktionen und {1} Screenshots oder Texterkennungen.</value></data>
+  <data name="HeadlineStartReceiver" xml:space="preserve"><value>AirPlay-Empfänger starten</value></data>
+</root>

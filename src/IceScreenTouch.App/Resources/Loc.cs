@@ -32,7 +32,7 @@ public static class AppLanguage
     /// The languages the app has text for (English is the neutral resources). The tests, the self-check and tools/publish.ps1
     /// (which reads this line) go through this list; docs/translation/README.md says what else a new language needs.
     /// </summary>
-    public static IReadOnlyList<string> Supported { get; } = ["en", "ja"];
+    public static IReadOnlyList<string> Supported { get; } = ["en", "ja", "de"];
 
     // The languages whose text a person wrote or checked. Every other language is an AI translation and says so.
     private static readonly string[] CheckedByAPerson = ["en", "ja"];
@@ -43,6 +43,7 @@ public static class AppLanguage
         new(null, Strings.LanguageAuto),
         new("en", "English"),
         new("ja", "日本語"),
+        new("de", "Deutsch"),
     ];
 
     /// <summary>A supported code, or null (automatic) for anything else.</summary>
