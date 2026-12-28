@@ -201,7 +201,7 @@
   <data name="ButtonFirewall" xml:space="preserve"><value>Firewall einrichten (Administrator)</value></data>
   <data name="TipFirewall" xml:space="preserve"><value>Erstellt eine Regel, die den Zugriff auf den Port der Testseite nur aus demselben Netzwerk (lokales Subnetz) zulässt. Windows fragt nach der Erlaubnis (UAC).</value></data>
   <data name="ButtonTouchProbe" xml:space="preserve"><value>Berührungen testen</value></data>
-  <data name="TipTouchProbe" xml:space="preserve"><value>Tippt auf der Seite /touch an 9 Stellen, streicht einmal, macht eine Auf-/Zusammenziehen-Geste und vergleicht, wo die Berührungen auf der Seite angekommen sind (etwa 15 Sekunden)</value></data>
+  <data name="TipTouchProbe" xml:space="preserve"><value>Tippt auf der Seite /touch an 9 Stellen, streicht einmal, macht eine Auf-/Zusammenziehen-Geste und vergleicht die gesendeten Berührungen mit den Stellen, an denen sie auf der Seite angekommen sind (etwa 15 Sekunden)</value></data>
   <data name="ButtonScrollProbe" xml:space="preserve"><value>Scrollen messen</value></data>
   <data name="TipScrollProbe" xml:space="preserve"><value>Scrollt die Seite /scroll mit den aktuellen Mausrad-Einstellungen und misst, wie weit und wie sie gleitet (etwa 1 Minute)</value></data>
   <data name="ButtonLatencyProbe" xml:space="preserve"><value>Verzögerung messen</value></data>
@@ -221,7 +221,7 @@
   <data name="WaitFirewallHint" xml:space="preserve"><value>Wenn sie sich nicht öffnet, klicken Sie unten auf „Firewall einrichten“.</value></data>
   <data name="WaitFirewallHintPackaged" xml:space="preserve"><value>Wenn sie sich nicht öffnet, fehlt möglicherweise die Firewallregel, die mit der App installiert wurde. Reparieren Sie die App oder installieren Sie sie neu.</value></data>
   <data name="WaitNetworkHint" xml:space="preserve"><value>Prüfen Sie, ob iPhone und PC im selben Netzwerk sind.</value></data>
-  <data name="FormatWaitPageNotOpened" xml:space="preserve"><value>Öffnen Sie in Safari auf dem iPhone die URL der Seite {0} (das geht auch über das Spiegelungsfenster). {1}</value></data>
+  <data name="FormatWaitPageNotOpened" xml:space="preserve"><value>Öffnen Sie in Safari auf dem iPhone die URL der Seite {0}. Das geht auch über das Spiegelungsfenster. {1}</value></data>
   <data name="FormatWaitPageNotInFront" xml:space="preserve"><value>Holen Sie in Safari die Seite {0} in den Vordergrund.</value></data>
   <data name="WaitMirrorHidden" xml:space="preserve"><value>Die schwarze Testseite ist in der Mitte des Spiegelungsfensters nicht zu sehen. Verdecken Sie das Spiegelungsfenster nicht mit anderen Fenstern (auch nicht mit diesem).</value></data>
   <data name="WaitSoon" xml:space="preserve"><value>Gleich geht es los…</value></data>
@@ -357,7 +357,7 @@
   <!-- Automation API (settings tab, status tab, tray) -->
   <data name="SectionApi" xml:space="preserve"><value>Automatisierungs-API</value></data>
   <data name="OptionApiEnabled" xml:space="preserve"><value>Skripten auf diesem PC erlauben, das Gerät zu bedienen</value></data>
-  <data name="FormatApiTrialNote" xml:space="preserve"><value>In der Testversion funktioniert die Automatisierungs-API für insgesamt {0} Aktionen und {1} Screenshots oder Texterkennungen (sie werden nicht wieder aufgefüllt), und eine WebSocket-Verbindung bleibt höchstens {2} Minuten offen. Kaufen Sie IceScreen Touch, um sie unbegrenzt zu verwenden.</value></data>
+  <data name="FormatApiTrialNote" xml:space="preserve"><value>In der Testversion funktioniert die Automatisierungs-API für insgesamt {0} Aktionen und {1} Screenshots oder Texterkennungen (sie werden nicht wieder aufgefüllt), und eine WebSocket-Verbindung bleibt höchstens {2} Minuten offen. Kaufen Sie IceScreen Touch, um die API unbegrenzt zu verwenden.</value></data>
   <data name="LabelApiPort" xml:space="preserve"><value>Port (die API nimmt nur Verbindungen auf 127.0.0.1 an)</value></data>
   <data name="LabelApiToken" xml:space="preserve"><value>Token (damit weisen sich Skripte aus)</value></data>
   <data name="ApiTokenPending" xml:space="preserve"><value>Das Token wird erstellt, wenn Sie mit eingeschalteter Option speichern und übernehmen.</value></data>
@@ -371,7 +371,7 @@
   <data name="ApiWarning" xml:space="preserve"><value>Ein Skript kann auf dem Gerät alles tun, was Sie tun können, auch den Gerätecode eingeben und Käufe bestätigen. Schalten Sie die API nur für Skripte ein, denen Sie vertrauen. Nur Programme auf diesem PC können die API erreichen.</value></data>
   <data name="FormatApiListening" xml:space="preserve"><value>Automatisierungs-API: bereit auf 127.0.0.1:{0}</value></data>
   <data name="FormatApiListeningTrial" xml:space="preserve"><value>Automatisierungs-API: bereit auf 127.0.0.1:{0} (Testversion: noch {1} Aktionen und {2} Screenshots oder Texterkennungen)</value></data>
-  <data name="FormatApiTrialUsedUp" xml:space="preserve"><value>Automatisierungs-API: Die Grenze der Testversion ist erreicht (noch {0} Aktionen und {1} Screenshots oder Texterkennungen). Kaufen Sie IceScreen Touch, um sie weiter zu verwenden</value></data>
+  <data name="FormatApiTrialUsedUp" xml:space="preserve"><value>Automatisierungs-API: Die Grenze der Testversion ist erreicht (noch {0} Aktionen und {1} Screenshots oder Texterkennungen). Kaufen Sie IceScreen Touch, um die API weiter zu verwenden</value></data>
   <data name="FormatApiTrialLeft" xml:space="preserve"><value>In der Testversion noch übrig: {0} Aktionen, {1} Screenshots oder Texterkennungen.</value></data>
   <data name="ApiOperating" xml:space="preserve"><value>Automatisierungs-API: Ein Skript bedient das Gerät</value></data>
   <data name="FormatApiPortInUse" xml:space="preserve"><value>Automatisierungs-API: konnte nicht starten (Port {0} wird von einem anderen Programm verwendet)</value></data>
@@ -380,7 +380,7 @@
   <data name="ApiUnknownNote" xml:space="preserve"><value>Die Automatisierungs-API ist aus, weil die Lizenz aus dem Microsoft Store nicht überprüft werden konnte. Sie startet von selbst, sobald die Lizenz gelesen wurde.</value></data>
   <data name="ApiLicenseUnknown" xml:space="preserve"><value>Automatisierungs-API: aus, bis die Lizenz aus dem Microsoft Store überprüft werden kann</value></data>
   <data name="HeadlineNeedsReceiver" xml:space="preserve"><value>AirPlay-Empfänger installieren</value></data>
-  <data name="HintNeedsReceiver" xml:space="preserve"><value>IceScreen Touch zeigt den Bildschirm des iPhone im Fenster eines separaten AirPlay-Empfängers auf diesem PC. Installieren und starten Sie einen („Anleitung für Empfänger“ in der Liste unten hilft dabei).</value></data>
+  <data name="HintNeedsReceiver" xml:space="preserve"><value>IceScreen Touch zeigt den Bildschirm des iPhone im Fenster eines separaten AirPlay-Empfängers auf diesem PC. Installieren und starten Sie einen („Anleitung für Empfänger“ in der Liste unten öffnet die Anleitung).</value></data>
   <data name="StepReceiverInstall" xml:space="preserve"><value>Noch kein AirPlay-Empfänger. Installieren und starten Sie einen („Anleitung für Empfänger“ in der Liste unten).</value></data>
   <data name="StepZoomUnchecked" xml:space="preserve"><value>Die App kann das nicht prüfen. Berührungen erreichen das iPhone nur, solange Zoom eingeschaltet ist. Wenn Klicks in das Spiegelungsfenster wirken, ist Zoom also an. Ein Berührungstest bestätigt es.</value></data>
   <data name="SetupAllDone" xml:space="preserve"><value>Alles erledigt</value></data>
