@@ -51,8 +51,8 @@
   <data name="ControlRotateKey" xml:space="preserve"><value>Ctrl + R</value></data>
   <data name="ControlRotate" xml:space="preserve"><value>회전 전환(가로에서는 90° ⇄ 270°, 세로에서는 0° ⇄ 180°. 세로는 거꾸로 든 iPad용)</value></data>
   <data name="ControlTypeKey" xml:space="preserve"><value>그 밖의 키</value></data>
-  <data name="ControlType" xml:space="preserve"><value>기기에 입력(Ctrl = ⌘, Ctrl+Space 또는 Zenkaku/Hankaku는 영어 ⇄ 일본어 등 입력 언어 전환)</value></data>
-  <data name="ControlsNote" xml:space="preserve"><value>키는 미러링 창이 앞에 있을 때 작동합니다. 한글과 영문은 기기의 화면 키보드에서 전환하세요. 일본어 변환은 기기가 합니다(기기에 “일본어 - 로마자” 키보드를 추가하세요).</value></data>
+  <data name="ControlType" xml:space="preserve"><value>기기에 입력(Ctrl = ⌘, Ctrl+Space 또는 Zenkaku/Hankaku는 입력 언어 전환)</value></data>
+  <data name="ControlsNote" xml:space="preserve"><value>키는 미러링 창이 앞에 있을 때 작동합니다. 한글과 영문은 Ctrl+Space가 아니라 기기의 화면 키보드에서 전환하세요. 일본어 변환은 기기가 합니다(기기에 “일본어 - 로마자” 키보드를 추가하세요).</value></data>
   <data name="SectionSetup" xml:space="preserve"><value>준비</value></data>
   <data name="FormatSetupProgress" xml:space="preserve"><value>{1}개 중 {0}개 완료</value></data>
   <data name="ButtonOpenProbe" xml:space="preserve"><value>테스트 탭에서 터치 테스트…</value></data>
@@ -90,9 +90,9 @@
   <data name="HintUxPlayNotFound" xml:space="preserve"><value>uxplay.exe를 찾을 수 없습니다. 아래 목록에서 수신 앱을 선택하거나 설정 탭에서 위치를 입력하세요.</value></data>
   <data name="FormatHintProcessNotRunning" xml:space="preserve"><value>{0} 앱이 실행되고 있지 않습니다. 수신 앱을 시작하세요(아래 목록에서 시작할 수 있습니다).</value></data>
   <data name="HintReceiverStopped" xml:space="preserve"><value>수신 앱이 중지되었습니다. “다시 시작”을 클릭하세요(자세한 내용은 로그 탭에 있습니다).</value></data>
-  <data name="HintPair" xml:space="preserve"><value>iPhone에서 설정 &gt; Bluetooth를 열고 이 PC를 선택하세요(처음에는 페어링하고, 그다음부터는 자동으로 연결됩니다). 목록에 이 PC의 이름이 두 번 표시될 수 있습니다. 하나만 페어링하면 터치가 전달되지 않으므로 둘 다 선택해서 페어링하세요.</value></data>
+  <data name="HintPair" xml:space="preserve"><value>iPhone에서 설정 &gt; Bluetooth를 열고 이 PC를 선택하세요(처음에만 페어링하면 그다음부터는 자동으로 연결됩니다). 목록에 이 PC의 이름이 두 번 표시될 수 있습니다. 하나만 페어링하면 터치가 전달되지 않으므로 둘 다 선택해서 페어링하세요.</value></data>
   <data name="FormatHintMirrorUxPlay" xml:space="preserve"><value>iPhone에서 제어 센터 &gt; 화면 미러링을 열고 “{0}” 항목을 선택하세요.</value></data>
-  <data name="FormatHintMirrorAttach" xml:space="preserve"><value>iPhone에서 제어 센터 &gt; 화면 미러링을 열고 {0} 항목을 선택하세요(화면이 나오는 창을 기다리는 중).</value></data>
+  <data name="FormatHintMirrorAttach" xml:space="preserve"><value>iPhone에서 제어 센터 &gt; 화면 미러링을 열고 {0}의 항목을 선택하세요(화면이 나오는 창을 기다리는 중).</value></data>
   <data name="HintReadyLandscape" xml:space="preserve"><value>미러링 창을 클릭하면 iPhone을 조작할 수 있습니다. 가로에서 터치가 반대쪽에 닿으면 “회전 전환”을 클릭하세요.</value></data>
   <data name="HintReady" xml:space="preserve"><value>미러링 창을 클릭하면 iPhone을 조작할 수 있습니다(오른쪽 클릭 = 길게 누르기, 휠 = 스크롤). iPhone이 반응하지 않으면 손쉬운 사용 &gt; 확대/축소가 켜져 있는지 확인하세요.</value></data>
 
@@ -100,7 +100,7 @@
   <data name="SectionReceivers" xml:space="preserve"><value>이 PC의 AirPlay 수신 앱</value></data>
   <data name="ReceiversIntro" xml:space="preserve"><value>IceScreen Touch는 영상을 직접 수신하지 않습니다. AirPlay 수신 앱의 창을 따라가면서, 그 창에서 클릭한 것을 iPhone의 터치로 바꿉니다.</value></data>
   <data name="ButtonLaunch" xml:space="preserve"><value>시작</value></data>
-  <data name="NoReceivers" xml:space="preserve"><value>찾은 수신 앱이 없습니다. AirPlay 수신 앱을 설치하고 시작한 다음(“수신 앱 설치 방법”을 클릭하면 테스트한 수신 앱을 정리한 가이드의 목록이 열립니다) “다시 찾기”를 클릭하세요. 목록에 없는 수신 앱도 설정 탭에 프로세스 이름을 입력하면 따라갈 수 있습니다.</value></data>
+  <data name="NoReceivers" xml:space="preserve"><value>찾은 수신 앱이 없습니다. AirPlay 수신 앱을 설치하고 시작한 다음 “다시 찾기”를 클릭하세요. “수신 앱 설치 방법”을 클릭하면 테스트한 수신 앱을 정리한 가이드의 목록이 열립니다. 목록에 없는 수신 앱도 설정 탭에 프로세스 이름을 입력하면 따라갈 수 있습니다.</value></data>
   <data name="ButtonSearch" xml:space="preserve"><value>다시 찾기</value></data>
   <data name="ButtonReceiverGuide" xml:space="preserve"><value>수신 앱 설치 방법</value></data>
   <data name="TipReceiverGuide" xml:space="preserve"><value>웹 브라우저에서 GitHub에 있는 가이드의 “AirPlay 수신 앱 설치하기” 장을 엽니다. 테스트한 수신 앱이 이름순으로, 공식 사이트 링크와 함께 나와 있습니다.</value></data>
@@ -109,7 +109,7 @@
   <data name="ReceiverInUse" xml:space="preserve"><value>사용 중</value></data>
   <data name="ReceiverUse" xml:space="preserve"><value>사용</value></data>
   <data name="ReceiverUxPlayRunning" xml:space="preserve"><value>UxPlay(실행 중)</value></data>
-  <data name="ReceiverUxPlayLocal" xml:space="preserve"><value>UxPlay(이 앱이 시작)</value></data>
+  <data name="ReceiverUxPlayLocal" xml:space="preserve"><value>UxPlay(이 앱이 시작함)</value></data>
   <data name="StepChecking" xml:space="preserve"><value>확인하는 중…</value></data>
   <data name="StepStopped" xml:space="preserve"><value>중지되었습니다.</value></data>
   <data name="StepAdapter" xml:space="preserve"><value>Bluetooth 어댑터</value></data>
@@ -121,7 +121,7 @@
   <data name="StepAdapterStopped" xml:space="preserve"><value>중지되었습니다. “시작”을 클릭하세요.</value></data>
   <data name="StepPairing" xml:space="preserve"><value>iPhone 연결(Bluetooth)</value></data>
   <data name="StepPairingOk" xml:space="preserve"><value>연결되었습니다.</value></data>
-  <data name="FormatStepPairingWaiting" xml:space="preserve"><value>iPhone에서 설정 &gt; Bluetooth를 열고 “{0}” 항목을 선택하세요. 처음에는 페어링을 확인합니다. 그다음부터는 자동으로 연결됩니다. 목록에 “{0}” 항목이 두 번 표시될 수 있습니다. 하나만 페어링하면 터치가 전달되지 않으므로 둘 다 선택해서 페어링하세요.</value></data>
+  <data name="FormatStepPairingWaiting" xml:space="preserve"><value>iPhone에서 설정 &gt; Bluetooth를 열고 “{0}” 항목을 선택하세요. 처음에는 페어링을 확인해 주세요. 그다음부터는 자동으로 연결됩니다. 목록에 “{0}” 항목이 두 번 표시될 수 있습니다. 하나만 페어링하면 터치가 전달되지 않으므로 둘 다 선택해서 페어링하세요.</value></data>
   <data name="StepPairingIdle" xml:space="preserve"><value>Bluetooth가 준비되면 진행합니다.</value></data>
   <data name="StepZoom" xml:space="preserve"><value>iPhone의 확대/축소</value></data>
   <data name="StepZoomOk" xml:space="preserve"><value>터치 테스트에서 터치가 전달되는 것을 확인했습니다.</value></data>
@@ -132,7 +132,7 @@
   <data name="FormatStepReceiverNotRunning" xml:space="preserve"><value>{0} 앱이 실행되고 있지 않습니다. 수신 앱을 시작하세요(아래 목록의 “시작”).</value></data>
   <data name="FormatStepReceiverStopped" xml:space="preserve"><value>{0} 앱이 중지되었습니다({1}). “다시 시작”을 클릭하세요.</value></data>
   <data name="FormatMirrorItemUxPlay" xml:space="preserve"><value>“{0}” 항목</value></data>
-  <data name="FormatMirrorItemAttach" xml:space="preserve"><value>{0} 항목(보통 PC 이름)</value></data>
+  <data name="FormatMirrorItemAttach" xml:space="preserve"><value>{0}의 항목(보통 PC 이름)</value></data>
   <data name="StepMirroring" xml:space="preserve"><value>화면 미러링</value></data>
   <data name="FormatStepMirroringOkDevice" xml:space="preserve"><value>표시 중입니다({0}).</value></data>
   <data name="StepMirroringOk" xml:space="preserve"><value>표시 중입니다.</value></data>
@@ -257,7 +257,7 @@
   <data name="CheckPinch" xml:space="preserve"><value>핀치(두 손가락)</value></data>
   <data name="CheckPinchLift" xml:space="preserve"><value>핀치 후 손가락 떼기</value></data>
   <data name="ProbeRunningKeys" xml:space="preserve"><value>입력하고 있습니다(약 15초). iPhone을 만지지 마세요. 그동안 미러링 창으로 iPhone을 조작할 수 없습니다.</value></data>
-  <data name="ProbeNoKeyboard" xml:space="preserve"><value>HID 키보드가 게시되어 있지 않습니다(이전 버전에서 한 페어링입니다). IceScreen Touch를 다시 시작한 다음, 기기에서 이 PC를 지우고 다시 페어링하세요.</value></data>
+  <data name="ProbeNoKeyboard" xml:space="preserve"><value>HID 키보드가 게시되어 있지 않습니다(이전 버전에서 페어링했기 때문입니다). IceScreen Touch를 다시 시작한 다음, 기기에서 이 PC를 지우고 다시 페어링하세요.</value></data>
   <data name="CheckKeysArrive" xml:space="preserve"><value>키가 페이지에 전달됨</value></data>
   <data name="CheckLetters" xml:space="preserve"><value>글자와 숫자</value></data>
   <data name="CheckSymbols" xml:space="preserve"><value>기호(키보드 배열)</value></data>
@@ -270,7 +270,7 @@
   <data name="FormatKeysLatency" xml:space="preserve"><value> 키가 페이지에 전달되기까지 {0:0}ms(중앙값) 걸립니다.</value></data>
   <data name="FormatKeysLayoutHint" xml:space="preserve"><value> 기기가 키를 “{0}” 배열로 읽는 것 같습니다. 설정 탭의 “기기의 키보드 배열”에서 이 배열을 선택하고 다시 실행하세요.</value></data>
   <data name="KeysJapaneseHint" xml:space="preserve"><value> 기기의 입력 언어가 일본어입니다. 미러링 창에서 Ctrl+Space를 누르거나 화면 키보드를 사용해서, “기기의 키보드 배열”에서 선택한 언어(US이면 영어)로 전환하고 다시 실행하세요.</value></data>
-  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> 글자는 전달되었지만 스페이스 바 또는 화살표 키가 페이지에 전달되지 않았습니다. 기기에서 전체 키보드 접근을 끄고(설정 &gt; 손쉬운 사용 &gt; 키보드 및 입력, 이전 버전에서는 키보드) 다시 실행하세요.</value></data>
+  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> 글자는 전달되었지만 스페이스 바 또는 화살표 키가 페이지에 전달되지 않았습니다. 기기에서 전체 키보드 접근을 끄고(설정 &gt; 손쉬운 사용 &gt; 키보드 및 입력, 이전 iOS/iPadOS 버전에서는 키보드) 다시 실행하세요.</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>실패: 페이지에 전달된 터치가 없습니다. iPhone에서 설정 &gt; 손쉬운 사용 &gt; 확대/축소가 켜져 있고 페이지가 앞에 있는지 확인하세요.</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value>(지연 시간 중앙값 {0:0}ms)</value></data>
   <data name="FormatTouchPassed" xml:space="preserve"><value>통과: 터치가 화면에 1:1로 닿습니다{0}.</value></data>
@@ -293,7 +293,7 @@
   <data name="FormatScrollTail" xml:space="preserve"><value>, 뗀 뒤 최대 {0:0}ms 동안 움직임</value></data>
   <data name="FormatScrollRatio" xml:space="preserve"><value>비율 {0:0.00}({1}){2}</value></data>
   <data name="FormatScrollSetting" xml:space="preserve"><value>한 칸 {0:0}%, 관성 {1:0}%</value></data>
-  <data name="FormatScrollPassed" xml:space="preserve"><value>측정했습니다({0}). 비율 = 스크롤된 거리 ÷ 휠 거리. 약 0.7이면 내용이 휠과 함께 멈추고, 이보다 크면 관성으로 더 움직입니다(iOS에 약 28pt의 여유가 있어서 적게 스크롤하면 짧게 나옵니다).</value></data>
+  <data name="FormatScrollPassed" xml:space="preserve"><value>측정했습니다({0}). 비율 = 스크롤된 거리 ÷ 휠 거리. 약 0.7이면 내용이 휠과 함께 멈추고, 이보다 크면 관성으로 더 움직입니다(iOS가 처음 약 28pt의 움직임을 반영하지 않으므로 적게 스크롤하면 값이 작게 나옵니다).</value></data>
   <data name="FormatScrollFailed" xml:space="preserve"><value>일부 스크롤이 페이지에 전달되지 않았습니다({0}). Safari에서 /scroll 페이지가 앞에 있고 확대/축소가 켜져 있는지 확인하세요.</value></data>
 
   <!-- Notification area and dialogs -->
@@ -331,7 +331,7 @@
   <data name="SectionVersions" xml:space="preserve"><value>버전</value></data>
   <data name="FormatHidMapVersion" xml:space="preserve"><value>HID 맵: 버전 {0}({1}바이트). 버전이 바뀌면 다시 페어링해야 합니다.</value></data>
   <data name="FormatSettingsVersion" xml:space="preserve"><value>설정 파일: 버전 {0}</value></data>
-  <data name="Trademarks" xml:space="preserve"><value>Apple®, iPhone®, iPad®, AirPlay® 및 Safari®는 미국과 그 밖의 국가에서 등록된 Apple Inc.의 상표입니다. IceScreen Touch는 Apple Inc.와 제휴 관계가 없으며 Apple Inc.의 보증을 받지 않았습니다. 그 밖의 제품 이름은 각 소유자의 상표입니다.</value></data>
+  <data name="Trademarks" xml:space="preserve"><value>Apple®, iPhone®, iPad®, AirPlay® 및 Safari®는 미국과 그 밖의 국가에서 등록된 Apple Inc.의 상표입니다. IceScreen Touch는 Apple Inc.와 제휴 관계가 없으며 Apple Inc.가 승인하거나 보증한 제품이 아닙니다. 그 밖의 제품 이름은 각 소유자의 상표입니다.</value></data>
   <data name="FormatComponents" xml:space="preserve"><value>구성 요소 {0}개</value></data>
 
   <!-- Store license (trial) -->
@@ -357,10 +357,10 @@
   <!-- Automation API (settings tab, status tab, tray) -->
   <data name="SectionApi" xml:space="preserve"><value>자동화 API</value></data>
   <data name="OptionApiEnabled" xml:space="preserve"><value>이 PC의 스크립트가 기기를 조작하도록 허용</value></data>
-  <data name="FormatApiTrialNote" xml:space="preserve"><value>무료 체험에서는 자동화 API로 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회까지 모두 합해서 사용할 수 있고(사용한 횟수는 다시 채워지지 않습니다), WebSocket 연결은 최대 {2}분 동안 유지됩니다. IceScreen Touch를 구매하면 제한 없이 API를 사용할 수 있습니다.</value></data>
+  <data name="FormatApiTrialNote" xml:space="preserve"><value>무료 체험에서는 체험 기간 전체를 통틀어 자동화 API로 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회까지 사용할 수 있고(사용한 횟수는 다시 채워지지 않습니다), WebSocket 연결은 최대 {2}분 동안 유지됩니다. IceScreen Touch를 구매하면 제한 없이 API를 사용할 수 있습니다.</value></data>
   <data name="LabelApiPort" xml:space="preserve"><value>포트(API는 127.0.0.1에서만 수신 대기)</value></data>
   <data name="LabelApiToken" xml:space="preserve"><value>토큰(스크립트가 인증에 사용)</value></data>
-  <data name="ApiTokenPending" xml:space="preserve"><value>이 스위치를 켜고 저장 및 적용을 하면 토큰이 만들어집니다.</value></data>
+  <data name="ApiTokenPending" xml:space="preserve"><value>이 스위치를 켜고 “저장 및 적용”을 클릭하면 토큰이 만들어집니다.</value></data>
   <data name="ButtonShowToken" xml:space="preserve"><value>표시</value></data>
   <data name="ButtonHideToken" xml:space="preserve"><value>숨기기</value></data>
   <data name="ButtonCopyToken" xml:space="preserve"><value>복사</value></data>
@@ -368,10 +368,10 @@
   <data name="ButtonCancelRegenerate" xml:space="preserve"><value>취소</value></data>
   <data name="ApiRegenerateQuestion" xml:space="preserve"><value>현재 토큰을 사용하는 스크립트는 새 토큰을 넣을 때까지 작동하지 않습니다. 토큰을 다시 만들까요?</value></data>
   <data name="FormatApiConnectionFile" xml:space="preserve"><value>API가 켜져 있는 동안 스크립트는 다음 파일에서 포트와 토큰을 읽습니다(파일은 본인만 읽을 수 있습니다): {0}</value></data>
-  <data name="ApiWarning" xml:space="preserve"><value>스크립트는 암호 입력과 구매 확인을 포함해, 기기에서 직접 할 수 있는 모든 일을 할 수 있습니다. 신뢰하는 스크립트에만 사용하세요. 이 PC의 프로그램만 API에 연결할 수 있습니다.</value></data>
+  <data name="ApiWarning" xml:space="preserve"><value>스크립트는 암호 입력과 구매 확인을 포함해, 기기에서 직접 할 수 있는 모든 일을 할 수 있습니다. 신뢰하는 스크립트를 사용할 때만 켜세요. 이 PC의 프로그램만 API에 연결할 수 있습니다.</value></data>
   <data name="FormatApiListening" xml:space="preserve"><value>자동화 API: 127.0.0.1:{0}에서 수신 대기 중</value></data>
   <data name="FormatApiListeningTrial" xml:space="preserve"><value>자동화 API: 127.0.0.1:{0}에서 수신 대기 중(무료 체험: 조작 {1}회, 화면 캡처 또는 텍스트 읽기 {2}회 남음)</value></data>
-  <data name="FormatApiTrialUsedUp" xml:space="preserve"><value>자동화 API: 무료 체험의 한도를 모두 사용했습니다(조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회 남음). API를 계속 사용하려면 IceScreen Touch를 구매하세요</value></data>
+  <data name="FormatApiTrialUsedUp" xml:space="preserve"><value>자동화 API: 무료 체험의 한도에 도달했습니다(남은 횟수: 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회). API를 계속 사용하려면 IceScreen Touch를 구매하세요</value></data>
   <data name="FormatApiTrialLeft" xml:space="preserve"><value>무료 체험의 남은 횟수: 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회</value></data>
   <data name="ApiOperating" xml:space="preserve"><value>자동화 API: 스크립트가 기기를 조작하고 있습니다</value></data>
   <data name="FormatApiPortInUse" xml:space="preserve"><value>자동화 API: 시작하지 못했습니다(다른 프로그램이 {0} 포트를 사용 중)</value></data>
@@ -384,7 +384,7 @@
   <data name="StepReceiverInstall" xml:space="preserve"><value>아직 AirPlay 수신 앱이 없습니다. 하나 설치하고 시작하세요(아래 목록의 “수신 앱 설치 방법”).</value></data>
   <data name="StepZoomUnchecked" xml:space="preserve"><value>앱에서는 확인할 수 없습니다. 확대/축소가 켜져 있을 때만 터치가 iPhone에 전달되므로, 미러링 창의 클릭이 작동하면 켜져 있는 것입니다. 터치 테스트로 확인할 수 있습니다.</value></data>
   <data name="SetupAllDone" xml:space="preserve"><value>모두 완료</value></data>
-  <data name="TrialWorked" xml:space="preserve"><value>잘 작동합니다. 무료 체험이 끝난 뒤에도 계속 사용하려면 구매하세요.</value></data>
-  <data name="FormatTrialApiNote" xml:space="preserve"><value>무료 체험에서는 자동화 API로 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회까지 모두 합해서 사용할 수 있습니다.</value></data>
+  <data name="TrialWorked" xml:space="preserve"><value>작동합니다. 무료 체험이 끝난 뒤에도 계속 사용하려면 구매하세요.</value></data>
+  <data name="FormatTrialApiNote" xml:space="preserve"><value>무료 체험에서는 체험 기간 전체를 통틀어 자동화 API로 조작 {0}회, 화면 캡처 또는 텍스트 읽기 {1}회까지 사용할 수 있습니다.</value></data>
   <data name="HeadlineStartReceiver" xml:space="preserve"><value>AirPlay 수신 앱을 시작하세요</value></data>
 </root>
