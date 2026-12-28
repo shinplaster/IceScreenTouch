@@ -153,6 +153,8 @@ internal sealed class WindowsMirrorService(AppLog log, TimeProvider? time = null
 
         public IHomeButtonSink HomeButton => _sink as IHomeButtonSink ?? NoHomeButton.Instance;
 
+        public HidKeyboardLayout KeyboardLayout => settings.DeviceKeyboardLayout;
+
         public ArbiterInput Input => _arbiterInput ??= new ArbiterInput(_arbiter);
 
         public BridgeStatus Bridge => _bridge?.Status ?? BridgeStatus.Initial;

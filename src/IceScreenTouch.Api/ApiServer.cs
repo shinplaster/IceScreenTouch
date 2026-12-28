@@ -403,7 +403,7 @@ public sealed class ApiServer : IAsyncDisposable
         Add("POST", "/v1/text/find", ctx => WithBodyAsync(ctx, ApiJson.Default.TextFindRequest, c.FindTextAsync, ApiJson.Default.TextFindResponse));
         Add("POST", "/v1/touch/tap-text", ctx => WithBodyAsync(ctx, ApiJson.Default.TapTextRequest, c.TapTextAsync, ApiJson.Default.TapTextResponse));
 
-        // Keys: press -> {}; type -> { "skipped": "..." } (the characters that have no key on a US keyboard).
+        // Keys: press -> {}; type -> { "skipped": "..." } (the characters that were not typed).
         Add("POST", "/v1/keys/press", ctx => WithBodyAsync(ctx, ApiJson.Default.KeyPressRequest, c.PressKeyAsync));
         Add("POST", "/v1/keys/type", ctx => WithBodyAsync(ctx, ApiJson.Default.TypeTextRequest, c.TypeTextAsync, ApiJson.Default.TypeTextResponse));
 

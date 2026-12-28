@@ -200,6 +200,8 @@ internal sealed class FakeHost : IApiHost
 
     public Rotation Portrait { get; set; } = Rotation.R0;
 
+    public HidKeyboardLayout KeyboardLayout { get; set; } = HidKeyboardLayout.Us;
+
     public DateTimeOffset? LastUserInput { get; set; }
 
     public bool UserInputActive { get; set; }
@@ -229,7 +231,7 @@ internal sealed class FakeHost : IApiHost
     public IHomeButtonSink HomeButton => HomeSink;
 
     public ApiHostSnapshot GetSnapshot() =>
-        new(Running, ProbeSuspended, TouchSink.IsSubscribed, KeyboardSink.HasKeyboard, HomeSink.HasHomeButton, Picture, Landscape, Portrait, LastUserInput, UserInputActive);
+        new(Running, ProbeSuspended, TouchSink.IsSubscribed, KeyboardSink.HasKeyboard, HomeSink.HasHomeButton, Picture, Landscape, Portrait, LastUserInput, UserInputActive, KeyboardLayout);
 
     public ApiStatus GetStatus() =>
         new("0.0.0-test", 1, Running, "connected", [new ApiDevice("iphone-1", "iPhone", "iPhone15,2", TouchSink.IsSubscribed)], "iphone-1", "TestReceiver", Picture, new RotationInfo((int)Landscape, (int)Portrait), false);

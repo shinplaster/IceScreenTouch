@@ -6,18 +6,19 @@ using IceScreenTouch.Core;
 
 namespace IceScreenTouch.Api;
 
-/// <summary>The key names of the API (docs/API-DESIGN.md, chapter 12) and their HID keys on a US keyboard.</summary>
+/// <summary>The key names of the API (docs/API-DESIGN.md, chapter 12) and their HID keys on the device's keyboard layout.</summary>
 public static class ApiKeys
 {
     // The special keys by their API names (case-insensitive) -> the names HidKeyboard.TryParse knows.
     private static readonly FrozenDictionary<string, string> Special = BuildSpecial();
 
     /// <summary>
-    /// Parses a key name and its modifiers. Letters, digits and the unshifted US symbols are single characters
-    /// (<c>a</c>, <c>;</c>); a character that needs Shift on its own (<c>A</c>, <c>!</c>) is refused: send the base
-    /// key with the <c>shift</c> modifier. The modifiers are <c>cmd</c>, <c>shift</c>, <c>option</c>, <c>ctrl</c>.
+    /// Parses a key name and its modifiers. Letters, digits and the other characters that <paramref name="layout"/> types
+    /// with one key and no modifier are single characters (<c>a</c>, <c>;</c> on US, <c>ä</c> on German); a character that
+    /// needs Shift or Option on its own (<c>A</c>, <c>!</c>, <c>[</c> on German) or a dead key is refused: send the base key
+    /// with the modifier. The modifiers are <c>cmd</c>, <c>shift</c>, <c>option</c>, <c>ctrl</c>.
     /// </summary>
-    public static bool TryParse(string? name, IReadOnlyList<string>? modifiers, out HidKey key, out string error)
+    public static bool TryParse(string? name, IReadOnlyList<string>? modifiers, HidKeyboardLayout layout, out HidKey key, out string error)
     {
         key = default;
         error = string.Empty;
@@ -43,13 +44,13 @@ public static class ApiKeys
         HidKey found;
         if (Special.TryGetValue(name.ToLowerInvariant(), out var alias))
         {
-            if (!HidKeyboard.TryParse(alias, HidKeyboardLayout.Us, out found))
+            if (!HidKeyboard.TryParse(alias, layout, out found))
             {
                 error = "unknown key";
                 return false;
             }
         }
-        else if (name.Length == 1 && HidKeyboard.TryMap(name[0], HidKeyboardLayout.Us, out found) && found.Modifiers == 0)
+        else if (name.Length == 1 && HidKeyboard.TryMap(name[0], layout, out found) && found.Modifiers == 0)
         {
             // A basic character on its own key.
         }
@@ -62,6 +63,10 @@ public static class ApiKeys
         key = found with { Modifiers = (byte)(found.Modifiers | bits) };
         return true;
     }
+
+    /// <summary>As the other overload, on the US layout.</summary>
+    public static bool TryParse(string? name, IReadOnlyList<string>? modifiers, out HidKey key, out string error) =>
+        TryParse(name, modifiers, HidKeyboardLayout.Us, out key, out error);
 
     private static byte ModifierBit(string? name) => name?.ToLowerInvariant() switch
     {

@@ -43,6 +43,33 @@ def test_status_is_parsed(api):
     assert status.to_dict()["picture"]["height"] == 844
 
 
+def test_status_has_the_keyboard_layout_except_from_older_apps(api):
+    assert api.client().get_status().keyboard_layout == "us"
+    api.route("GET", "/v1/status", {**STATUS, "keyboardLayout": "es-mx"})
+    status = api.client().get_status()
+    assert status.keyboard_layout == "es-mx" and status.to_dict()["keyboard_layout"] == "es-mx"
+
+
+def test_an_app_older_than_the_layout_setting_still_works(api):
+    older = {key: value for key, value in STATUS.items() if key != "keyboardLayout"}  # what 0.5.1 answers
+    api.route("GET", "/v1/status", older)
+    client = api.client()
+    status = client.get_status()
+    assert status.running and status.keyboard_layout is None and status.to_dict()["keyboard_layout"] is None
+    assert client.type_text("hello") == ""
+    assert last(api).json == {"text": "hello"}  # nothing new is sent: the app refuses members it does not know
+    client.press_key("a", ["cmd"])
+    assert last(api).json == {"key": "a", "modifiers": ["cmd"]}
+
+
+def test_typing_leaves_time_for_characters_of_two_key_presses(api, monkeypatch):
+    seconds = []
+    monkeypatch.setattr(Client, "_json", lambda self, method, path, body, *, op_seconds: seconds.append(op_seconds) or {})
+    api.client().type_text("ab 1", interval_ms=40)
+    api.client().type_text("áb", interval_ms=40)
+    assert seconds == pytest.approx([0.4, 0.4])
+
+
 def test_status_without_picture(api):
     api.route("GET", "/v1/status", {**STATUS, "picture": None, "receiver": None})
     status = api.client().get_status()

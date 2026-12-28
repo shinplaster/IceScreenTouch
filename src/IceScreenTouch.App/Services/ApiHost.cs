@@ -82,7 +82,7 @@ internal sealed class ApiHost : IApiHost
                 }
             }
 
-            return new ApiHostSnapshot(false, false, false, false, false, null, landscape, Rotation.R0, null, false);
+            return new ApiHostSnapshot(false, false, false, false, false, null, landscape, Rotation.R0, null, false, _settings().DeviceKeyboardLayout);
         }
 
         var bridge = session.Bridge;
@@ -97,7 +97,8 @@ internal sealed class ApiHost : IApiHost
             LandscapeRotation: landscapeNow,
             PortraitRotation: portraitNow,
             LastUserInput: session.Input.LastUserInput,
-            UserInputActive: session.Input.UserInputActive);
+            UserInputActive: session.Input.UserInputActive,
+            KeyboardLayout: session.KeyboardLayout);
     }
 
     // The rotations of one bridge snapshot as the API shows them (the requested ones while they are on their way, see Wanted).
@@ -155,7 +156,8 @@ internal sealed class ApiHost : IApiHost
             receiver,
             snapshot.Picture,
             new RotationInfo((int)snapshot.LandscapeRotation, (int)snapshot.PortraitRotation),
-            false);
+            false,
+            KeyboardLayout: (DeviceKeyboardChoice.For(snapshot.KeyboardLayout) ?? DeviceKeyboardChoice.Default).Id);
     }
 
     public async ValueTask<IInputLease> AcquireInputAsync(CancellationToken cancellationToken)

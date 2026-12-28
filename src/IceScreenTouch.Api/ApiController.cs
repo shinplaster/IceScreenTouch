@@ -80,6 +80,13 @@ public sealed partial class ApiController : IDisposable
     // The modifier gaps inside KeyboardTyping.PressAsync (2 x 15 ms), counted into the limit of a key press.
     private const int KeyPressOverheadMs = 30;
 
+    /// <summary>
+    /// What a character of two key presses (a dead key and the key after it) counts for the limit of <c>keys/type</c>: four
+    /// reports, each with the pause of <see cref="OrderedReportSend.Gap"/> and about 50 ms until the device has it (each
+    /// waits for the one before).
+    /// </summary>
+    internal static readonly int TwoPressesMs = 4 * ((int)OrderedReportSend.Gap.TotalMilliseconds + 50);
+
     private static readonly TouchTiming Timing = TouchTiming.Default;
 
     private readonly IApiHost _host;
@@ -414,7 +421,7 @@ public sealed partial class ApiController : IDisposable
             }
 
             var limit = _quota?.Current is { } trial ? TimeSpan.FromSeconds(trial.StreamLimitSeconds) : (TimeSpan?)null;
-            var session = new ApiSession(this, handle, lease, started, cancellationToken, limit);
+            var session = new ApiSession(this, handle, lease, admission.State!.KeyboardLayout, started, cancellationToken, limit);
             lease = null; // owned by the session now
             handle = null;
             return Finish(ApiResult.Ok<ApiSession>(session));
@@ -668,7 +675,7 @@ public sealed partial class ApiController : IDisposable
         var result = await ExecuteAsync("key-press", () =>
         {
             Require(request, "a body is required");
-            if (!ApiKeys.TryParse(request.Key, request.Modifiers, out var key, out var error))
+            if (!ApiKeys.TryParse(request.Key, request.Modifiers, _host.GetSnapshot().KeyboardLayout, out var key, out var error))
             {
                 throw Invalid(error);
             }
@@ -685,10 +692,10 @@ public sealed partial class ApiController : IDisposable
     }
 
     /// <summary>
-    /// <c>POST /v1/keys/type</c>: types <c>text</c> on a US keyboard (at most <see cref="MaxTextLength"/> characters).
-    /// The estimated time (per typed character 30 ms hold + <c>intervalMs</c>, plus 30 ms when it needs Shift) must stay
-    /// within 60 s, else <c>invalid_request</c>. The characters without a key (Japanese, emoji...) are skipped, cost
-    /// nothing and are returned.
+    /// <c>POST /v1/keys/type</c>: types <c>text</c> on the device's keyboard layout (at most <see cref="MaxTextLength"/>
+    /// characters). The estimated time (per typed character 30 ms hold + <c>intervalMs</c>, plus 30 ms when it needs Shift or
+    /// Option; <see cref="TwoPressesMs"/> + <c>intervalMs</c> when it takes two key presses) must stay within 60 s, else
+    /// <c>invalid_request</c>. The characters without a key (Japanese, emoji...) are skipped, cost nothing and are returned.
     /// </summary>
     public async ValueTask<ApiResult<TypeTextResponse>> TypeTextAsync(TypeTextRequest? request, CancellationToken cancellationToken = default) =>
         await ExecuteAsync("key-type", () =>
@@ -706,11 +713,13 @@ public sealed partial class ApiController : IDisposable
                 throw Invalid($"intervalMs must be at most {MaxTypeIntervalMs}");
             }
 
+            // Checked and typed on the same layout.
             var text = request.Text;
-            LimitTotal(EstimateTypingMs(text, interval), "split the text into several requests (an operation can take at most 60 seconds)");
+            var layout = _host.GetSnapshot().KeyboardLayout;
+            LimitTotal(EstimateTypingMs(text, layout, interval), "split the text into several requests (an operation can take at most 60 seconds)");
             return new OpSpec<TypeTextResponse>(Needs.Session | Needs.Input | Needs.Keyboard, (_, io) => async ct =>
             {
-                var skipped = await io.Keyboard.TypeAsync(text, HidKeyboardLayout.Us, TimeSpan.FromMilliseconds(interval), cancellationToken: ct, time: _time).ConfigureAwait(false);
+                var skipped = await io.Keyboard.TypeAsync(text, layout, TimeSpan.FromMilliseconds(interval), cancellationToken: ct, time: _time).ConfigureAwait(false);
                 return new TypeTextResponse(skipped);
             });
         }, cancellationToken).ConfigureAwait(false);
@@ -825,16 +834,16 @@ public sealed partial class ApiController : IDisposable
     }
 
     // What KeyboardTyping.TypeAsync takes for text: per typed character the key hold (30 ms, as PressAsync) plus the
-    // interval, plus two modifier gaps (2 x 15 ms) when the key needs a modifier (Shift). Characters without a key
-    // are skipped and cost nothing.
-    private static long EstimateTypingMs(string text, int intervalMs)
+    // interval, plus two modifier gaps (2 x 15 ms) when the key needs a modifier (Shift, Option), or the time of two
+    // presses. Characters without a key are skipped and cost nothing.
+    private static long EstimateTypingMs(string text, HidKeyboardLayout layout, int intervalMs)
     {
         long total = 0;
         foreach (var c in text.ReplaceLineEndings("\n"))
         {
-            if (HidKeyboard.TryMap(c, HidKeyboardLayout.Us, out var key))
+            if (HidKeyboard.TryMapPresses(c, layout, out var key, out var second))
             {
-                total += DefaultKeyHoldMs + intervalMs + (key.Modifiers != 0 ? KeyPressOverheadMs : 0);
+                total += intervalMs + (second is not null ? TwoPressesMs : DefaultKeyHoldMs + (key.Modifiers != 0 ? KeyPressOverheadMs : 0));
             }
         }
 

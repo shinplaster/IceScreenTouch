@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Shin-plaster
 // SPDX-License-Identifier: MIT
 
+using IceScreenTouch.Core;
+
 namespace IceScreenTouch.Api;
 
 /// <summary>
@@ -21,8 +23,9 @@ public sealed class ApiSession : IAsyncDisposable
     private readonly long _started;
     private int _disposed;
 
-    internal ApiSession(ApiController controller, ApiController.Handle handle, IInputLease lease, long started, CancellationToken connection, TimeSpan? timeLimit = null)
+    internal ApiSession(ApiController controller, ApiController.Handle handle, IInputLease lease, HidKeyboardLayout keyboardLayout, long started, CancellationToken connection, TimeSpan? timeLimit = null)
     {
+        KeyboardLayout = keyboardLayout;
         TimeLimit = timeLimit;
         _controller = controller;
         _handle = handle;
@@ -35,6 +38,12 @@ public sealed class ApiSession : IAsyncDisposable
         _connectionRegistration = handle.CancelOn(connection);
         _userRegistration = handle.CancelOn(lease.UserInput);
     }
+
+    /// <summary>
+    /// The device's keyboard layout when the session was opened. The same for the whole session, so that the name that pressed
+    /// a key also releases it.
+    /// </summary>
+    internal HidKeyboardLayout KeyboardLayout { get; }
 
     /// <summary>How long the session may stay open (the trial quota), or null without a limit. The owner ends it when the time is up.</summary>
     public TimeSpan? TimeLimit { get; }
