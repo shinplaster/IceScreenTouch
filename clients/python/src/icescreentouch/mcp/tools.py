@@ -342,11 +342,11 @@ class PhoneTools:
 
     def type_text(self, text: Annotated[str, Field(max_length=1000, description="The text to type (at most 1000 characters)")],
                   interval_ms: Annotated[Optional[int], Field(ge=0, le=1000, description="Pause after each character in milliseconds (default 20)")] = None) -> str:
-        """Types text on the phone's keyboard (on the layout chosen in the app; characters without a key are skipped)."""
+        """Types text on the phone's keyboard (characters without a key on the keyboard layout in use are skipped)."""
         skipped = self._call(lambda phone: phone.type_text(text, interval_ms))
         if skipped:
-            return (f"Typed, except {len(skipped)} character(s) that were not typed (no key on the layout chosen in the "
-                    f"app, such as Japanese or emoji, or the phone was too slow): {skipped!r}.")
+            return (f"Typed, except {len(skipped)} character(s) that were not typed (no key on the keyboard layout in "
+                    f"use, such as Japanese or emoji, or the phone was too slow): {skipped!r}.")
         return "Typed."
 
     def press_key(self, key: Annotated[str, Field(description="A base key: a lower-case letter, a digit, a symbol or a name such as Enter, Escape, ArrowUp, F5")],

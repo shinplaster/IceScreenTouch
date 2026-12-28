@@ -370,7 +370,8 @@ class Client:
         """Presses one key by its device-side name (``"Enter"``, ``"a"``, ``"ArrowUp"``, ``"F5"``...).
 
         ``modifiers``: any of ``"cmd"``, ``"shift"``, ``"option"``, ``"ctrl"``. A shifted character (``"A"``, ``"!"``)
-        is the base key with ``"shift"``. A single character must have a key of its own on the layout chosen in the app.
+        is the base key with ``"shift"``. A single character must have a key of its own on the layout in use
+        (see :meth:`type_text`).
         """
         body: Dict[str, Any] = {"key": key, "modifiers": list(modifiers)}
         _put(body, "holdMs", hold_ms)
@@ -380,7 +381,7 @@ class Client:
         """Types ``text`` one character at a time (at most 1000 characters, 60 seconds).
 
         The keys are those of the layout chosen under "Keyboard layout on the device" in the app's settings (US by default;
-        ``get_status().keyboard_layout``). Returns the characters that were not typed: those without a key on that layout (for
+        ``get_status().keyboard_layout``). An app older than 0.6.0 always types on a US keyboard. Returns the characters that were not typed: those without a key on that layout (for
         example Japanese), and those of two key presses that the device was too slow to take. It is ``""`` when everything was
         typed.
         """

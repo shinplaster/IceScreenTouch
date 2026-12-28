@@ -107,7 +107,7 @@ curl -s -H "$AUTH" -H "$JSON" -d '{"x":0.5,"y":0.5}' $API/v1/touch/tap
 curl -s -H "$AUTH" -H "$JSON" \
   -d '{"from":{"x":0.5,"y":0.8},"to":{"x":0.5,"y":0.2},"durationMs":300}' $API/v1/touch/swipe
 
-# Type text (on the keyboard layout chosen in the app)
+# Type text
 curl -s -H "$AUTH" -H "$JSON" -d '{"text":"hello"}' $API/v1/keys/type
 
 # Home button
@@ -278,8 +278,8 @@ Details of every request and response are in [api/openapi.yaml](api/openapi.yaml
 - **No operation takes longer than 60 seconds** (the sum of holds, durations, intervals and the last `t` of a path), else `400` `invalid_request`.
 - A touch is held at least **70 ms** (a shorter `holdMs` is raised to 70). The finger of a moving touch is updated every 16 ms and is always lifted at its last position.
 - `POST /v1/cancel` stops the running operation; the stopped request answers `499` `cancelled`.
-- **Typing** sends the keys for the layout chosen under **Keyboard layout on the device** in the **Settings** tab (**US** by default). Choose the layout of the keyboard language selected on the iPhone or iPad. `GET /v1/status` shows the layout in use as `keyboardLayout`: `us`, `de` (German), `es` (Spanish (Spain)) or `es-mx` (Spanish (Mexico)). It applies to `keys/type`, `keys/press` and the `key` messages of a stream; a stream keeps the layout it was opened with. `keys/type` takes up to 1000 characters, and its estimated time must stay within 60 seconds (split a long text). New lines are typed as Enter, tabs as Tab. Characters that were not typed come back in `skipped`: those that the layout has no key for (Japanese, emoji, and with US also accented letters), and those that take two key presses (such as `á` with Spanish) when the device was too slow to take both. The API does not convert Japanese: to type Japanese, switch the device to its "Japanese - Romaji" keyboard (for example with `ctrl` + `Space` through `keys/press`), type the romaji and confirm with the keys. That keyboard reads the keys as US, so choose US in the app for it (with German, `y` and `z` would change places).
-- `keys/press` and `keys/type` need the keyboard in the published HID map (`409` `no_keyboard` otherwise); `home` needs the home button (`409` `no_home_button`). For `keys/press`, a single character must have a key of its own on the chosen layout, without Shift or Option: with German, `ä`, `ß` and `#` work, `[` does not. The key names are the device's: `cmd` is the device's Command key, not the PC's Ctrl.
+- **Typing**: before IceScreen Touch 0.6.0, the API always types on a **US** keyboard; the layout setting and `keyboardLayout` do not exist there. From 0.6.0 on, it sends the keys for the layout chosen under **Keyboard layout on the device** in the **Settings** tab (**US** by default). Choose the layout of the keyboard language selected on the iPhone or iPad. `GET /v1/status` shows the layout in use as `keyboardLayout`: `us`, `de` (German), `es` (Spanish (Spain)) or `es-mx` (Spanish (Mexico)). It applies to `keys/type`, `keys/press` and the `key` messages of a stream; a stream keeps the layout it was opened with. `keys/type` takes up to 1000 characters, and its estimated time must stay within 60 seconds (split a long text). New lines are typed as Enter, tabs as Tab. Characters that were not typed come back in `skipped`: those that the layout has no key for (Japanese, emoji, and with US also accented letters), and those that take two key presses (such as `á` with Spanish) when the device was too slow to take both. The API does not convert Japanese: to type Japanese, switch the device to its "Japanese - Romaji" keyboard (for example with `ctrl` + `Space` through `keys/press`), type the romaji and confirm with the keys. That keyboard reads the keys as US, so choose US in the app for it (with German, `y` and `z` would change places).
+- `keys/press` and `keys/type` need the keyboard in the published HID map (`409` `no_keyboard` otherwise); `home` needs the home button (`409` `no_home_button`). For `keys/press`, a single character must have a key of its own on the layout in use, without Shift or Option: with German (0.6.0 or later), `ä`, `ß` and `#` work, `[` does not. The key names are the device's: `cmd` is the device's Command key, not the PC's Ctrl.
 - A request body is at most 64 KB; unknown members and missing required members are `400` `invalid_request`.
 
 ## WebSocket stream
@@ -390,7 +390,7 @@ The thirteen tools:
 | `long_press` | Press and hold |
 | `swipe` | Drag one finger from one point to another |
 | `pinch` | Two-finger pinch |
-| `type_text` | Type text (on the keyboard layout chosen in the app; characters that were not typed are reported as skipped) |
+| `type_text` | Type text (characters that were not typed are reported as skipped) |
 | `press_key` | Press one key with optional modifiers |
 | `home` | Press the home button |
 | `set_rotation` | Tell the app how the device is rotated |

@@ -38,6 +38,14 @@ public class KeyLayoutTests : ApiTestBase
     }
 
     [Fact]
+    public void TheStatusNamesTheLayoutInItsJson()
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(Host.GetStatus() with { KeyboardLayout = "es-mx" }, ApiJson.Default.ApiStatus);
+
+        Assert.Contains("\"keyboardLayout\":\"es-mx\"", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task AShortcutIsPressedWhereTheLayoutHasItsLetter()
     {
         Host.KeyboardLayout = HidKeyboardLayout.German;

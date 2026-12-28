@@ -41,7 +41,7 @@ with Client() as phone:                      # finds the API by itself (see "Con
     phone.swipe((0.5, 0.8), (0.5, 0.2), duration_ms=300)
     phone.pinch((0.5, 0.5), 0.1, 0.3)        # radius = fraction of the screen's short side
     phone.press_key("a", ["cmd"])            # select all
-    skipped = phone.type_text("hello")       # on the layout chosen in the app; returns what was not typed
+    skipped = phone.type_text("hello")       # returns the characters that were not typed
 
     for line in phone.read_text(lang="ja").lines:   # the text of the screen (OCR), in reading order
         print(line.text, line.center)          # centre in 0..1 of the screen
@@ -55,6 +55,8 @@ with Client() as phone:                      # finds the API by itself (see "Con
 ```
 
 * All times are milliseconds and named `*_ms`, as in the API (`hold_ms`, `duration_ms`, `interval_ms`).
+* `press_key` and `type_text` use the layout chosen under **Keyboard layout on the device** in the app
+  (`get_status().keyboard_layout`). An app older than 0.6.0 always types on a US keyboard; `keyboard_layout` is `None` then.
 * Spaces: `"screen"` (default, 0..1 of the screen as it looks now), `"pixel"` (needs `ref=(width, height)` of the
   screenshot), `"device"` (0..1 of the phone's own portrait frame).
 * `get_status()`, `get_rotation()`, `set_rotation(landscape=None, portrait=None)`, `set_target(device_id_or_None)`,
