@@ -43,6 +43,7 @@ STATUS = {
         "languages": ["en-US", "ja"],
         "defaultLanguage": "ja",
     },
+    "keyboardLayout": "us",
 }
 
 

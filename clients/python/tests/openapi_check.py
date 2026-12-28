@@ -179,7 +179,7 @@ _BASIC_CHARACTERS = set("abcdefghijklmnopqrstuvwxyz0123456789`-=[]\\;',./ ")
 def key_errors(key: Any, modifiers: Any = None) -> List[str]:
     """What the schema cannot say: the key names the real server accepts (``ApiKeys.TryParse``).
 
-    A special name (case-insensitive), or one character of the unshifted US layout. A character that needs Shift (``A``,
+    A special name (case-insensitive), or one unshifted character of the US layout (the default). A character that needs Shift (``A``,
     ``!``) and the name of a modifier (``Shift``) are refused: send the base key with the ``shift`` modifier.
     """
     if not isinstance(key, str) or not key:

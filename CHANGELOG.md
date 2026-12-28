@@ -29,6 +29,8 @@ All notable changes to IceScreen Touch are recorded here. The format follows
   correctly. The default is US, as before.
 - Characters typed with AltGr and with dead keys (´, ^, ¨…) on the PC are sent to the device. This includes `^` and `` ` ``
   typed as a dead key and Space, and `'` and `"` on the U.S. International layout, with the device's layout set to US.
+- **Automation API**: `keys/type`, `keys/press` and the `key` messages of a stream use the layout chosen under "Keyboard
+  layout on the device". `GET /v1/status` shows it as `keyboardLayout`. With US, the default, the keys are the same as before.
 
 ### Changed
 

@@ -168,7 +168,7 @@ public sealed record TypeTextRequest
 }
 
 /// <summary>The response of <c>POST /v1/keys/type</c>.</summary>
-/// <param name="Skipped">The characters that have no key on a US keyboard (not typed).</param>
+/// <param name="Skipped">The characters that were not typed: those without a key on the device's keyboard layout, and those that take two key presses which the device was too slow to take.</param>
 public sealed record TypeTextResponse(string Skipped);
 
 /// <summary><c>PUT /v1/rotation</c>. At least one of the two.</summary>

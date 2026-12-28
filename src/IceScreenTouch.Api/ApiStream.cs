@@ -896,7 +896,7 @@ internal sealed class ApiStream
             return;
         }
 
-        if (!ApiKeys.TryParse(message.Key, message.Modifiers, out var key, out var parseError))
+        if (!ApiKeys.TryParse(message.Key, message.Modifiers, _session!.KeyboardLayout, out var key, out var parseError))
         {
             await SendErrorAsync(seq, ApiError.InvalidRequest(parseError)).ConfigureAwait(false);
             return;

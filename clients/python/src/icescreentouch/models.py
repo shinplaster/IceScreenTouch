@@ -59,6 +59,7 @@ class Status:
     raw: Mapping[str, Any] = field(repr=False, default_factory=dict)
     ocr: Optional["OcrInfo"] = None  # None: an app version without text recognition
     trial: Optional["TrialInfo"] = None  # None: not limited (purchased or self-built app), or an app version without it
+    keyboard_layout: Optional[str] = None  # "us", "de", "es" or "es-mx"; None: an app version that always types as US
 
     @classmethod
     def from_json(cls, data: Mapping[str, Any]) -> "Status":
@@ -83,6 +84,7 @@ class Status:
             raw=dict(data),
             ocr=OcrInfo.from_json(data.get("ocr")),
             trial=TrialInfo.from_json(data.get("trial")),
+            keyboard_layout=data.get("keyboardLayout"),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -101,6 +103,7 @@ class Status:
             "operating": self.operating,
             "ocr": None if self.ocr is None else self.ocr.to_dict(),
             "trial": None if self.trial is None else self.trial.to_dict(),
+            "keyboard_layout": self.keyboard_layout,
         }
 
 

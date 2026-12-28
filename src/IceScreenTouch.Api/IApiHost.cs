@@ -38,6 +38,7 @@ public sealed record PictureInfo(int Width, int Height)
 /// <param name="PortraitRotation">The assumed portrait rotation: <see cref="Rotation.R0"/> or <see cref="Rotation.R180"/>.</param>
 /// <param name="LastUserInput">When the user last used the mirror (mouse, wheel, keys, home, rotate), measured with the same <see cref="TimeProvider"/> as the controller; null if never.</param>
 /// <param name="UserInputActive">The user is holding a mouse button or a key on the mirror right now (a gesture is in progress); input operations are refused with <c>user_active</c>.</param>
+/// <param name="KeyboardLayout">The layout the device reads the keys with: the one the running session uses, or the saved setting while none runs.</param>
 public sealed record ApiHostSnapshot(
     bool Running,
     bool ProbeSuspended,
@@ -48,7 +49,8 @@ public sealed record ApiHostSnapshot(
     Rotation LandscapeRotation,
     Rotation PortraitRotation,
     DateTimeOffset? LastUserInput,
-    bool UserInputActive);
+    bool UserInputActive,
+    HidKeyboardLayout KeyboardLayout = HidKeyboardLayout.Us);
 
 /// <summary>
 /// The right to send input to the device while the user's own input is held back. Disposing it gives the input
@@ -90,6 +92,7 @@ public sealed record ApiDevice(string Id, string Name, string? Model, bool Subsc
 /// <param name="Operating">An API operation or session is running (filled by the controller).</param>
 /// <param name="Ocr">Text recognition: engines and languages (filled by the controller).</param>
 /// <param name="Trial">What is left of the trial quota (filled by the controller); null, and left out of the JSON, when the API is not limited.</param>
+/// <param name="KeyboardLayout">The device's keyboard layout the keys are sent for (see <see cref="ApiHostSnapshot.KeyboardLayout"/>): <c>us</c>, <c>de</c>, <c>es</c> or <c>es-mx</c>.</param>
 public sealed record ApiStatus(
     string Version,
     int ApiVersion,
@@ -102,7 +105,8 @@ public sealed record ApiStatus(
     RotationInfo Rotation,
     bool Operating,
     OcrStatusInfo? Ocr = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] ApiTrialInfo? Trial = null);
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] ApiTrialInfo? Trial = null,
+    string KeyboardLayout = "us");
 
 /// <summary>The assumed rotations (degrees): landscape 90 or 270, portrait 0 or 180.</summary>
 /// <param name="Landscape">90 or 270.</param>

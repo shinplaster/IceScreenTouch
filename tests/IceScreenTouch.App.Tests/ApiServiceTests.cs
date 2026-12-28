@@ -37,6 +37,8 @@ internal sealed class FakeApiSession : IApiSession, ITouchSink, IKeyboardSink, I
 
     public IHomeButtonSink HomeButton => this;
 
+    public HidKeyboardLayout KeyboardLayout { get; set; } = HidKeyboardLayout.Us;
+
     public ArbiterInput Input { get; }
 
     public BridgeStatus Bridge { get; set; } = BridgeStatus.Initial;
@@ -293,6 +295,23 @@ public sealed class ApiHostTests
         Assert.Equal(new PictureInfo(390, 844), status.Picture);
         Assert.Equal(new RotationInfo(90, 0), status.Rotation);
         Assert.False(status.Operating);
+    }
+
+    [Fact]
+    public void TheKeyboardLayoutIsTheOneOfTheRunningSessionAndTheSavedOneWithoutIt()
+    {
+        // Saved while the session still runs with the old one: the session's counts until it is started again.
+        _settings = _settings with { DeviceKeyboard = "de" };
+        _mirror.Status = Running();
+        _mirror.Session = new FakeApiSession(_time) { KeyboardLayout = HidKeyboardLayout.SpanishMexico };
+
+        Assert.Equal(HidKeyboardLayout.SpanishMexico, Host().GetSnapshot().KeyboardLayout);
+        Assert.Equal("es-mx", Host().GetStatus().KeyboardLayout);
+
+        _mirror.Session = null;
+
+        Assert.Equal(HidKeyboardLayout.German, Host().GetSnapshot().KeyboardLayout);
+        Assert.Equal("de", Host().GetStatus().KeyboardLayout);
     }
 
     [Fact]

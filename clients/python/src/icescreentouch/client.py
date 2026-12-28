@@ -370,21 +370,24 @@ class Client:
         """Presses one key by its device-side name (``"Enter"``, ``"a"``, ``"ArrowUp"``, ``"F5"``...).
 
         ``modifiers``: any of ``"cmd"``, ``"shift"``, ``"option"``, ``"ctrl"``. A shifted character (``"A"``, ``"!"``)
-        is the base key with ``"shift"``.
+        is the base key with ``"shift"``. A single character must have a key of its own on the layout chosen in the app.
         """
         body: Dict[str, Any] = {"key": key, "modifiers": list(modifiers)}
         _put(body, "holdMs", hold_ms)
         self._json("POST", "/v1/keys/press", body, op_seconds=(_ms(hold_ms, 30) + 60) / 1000)
 
     def type_text(self, text: str, interval_ms: Optional[int] = None) -> str:
-        """Types ``text`` one character at a time on a US keyboard layout (at most 1000 characters, 60 seconds).
+        """Types ``text`` one character at a time (at most 1000 characters, 60 seconds).
 
-        Returns the characters that have no key (for example Japanese) and were therefore not typed; it is ``""`` when
-        everything was typed.
+        The keys are those of the layout chosen under "Keyboard layout on the device" in the app's settings (US by default;
+        ``get_status().keyboard_layout``). Returns the characters that were not typed: those without a key on that layout (for
+        example Japanese), and those of two key presses that the device was too slow to take. It is ``""`` when everything was
+        typed.
         """
         body: Dict[str, Any] = {"text": text}
         _put(body, "intervalMs", interval_ms)
-        seconds = len(text) * (0.06 + _ms(interval_ms, 20) / 1000)
+        # A symbol or an accented letter may take two key presses on the device's layout, which the client does not know.
+        seconds = sum((0.06 if c.isascii() and (c.isalnum() or c.isspace()) else 0.26) + _ms(interval_ms, 20) / 1000 for c in text)
         return str(self._json("POST", "/v1/keys/type", body, op_seconds=seconds).get("skipped", ""))
 
     def home(self) -> None:

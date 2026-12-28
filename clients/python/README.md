@@ -41,7 +41,7 @@ with Client() as phone:                      # finds the API by itself (see "Con
     phone.swipe((0.5, 0.8), (0.5, 0.2), duration_ms=300)
     phone.pinch((0.5, 0.5), 0.1, 0.3)        # radius = fraction of the screen's short side
     phone.press_key("a", ["cmd"])            # select all
-    skipped = phone.type_text("hello")       # US keyboard; returns characters that could not be typed
+    skipped = phone.type_text("hello")       # on the layout chosen in the app; returns what was not typed
 
     for line in phone.read_text(lang="ja").lines:   # the text of the screen (OCR), in reading order
         print(line.text, line.center)          # centre in 0..1 of the screen

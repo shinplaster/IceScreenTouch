@@ -157,6 +157,9 @@ public interface IApiSession
     /// <summary>The home button; <see cref="IHomeButtonSink.HasHomeButton"/> is false without the consumer keys.</summary>
     IHomeButtonSink HomeButton { get; }
 
+    /// <summary>The layout this session sends the keys for (its own setting; one saved later applies from the next session).</summary>
+    HidKeyboardLayout KeyboardLayout { get; }
+
     /// <summary>The session's input arbitration (created with the same clock as the API controller).</summary>
     ArbiterInput Input { get; }
 
