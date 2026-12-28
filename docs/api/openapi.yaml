@@ -662,13 +662,16 @@ paths:
       summary: Type a text, one character at a time
       description: |
         Types `text` on the layout chosen in the app (`keyboardLayout` in `GET /v1/status`, US by default), a character
-        every `intervalMs` (plus about 30 ms of key hold; Shift costs about 30 ms more, and a character that takes two key
-        presses, such as `á` on the Spanish layouts, counts about 260 ms). At most 1000 characters, and the estimated time must stay within 60 seconds (else
-        `400` `invalid_request`; split the text into several requests). New lines are typed as Enter and tabs as Tab.
+        every `intervalMs` (plus about 30 ms of key hold; Shift or Option costs about 30 ms more, and a character that takes
+        two key presses, such as `á` on the Spanish layouts, counts about 260 ms). At most 1000 characters, and the
+        estimated time must stay within 60 seconds (else `400` `invalid_request`; split the text into several requests).
+        New lines are typed as Enter and tabs as Tab.
 
         Characters that the layout has no key for (Japanese, emoji, and on US also accented letters) are **not typed**; they
-        are returned in `skipped`, and so is a character of two key presses that the device was too slow to take. Japanese cannot be typed directly: switch the device to its "Japanese - Romaji"
-        keyboard (for example with `ctrl` + `Space`), type the romaji and confirm with the keys.
+        are returned in `skipped`, and so is a character of two key presses that the device was too slow to take.
+        Japanese cannot be typed directly: switch the device to its "Japanese - Romaji" keyboard (for example with `ctrl` +
+        `Space`), type the romaji and confirm with the keys. That keyboard reads the keys as US, so choose US in the app
+        for it.
 
         Needs the keyboard in the published HID map (`409` `no_keyboard` otherwise).
       requestBody:

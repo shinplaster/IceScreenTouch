@@ -111,15 +111,17 @@ _TOOLS = [
      "reverse. The fingers must stay on the screen. " + SAFETY),
     ("type_text", "type_text",
      "Types text on the phone as if from a hardware keyboard (a text field must be focused), on the layout "
-     "chosen in the app (keyboard_layout in get_status). Characters without a key (Japanese, emoji) are skipped and reported. Up to 1000 characters. " + SAFETY),
+     "chosen in the app (keyboard_layout in get_status). Characters without a key (Japanese, emoji) are skipped and "
+     "reported. Up to 1000 characters. " + SAFETY),
     ("press_key", "press_key",
      "Presses one key, optionally with modifiers: key is a lower-case letter, digit, basic symbol or a name such as "
      "Enter, Escape, Backspace, Tab, Space, Delete, ArrowUp/ArrowDown/ArrowLeft/ArrowRight, PageUp, PageDown, Home, "
      "End, F1-F12 (Home and End here are keyboard keys that move the text cursor; for the phone's home button use "
      "the `home` tool); modifiers are any of cmd, shift, option, ctrl (select all: key 'a', modifiers ['cmd']; "
      "switch input language: key 'Space', modifiers ['ctrl']). Uppercase letters and shifted symbols are sent as "
-     "the base key with modifiers ['shift'] (\"A\" is key 'a' + shift, \"!\" is key '1' + shift, on a US layout). A symbol "
-     "must have a key of its own on the layout chosen in the app (keyboard_layout in get_status). " + SAFETY),
+     "the base key with modifiers ['shift'] (\"A\" is key 'a' + shift, \"!\" is key '1' + shift). A symbol must "
+     "have a key of its own on the layout chosen in the app (keyboard_layout in get_status). That layout must match the "
+     "input language of the phone, also after a switch (Japanese and Korean read the keys as US). " + SAFETY),
     ("home", "home",
      "Presses the phone's home button (go to the home screen; double press is not supported). " + SAFETY),
     ("set_rotation", "set_rotation",

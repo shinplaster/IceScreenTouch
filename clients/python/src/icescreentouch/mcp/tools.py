@@ -345,8 +345,8 @@ class PhoneTools:
         """Types text on the phone's keyboard (on the layout chosen in the app; characters without a key are skipped)."""
         skipped = self._call(lambda phone: phone.type_text(text, interval_ms))
         if skipped:
-            return (f"Typed, except {len(skipped)} character(s) that were not typed (no key on the layout chosen in the app, e.g. "
-                    f"Japanese or emoji): {skipped!r}.")
+            return (f"Typed, except {len(skipped)} character(s) that were not typed (no key on the layout chosen in the "
+                    f"app, such as Japanese or emoji, or the phone was too slow): {skipped!r}.")
         return "Typed."
 
     def press_key(self, key: Annotated[str, Field(description="A base key: a lower-case letter, a digit, a symbol or a name such as Enter, Escape, ArrowUp, F5")],
