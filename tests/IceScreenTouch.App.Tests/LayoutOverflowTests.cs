@@ -35,7 +35,7 @@ public sealed class HeadlessWindows : IDisposable
 
     /// <summary>Found by name by <see cref="HeadlessUnitTestSession"/>.</summary>
     public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>().UseSkia().UseHarfBuzz().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        AppBuilder.Configure<App>().With(AppFonts.Options).UseSkia().UseHarfBuzz().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
     public void Dispose() => Session.Dispose();
 }
