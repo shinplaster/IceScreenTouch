@@ -60,7 +60,7 @@ Some characters need two key presses on the device (a dead key, then a letter or
 | `src/IceScreenTouch.Platform.Windows` | Win32: mouse and keyboard hooks, window capture, firewall rules, package detection |
 | `src/IceScreenTouch.Video` | Receiver window sources (UxPlay started by the app, any window) and receiver quirks |
 | `src/IceScreenTouch.Api` | The Automation API: a local REST and WebSocket server (Kestrel) on `127.0.0.1`, the controller that runs one operation at a time and gives way to the user, the token and connection file, screenshots (PNG, JPEG) and the OpenAPI document |
-| `src/IceScreenTouch.App` | Avalonia UI and view models (platform-neutral); English and Japanese text in `Resources/Strings*.resx` |
+| `src/IceScreenTouch.App` | Avalonia UI and view models (platform-neutral); English, Japanese, German, Spanish and Korean text in `Resources/Strings*.resx` |
 | `src/IceScreenTouch.Windows` | `IceScreenTouch.exe`: wires the Windows services into the UI |
 | `src/IceScreenTouch.Probe.Core` | The test pages (touch, scroll, latency, keys) opened in Safari on the device |
 | `tools/IceScreenTouch.Probe` | Console tool: checks the Bluetooth adapter and runs the device tests |
@@ -75,7 +75,7 @@ The UI uses Avalonia so that the platform-neutral parts can later run on macOS a
 
 ## Privacy and network
 
-The app sends nothing to the internet. The test pages are served on TCP port 8000 only while a test is running; each run uses a one-time random key in the URL, and only the first device that uses it can post results. The firewall rule for the port allows only the local subnet in a build of your own, and is declared by the package in the Store build. The Automation API, when switched on, listens on `127.0.0.1` only, refuses requests that carry an `Origin` header (web pages) and needs a bearer token; screenshots go only to the local caller and are not stored. Logs leave out session keys, touch positions, typed keys, the API token and the connected devices' Bluetooth identifiers (`LogPrivacy`). See the [privacy policy](PRIVACY.md).
+The app sends nothing to the internet. The test pages are served on TCP port 8000 only while a test is running; each run uses a one-time random key in the URL, and only the first device that uses it can post results. The firewall rule for the port allows only the local subnet in a build of your own, and is declared by the package in the Store build. The Automation API, when switched on, listens on `127.0.0.1` only, refuses requests that carry an `Origin` header (web pages) and needs a bearer token; screenshots go only to the local caller and are not stored. Logs leave out session keys, the API token and the connected devices' Bluetooth identifiers (`LogPrivacy`). They also leave out touch positions and typed keys, except in the results of the tests: the touch test logs the positions that arrived on its page, and a failed typing check logs the text that arrived in its box. See the [privacy policy](PRIVACY.md).
 
 ## Limits
 
