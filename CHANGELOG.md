@@ -22,6 +22,8 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Added
 
 - **Keyboard layout on the device** (Settings > Keyboard): iPhone and iPad read the PC's keys with the layout of the
