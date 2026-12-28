@@ -386,7 +386,7 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
 
     /// <summary>
     /// What a step typed after <paramref name="before"/>. Characters of the step before that arrived only after it was judged
-    /// are not counted (<see cref="StartOf"/>): they must not fail this step as well.
+    /// are not counted when that step is right with them (<see cref="StartOf"/>): they must not fail this step as well.
     /// </summary>
     private string TypedAfter(string whole, string before)
     {

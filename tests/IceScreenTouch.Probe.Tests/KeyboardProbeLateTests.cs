@@ -153,19 +153,26 @@ public sealed class KeyboardProbeLateTests
         var time = new VirtualTime();
         var server = new ProbeServer(0, IPAddress.Loopback, time.Seconds);
         var device = new FakeDevice(server, time, Spain);
-        var sent = 0;
+        var (early, sent, left) = (0, 0, false);
+
+        // No report has the "~", the hellos neither: the test waits for it, and the page leaves meanwhile.
         device.Delay = r =>
         {
-            if (r.Type != "input" || !r.Text.EndsWith('~'))
+            if (left || !r.Text.EndsWith('~'))
             {
                 return TimeSpan.Zero;
             }
 
-            time.Schedule(Ms(1000), () =>
+            if (r.Type == "input")
             {
-                device.LeaveFront();
-                sent = device.Reports;
-            });
+                time.Schedule(Ms(600), () => early = device.Reports);
+                time.Schedule(Ms(1000), () =>
+                {
+                    (left, sent) = (true, device.Reports);
+                    device.LeaveFront();
+                });
+            }
+
             return null;
         };
         device.OpenPage();
@@ -173,6 +180,7 @@ public sealed class KeyboardProbeLateTests
         await Assert.ThrowsAsync<ProbePageLeftException>(() => new KeyboardProbe(device, server, TextWriter.Null) { Time = time }.RunAsync(Spain));
 
         Assert.NotEqual(0, sent);
-        Assert.Equal(sent, device.Reports);
+        Assert.Equal(early, sent); // nothing was typed during the wait
+        Assert.Equal(sent, device.Reports); // nor after the page left
     }
 }
