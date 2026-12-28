@@ -82,6 +82,8 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
     public const string Symbols = "!@#$%^&*()-_=+[]{};:'\",.<>/?\\|`~";
 
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+    internal static readonly TimeSpan DefaultLateWait = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan Poll = TimeSpan.FromMilliseconds(50);
     private static readonly HidKey Command = new(0, HidModifiers.LeftGui);
 
     /// <summary>How long the page must stay quiet before a step counts as done.</summary>
@@ -89,6 +91,16 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
 
     /// <summary>The longest wait for a step.</summary>
     public TimeSpan StepTimeout { get; init; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// How much longer a step waits when the page went quiet but does not show what was expected: a report can take longer
+    /// than <see cref="Quiet"/> to arrive (an iPad's last symbol did, 2026-12-28). A little over 2 s with
+    /// <see cref="Quiet"/>, so that one of the page's hellos (every 2 s) falls into it. A step that is right does not wait.
+    /// </summary>
+    public TimeSpan LateWait { get; init; } = DefaultLateWait;
+
+    /// <summary>Runs the waits between the keys (the times come from the server's clock).</summary>
+    internal TimeProvider Time { get; init; } = TimeProvider.System;
 
     /// <summary>The layouts to tell apart when the text comes out wrong.</summary>
     public IReadOnlyList<HidKeyboardLayout> OtherLayouts { get; init; } = [HidKeyboardLayout.Us, HidKeyboardLayout.Jis];
@@ -107,8 +119,8 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         // Like the later steps: the readiness check, the suspend and the countdown all come before this, and the phone
         // may have switched apps meanwhile; the letters would then be typed into that app (review, 2026-11-07).
         EnsureInFront();
-        await sink.TypeAsync(Letters, layout, pressed: _ => { sent.Add(ProbeClock.Now()); EnsureInFront(); }, cancellationToken: ct).ConfigureAwait(false);
-        await SettleAsync(ct).ConfigureAwait(false);
+        await sink.TypeAsync(Letters, layout, pressed: _ => { sent.Add(server.Now()); EnsureInFront(); }, time: Time, cancellationToken: ct).ConfigureAwait(false);
+        await ArriveAsync(LettersCheck, () => Matches(Letters, Typed(before, CurrentText())), ct).ConfigureAwait(false);
         var events = server.Snapshot().Skip(mark).ToList();
 
         // A modifier pressed alone (the Shift report before a capital) is a keydown of its own on the page.
@@ -134,11 +146,12 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
 
         // 2. Symbols: their keys differ between the layouts, and a layout may have none for some (< and > on Spanish
         // (Mexico)).
+        var whole = before + Letters;
         before = CurrentText();
         var expected = Typable(Symbols, layout);
-        await sink.TypeAsync(expected, layout, pressed: _ => EnsureInFront(), cancellationToken: ct).ConfigureAwait(false);
-        await SettleAsync(ct).ConfigureAwait(false);
-        var symbols = Typed(before, CurrentText());
+        await sink.TypeAsync(expected, layout, pressed: _ => EnsureInFront(), time: Time, cancellationToken: ct).ConfigureAwait(false);
+        await ArriveAsync(SymbolsCheck, () => Matches(expected, TypedAfter(whole, before)), ct).ConfigureAwait(false);
+        var symbols = TypedAfter(whole, before);
         var symbolCheck = Compare(SymbolsCheck, expected, symbols);
         HidKeyboardLayout? likely = null;
         if (!(checks[^1].Ok && symbolCheck.Ok) && !japanese)
@@ -154,15 +167,17 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         checks.Add(symbolCheck);
 
         // 3. Enter, typing, two steps left, Backspace: "xyz" loses its x.
+        const string Edited = "\nyz";
+        whole = StartOf(whole, before, CurrentText()) + expected;
         before = CurrentText();
         await PressAsync(new HidKey(HidKeyboard.Enter), ct).ConfigureAwait(false);
-        await sink.TypeAsync("xyz", layout, pressed: _ => EnsureInFront(), cancellationToken: ct).ConfigureAwait(false);
+        await sink.TypeAsync("xyz", layout, pressed: _ => EnsureInFront(), time: Time, cancellationToken: ct).ConfigureAwait(false);
         await PressAsync(new HidKey(HidKeyboard.LeftArrow), ct).ConfigureAwait(false);
         await PressAsync(new HidKey(HidKeyboard.LeftArrow), ct).ConfigureAwait(false);
         await PressAsync(new HidKey(HidKeyboard.Backspace), ct).ConfigureAwait(false);
-        await SettleAsync(ct).ConfigureAwait(false);
-        var edited = Typed(before, CurrentText());
-        checks.Add(Compare(EditingCheck, "\nyz", edited, "Enter, x y z, Left, Left, Backspace"));
+        await ArriveAsync(EditingCheck, () => Matches(Edited, TypedAfter(whole, before)), ct).ConfigureAwait(false);
+        var edited = TypedAfter(whole, before);
+        checks.Add(Compare(EditingCheck, Edited, edited, "Enter, x y z, Left, Left, Backspace"));
 
         // Spaces missing from the letters, or arrows that did not move the cursor ("xyz" lost its z): the device
         // keeps those keys for itself.
@@ -173,24 +188,25 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         }
 
         // 4. Command+A selects everything; Command+C, Right (to the end), Command+V doubles the text.
-        before = CurrentText();
         await PressAsync(Command with { Usage = 0x04 }, ct).ConfigureAwait(false);
-        await SettleAsync(ct).ConfigureAwait(false);
-        var selection = Selection();
+        await ArriveAsync(SelectAllCheck, () => IsAllSelected(LatestSelection()), ct).ConfigureAwait(false);
+        var selection = LatestSelection();
+        before = CurrentText();
         checks.Add(new Check(
             SelectAllCheck,
-            selection is { } s && s.Start == 0 && s.End == before.Length && before.Length > 0,
-            selection is { } sel ? string.Create(Inv, $"selection {sel.Start}..{sel.End} of {before.Length} characters") : "no selection reported"));
+            IsAllSelected(selection),
+            selection is { } sel ? string.Create(Inv, $"selection {sel.SelectionStart}..{sel.SelectionEnd} of {before.Length} characters") : "no selection reported"));
         if (checks[^1].Ok)
         {
             await PressAsync(Command with { Usage = 0x06 }, ct).ConfigureAwait(false);
             await PressAsync(new HidKey(HidKeyboard.RightArrow), ct).ConfigureAwait(false);
             await PressAsync(Command with { Usage = 0x19 }, ct).ConfigureAwait(false);
-            await SettleAsync(ct).ConfigureAwait(false);
-            var after = CurrentText();
 
             // iOS's smart insert may put a space between the pasted text and the word before it.
-            var pasted = before.Length > 0 && (after == before + before || after == before + " " + before);
+            bool IsDoubled(string text) => before.Length > 0 && (text == before + before || text == before + " " + before);
+            await ArriveAsync(PasteCheck, () => IsDoubled(CurrentText()), ct).ConfigureAwait(false);
+            var after = CurrentText();
+            var pasted = IsDoubled(after);
             checks.Add(new Check(
                 PasteCheck,
                 pasted,
@@ -335,10 +351,12 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
 
     private static Check Compare(string name, string expected, string got, string? what = null)
     {
-        var ok = Normalize(got) == expected;
+        var ok = Matches(expected, got);
         var shown = what ?? Show(expected);
         return new Check(name, ok, ok ? shown : $"expected {Show(expected)}, got {Show(got)}");
     }
+
+    private static bool Matches(string expected, string got) => Normalize(got) == expected;
 
     private static string Show(string text) => "\"" + text.Replace("\n", "\\n", StringComparison.Ordinal) + "\"";
 
@@ -348,15 +366,15 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         // notification tapped, a call), the rest (Command+A, Command+V, Enter, Backspace) would edit or send in that
         // app instead (security review, 2026-11-07).
         EnsureInFront();
-        await sink.PressAsync(key, cancellationToken: ct).ConfigureAwait(false);
-        await Task.Delay(80, ct).ConfigureAwait(false);
+        await sink.PressAsync(key, time: Time, cancellationToken: ct).ConfigureAwait(false);
+        await Task.Delay(TimeSpan.FromMilliseconds(80), Time, ct).ConfigureAwait(false);
     }
 
     // The page's last hello must say it is in front with the cursor in its box, and be recent: a "hidden" hello
     // that never arrived (Wi-Fi gone, Safari suspended) must not leave an old "visible" one standing.
     private void EnsureInFront()
     {
-        if (!ProbeReadiness.InFront(ProbePage.Keys, server, ProbeClock.Now()))
+        if (!ProbeReadiness.InFront(ProbePage.Keys, server, server.Now()))
         {
             output.WriteLine("  -> the keyboard page is no longer in front with the cursor in its box: stopped");
             throw new ProbePageLeftException();
@@ -364,40 +382,87 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
     }
 
     /// <summary>The text in the box as last reported (by any event or hello).</summary>
-    private string CurrentText()
+    private string CurrentText() => Latest(e => e.Value is not null)?.Value ?? string.Empty;
+
+    /// <summary>
+    /// What a step typed after <paramref name="before"/>. Characters of the step before that arrived only after it was judged
+    /// are not counted (<see cref="StartOf"/>): they must not fail this step as well.
+    /// </summary>
+    private string TypedAfter(string whole, string before)
     {
-        var last = server.Snapshot().LastOrDefault(e => e.Value is not null);
-        var hello = server.HelloFor(ProbePage.Keys);
-        var latest = hello?.Value is not null && (last is null || hello.T > last.T) ? hello : last;
-        return latest?.Value ?? string.Empty;
+        var text = CurrentText();
+        var start = StartOf(whole, before, text);
+        return start == before ? Typed(before, text) : text[start.Length..];
     }
 
-    private (int Start, int End)? Selection()
+    /// <summary>
+    /// The text a step started from: <paramref name="whole"/> (all that should have been there) once
+    /// <paramref name="text"/> starts with it, else <paramref name="before"/> (what was there).
+    /// </summary>
+    private static string StartOf(string whole, string before, string text) =>
+        Normalize(text).StartsWith(Normalize(whole), StringComparison.Ordinal) ? whole : before;
+
+    /// <summary>The report with the latest selection: a hello has it as well, in case the event for it is lost.</summary>
+    private ProbeEvent? LatestSelection() => Latest(e => e.SelectionStart is not null && e.SelectionEnd is not null);
+
+    private static bool IsAllSelected(ProbeEvent? e) => e is { SelectionStart: 0, SelectionEnd: { } end, Value: { Length: > 0 } text } && end == text.Length;
+
+    /// <summary>
+    /// The latest report of the page with <paramref name="has"/>, in the order the page sent them (<see cref="ProbeEvent.Seq"/>):
+    /// each is a request of its own, and one can overtake another on the way. The order of arrival only decides between equals.
+    /// </summary>
+    private ProbeEvent? Latest(Func<ProbeEvent, bool> has)
     {
-        var last = server.Snapshot().LastOrDefault(e => e.SelectionStart is not null && e.SelectionEnd is not null);
-        return last is null ? null : (last.SelectionStart!.Value, last.SelectionEnd!.Value);
+        var reports = server.Snapshot().Where(has);
+        if (server.HelloFor(ProbePage.Keys) is { } hello && has(hello))
+        {
+            reports = reports.Prepend(hello);
+        }
+
+        return reports.OrderBy(e => e.Seq).ThenBy(e => e.T).LastOrDefault();
+    }
+
+    /// <summary>
+    /// Waits until the page is quiet. Only when it does not show what was <paramref name="expected"/> then, waits up to
+    /// <see cref="LateWait"/> longer for it.
+    /// </summary>
+    private async Task ArriveAsync(string check, Func<bool> expected, CancellationToken ct)
+    {
+        await SettleAsync(ct).ConfigureAwait(false);
+        var start = server.Now();
+        while (!expected() && server.Now() - start < LateWait.TotalSeconds)
+        {
+            await Task.Delay(Poll, Time, ct).ConfigureAwait(false);
+            if (expected())
+            {
+                output.WriteLine(string.Create(Inv, $"  -> {check}: arrived late ({server.Now() - start:0.0} s after the page went quiet)"));
+
+                // More may come with it.
+                await SettleAsync(ct).ConfigureAwait(false);
+            }
+        }
     }
 
     /// <summary>Waits until the page has been quiet for <see cref="Quiet"/> (or <see cref="StepTimeout"/> passed).</summary>
     private async Task SettleAsync(CancellationToken ct)
     {
-        var deadline = ProbeClock.Now() + StepTimeout.TotalSeconds;
+        var deadline = server.Now() + StepTimeout.TotalSeconds;
         var count = -1;
-        var since = ProbeClock.Now();
-        while (ProbeClock.Now() < deadline)
+        var since = server.Now();
+        while (server.Now() < deadline)
         {
             var n = server.Snapshot().Count;
             if (n != count)
             {
                 count = n;
-                since = ProbeClock.Now();
+                since = server.Now();
             }
-            else if (ProbeClock.Now() - since >= Quiet.TotalSeconds)
+            else if (server.Now() - since >= Quiet.TotalSeconds)
             {
                 return;
             }
 
-            await Task.Delay(50, ct).ConfigureAwait(false);
+            await Task.Delay(Poll, Time, ct).ConfigureAwait(false);
         }
     }
 }

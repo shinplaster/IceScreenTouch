@@ -41,6 +41,8 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 ### Fixed
 
 - On a PC with a Korean keyboard, the Hanja key no longer switches the device's input source.
+- **Typing test**: it could fail with the right keyboard layout when the last character or the selection was reported late.
+  When a result is not as expected, the test now waits up to about 2 seconds longer before it decides.
 - **Small windows**: on the Test tab the text beside the QR code is no longer cut off at the smallest window size, and the
   tab scrolls. Long texts wrap instead of being cut off, and a setup step that is shortened with "…" shows its full text in a
   tooltip.

@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Net;
-using System.Text;
-using System.Text.Json;
 using IceScreenTouch.Core;
-using IceScreenTouch.Probe;
 
 namespace IceScreenTouch.Probe.Tests;
 
@@ -37,7 +34,7 @@ public sealed class KeyboardProbeTests
     [Fact]
     public async Task PassesOnADeviceWithTheSameLayout()
     {
-        var (result, device) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us);
+        var (result, device, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us);
 
         Assert.True(result.Passed, string.Join("; ", result.Checks.Select(c => $"{c.Name}: {c.Ok} {c.Detail}")));
         Assert.Equal(6, result.Checks.Count);
@@ -50,7 +47,7 @@ public sealed class KeyboardProbeTests
     [Fact]
     public async Task ASpaceThatIOSAddsWhenPastingIsFine()
     {
-        var (result, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, smartPaste: true);
+        var (result, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, d => d.SmartPaste = true);
 
         Assert.True(result.Passed, string.Join("; ", result.Checks.Select(c => $"{c.Name}: {c.Ok} {c.Detail}")));
         Assert.Contains("iOS added a space", result.Checks.Single(c => c.Name == KeyboardProbe.PasteCheck).Detail, StringComparison.Ordinal);
@@ -59,14 +56,14 @@ public sealed class KeyboardProbeTests
     [Fact]
     public async Task ADeviceSetToTheOtherLayoutIsNamed()
     {
-        var (result, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Jis);
+        var (result, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Jis);
 
         Assert.False(result.Passed);
         Assert.False(result.Checks.Single(c => c.Name == KeyboardProbe.SymbolsCheck).Ok);
         Assert.True(result.Checks.Single(c => c.Name == KeyboardProbe.LettersCheck).Ok);
         Assert.Equal(HidKeyboardLayout.Jis, result.LikelyLayout);
 
-        var (back, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Jis, HidKeyboardLayout.Us);
+        var (back, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Jis, HidKeyboardLayout.Us);
         Assert.Equal(HidKeyboardLayout.Us, back.LikelyLayout);
     }
 
@@ -98,7 +95,7 @@ public sealed class KeyboardProbeTests
     [Fact]
     public async Task JapaneseInputIsReported()
     {
-        var (result, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, japanese: true);
+        var (result, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, d => d.Japanese = true);
 
         Assert.False(result.Passed);
         Assert.True(result.JapaneseInput);
@@ -109,7 +106,7 @@ public sealed class KeyboardProbeTests
     public async Task SpaceAndArrowsTakenByTheDeviceAreReported()
     {
         // Full Keyboard Access on an iPad: no keydown for Space or the arrows, everything else as usual (2026-11-06).
-        var (result, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, navigationTaken: true);
+        var (result, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, d => d.NavigationTaken = true);
 
         Assert.False(result.Passed);
         Assert.True(result.NavigationKeysTaken);
@@ -117,37 +114,32 @@ public sealed class KeyboardProbeTests
         Assert.Contains("9 of 11", result.Checks[0].Detail, StringComparison.Ordinal);
         Assert.True(result.Checks.Single(c => c.Name == KeyboardProbe.SymbolsCheck).Ok);
 
-        var (fine, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us);
+        var (fine, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us);
         Assert.False(fine.NavigationKeysTaken);
-        var (japanese, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, japanese: true);
+        var (japanese, _, _, _) = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, d => d.Japanese = true);
         Assert.False(japanese.NavigationKeysTaken);
     }
 
     [Fact]
     public async Task NothingArrivingStopsEarly()
     {
-        var server = new ProbeServer(0, IPAddress.Loopback);
-        server.Add("""{"type":"hello","pg":"keys","state":"visible","f":true,"v":""}""");
-        var sink = new SilentSink();
-        var result = await new KeyboardProbe(sink, server, TextWriter.Null) { Quiet = TimeSpan.FromMilliseconds(30), StepTimeout = TimeSpan.FromMilliseconds(200) }
-            .RunAsync(HidKeyboardLayout.Us);
+        var run = await KeyboardProbeRun.RunAsync(HidKeyboardLayout.Us, HidKeyboardLayout.Us, d => d.Delay = r => r.Type == "hello" && r.Text.Length == 0 ? TimeSpan.Zero : null);
 
-        Assert.True(result.NothingArrived);
-        Assert.Single(result.Checks);
+        Assert.True(run.Result.NothingArrived);
+        Assert.Single(run.Result.Checks);
     }
 
     [Fact]
     public async Task ThePageLeavingTheFrontStopsTheProbe()
     {
         // The page went to the background (another app came to the front): the editing keys must not follow.
-        var server = new ProbeServer(0, IPAddress.Loopback);
-        server.Add("""{"type":"hello","pg":"keys","state":"hidden","f":true,"v":""}""");
-        var device = new FakeDevice(server, HidKeyboardLayout.Us, false, false, false);
+        var time = new VirtualTime();
+        var server = new ProbeServer(0, IPAddress.Loopback, time.Seconds);
+        var device = new FakeDevice(server, time, HidKeyboardLayout.Us) { State = "hidden" };
+        device.OpenPage();
         var output = new StringWriter();
 
-        await Assert.ThrowsAsync<ProbePageLeftException>(() =>
-            new KeyboardProbe(device, server, output) { Quiet = TimeSpan.FromMilliseconds(60), StepTimeout = TimeSpan.FromSeconds(2) }
-                .RunAsync(HidKeyboardLayout.Us));
+        await Assert.ThrowsAsync<ProbePageLeftException>(() => new KeyboardProbe(device, server, output) { Time = time }.RunAsync(HidKeyboardLayout.Us));
 
         Assert.Contains("no longer in front", output.ToString(), StringComparison.Ordinal);
     }
@@ -180,12 +172,5 @@ public sealed class KeyboardProbeTests
             Reports++;
             return ValueTask.CompletedTask;
         }
-    }
-
-    private sealed class SilentSink : IKeyboardSink
-    {
-        public bool HasKeyboard => true;
-
-        public ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     }
 }
