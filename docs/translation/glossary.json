@@ -405,11 +405,11 @@
       ],
       "spacing": [
         "FormatKeysLatency",
+        "FormatKeysLayoutHint",
         "FormatLatencySplit",
         "FormatScrollTail",
         "FormatTouchLatency",
         "KeysJapaneseHint",
-        "KeysLayoutHint",
         "KeysNavigationTakenHint",
         "LatencyPicturePart",
         "LatencyTouchPart"

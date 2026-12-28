@@ -93,6 +93,12 @@ public sealed record AppSettings
     /// <summary>Keys typed while the mirror window has the focus go to the device (the HID keyboard).</summary>
     public bool KeyboardInput { get; init; } = true;
 
+    /// <summary>
+    /// The layout the device reads the keys with (<see cref="DeviceKeyboardChoice.Id"/>). Not called "keyboardLayout":
+    /// files from before 2026-11-06 may still have that name, with another meaning.
+    /// </summary>
+    public string DeviceKeyboard { get; init; } = DeviceKeyboardChoice.Default.Id;
+
     /// <summary>Log every touch.</summary>
     public bool VerboseLog { get; init; }
 
@@ -143,6 +149,10 @@ public sealed record AppSettings
     /// </summary>
     public ScreenPreset ScreenFor(string? model) =>
         ScreenPreset.IsAuto ? ScreenPreset.ForModel(model) ?? ScreenPreset.Default : ScreenPreset;
+
+    /// <summary>The device's keyboard layout as the core type (US for an unknown id).</summary>
+    [JsonIgnore]
+    public HidKeyboardLayout DeviceKeyboardLayout => (DeviceKeyboardChoice.Find(DeviceKeyboard) ?? DeviceKeyboardChoice.Default).Layout;
 
     /// <summary>The wheel settings as the core type.</summary>
     [JsonIgnore]
@@ -204,6 +214,7 @@ public sealed record AppSettings
             LongPressMilliseconds = Math.Clamp(LongPressMilliseconds, MinLongPressMilliseconds, MaxLongPressMilliseconds),
             WheelStepPercent = Math.Clamp(WheelStepPercent, MinWheelStepPercent, MaxWheelStepPercent),
             WheelMomentumPercent = Math.Clamp(WheelMomentumPercent, 0, MaxWheelMomentumPercent),
+            DeviceKeyboard = DeviceKeyboardChoice.Find(DeviceKeyboard)?.Id ?? defaults.DeviceKeyboard,
             ApiPort = IsValidApiPort(ApiPort) ? ApiPort : defaults.ApiPort,
             Language = AppLanguage.Normalize(Language),
             Theme = AppTheme.Normalize(Theme),

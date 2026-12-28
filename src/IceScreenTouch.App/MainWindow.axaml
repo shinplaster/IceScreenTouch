@@ -308,6 +308,9 @@
             <CheckBox IsChecked="{Binding KeyboardInput}">
               <TextBlock Text="{x:Static res:Strings.OptionKeyboardInput}" TextWrapping="Wrap" />
             </CheckBox>
+            <TextBlock Classes="label" Text="{x:Static res:Strings.LabelDeviceKeyboard}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <ComboBox ItemsSource="{Binding DeviceKeyboards}" SelectedItem="{Binding DeviceKeyboard}" HorizontalAlignment="Stretch" />
+            <TextBlock Classes="note" Text="{x:Static res:Strings.DeviceKeyboardNote}" TextWrapping="Wrap" />
 
             <TextBlock Classes="section" Text="{x:Static res:Strings.SectionApp}" />
             <CheckBox Content="{x:Static res:Strings.OptionCloseToTray}" IsChecked="{Binding CloseToTray}" />

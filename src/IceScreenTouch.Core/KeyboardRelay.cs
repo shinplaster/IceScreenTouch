@@ -22,6 +22,13 @@ public enum KeyRole
 
     /// <summary>Exactly <see cref="HidKey.Modifiers"/>, whatever is held (Ctrl+Space, the input source switch).</summary>
     Exact,
+
+    /// <summary>
+    /// <see cref="KeyboardInputEvent.Presses"/>, typed one after the other as one unit (an accented letter: the device's
+    /// dead key, then the letter), exactly with their own modifiers. Everything held is released first. The event is
+    /// complete in itself: there is a press and no release.
+    /// </summary>
+    Sequence,
 }
 
 /// <summary>A key going down or up, already translated for the device.</summary>
@@ -29,7 +36,8 @@ public enum KeyRole
 /// <param name="Down">Pressed (true) or released.</param>
 /// <param name="Key">What to send.</param>
 /// <param name="Role">How it combines with the held modifiers.</param>
-public readonly record struct KeyboardInputEvent(int Code, bool Down, HidKey Key, KeyRole Role);
+/// <param name="Presses">The keys of a <see cref="KeyRole.Sequence"/> (<paramref name="Key"/> is not used then).</param>
+public readonly record struct KeyboardInputEvent(int Code, bool Down, HidKey Key, KeyRole Role, IReadOnlyList<HidKey>? Presses = null);
 
 /// <summary>Where keyboard reports go: the BLE HID peripheral (report ID 4), or a recorder in tests.</summary>
 public interface IKeyboardSink
@@ -39,6 +47,25 @@ public interface IKeyboardSink
 
     /// <summary>Sends one keyboard report: the modifiers and the keys held down (none = everything released).</summary>
     ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Sends reports that belong together, in order and without leaving one out (<see cref="SendKeyboardAsync"/> may skip
+    /// reports for a busy device). Returns true when all of them were sent; false when not, with the keyboard released.
+    /// When it throws (cancelled, for example) the caller releases the keys: use
+    /// <see cref="KeyboardTyping.SendPressesAsync"/>, which does. A sink that wraps another one must hand this over to it;
+    /// this default is only for a sink that never skips a report.
+    /// </summary>
+    async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(reports);
+        foreach (var report in reports)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            await SendKeyboardAsync(report.Modifiers, report.Keys.ToArray(), cancellationToken).ConfigureAwait(false);
+        }
+
+        return true;
+    }
 }
 
 /// <summary>One keyboard report.</summary>
@@ -85,9 +112,40 @@ public sealed class KeyboardRelay
     /// <summary>Keys (not modifiers) held now.</summary>
     public int HeldKeys => _held.Count;
 
-    /// <summary>Applies one event. Returns the report to send, or null when nothing changed (a key repeat).</summary>
+    /// <summary>
+    /// Applies a <see cref="KeyRole.Sequence"/> event. Returns every report to send, in order: the release of what is
+    /// held (if anything), then each key down and up. The held keys are forgotten, or the next report would press them
+    /// again on the device; their own release later sends nothing.
+    /// </summary>
+    public IReadOnlyList<KeyboardReport> ApplySequence(KeyboardInputEvent e)
+    {
+        if (e.Role != KeyRole.Sequence || !e.Down || e.Presses is not { Count: > 0 } presses)
+        {
+            throw new ArgumentException("not a sequence of key presses", nameof(e));
+        }
+
+        _held.Clear();
+        var reports = new List<KeyboardReport>();
+        if (Produce(KeyboardReport.Released) is { } released)
+        {
+            reports.Add(released);
+        }
+
+        reports.AddRange(KeyboardTyping.Reports(presses));
+        return reports;
+    }
+
+    /// <summary>
+    /// Applies one event (not a <see cref="KeyRole.Sequence"/>, see <see cref="ApplySequence"/>). Returns the report to
+    /// send, or null when nothing changed (a key repeat).
+    /// </summary>
     public KeyboardReport? Apply(KeyboardInputEvent e)
     {
+        if (e.Role == KeyRole.Sequence)
+        {
+            throw new ArgumentException("a sequence makes more than one report", nameof(e));
+        }
+
         if (e.Role == KeyRole.Modifier)
         {
             if (e.Down)
@@ -156,8 +214,32 @@ public sealed class KeyboardRelay
                 }
 
                 KeyboardReport? report = null;
+                var sequence = e.Role == KeyRole.Sequence;
                 try
                 {
+                    if (sequence)
+                    {
+                        var reports = ApplySequence(e);
+                        if (sink.HasKeyboard)
+                        {
+                            // The same lines as for any other key: the log does not tell which characters take two presses.
+                            log?.Invoke("[keys] 1 key(s) held");
+                            log?.Invoke($"[keys] {KeyboardReport.Released.Redacted()}");
+                            try
+                            {
+                                _ = await sink.SendReleasedAfterwardsAsync(reports, cancellationToken).ConfigureAwait(false);
+                            }
+#pragma warning disable CA1031 // Like a single report below: one failed send must not end the relay.
+                            catch (Exception ex) when (ex is not OperationCanceledException)
+#pragma warning restore CA1031
+                            {
+                                problems?.Invoke($"[keys] cannot send a key sequence: {ex.GetType().Name}: {ex.Message}");
+                            }
+                        }
+
+                        continue;
+                    }
+
                     report = Apply(e);
                     if (admission == ApiInputArbiter.KeyAdmission.Send && report is not null && sink.HasKeyboard)
                     {
@@ -178,7 +260,8 @@ public sealed class KeyboardRelay
                 {
                     if (admission == ApiInputArbiter.KeyAdmission.Send)
                     {
-                        arbiter?.EndKeyEvent(HeldKeys > 0, report is not null);
+                        // A sequence ends with everything released, like it began: it reached the device all the same.
+                        arbiter?.EndKeyEvent(HeldKeys > 0, sequence || report is not null);
                     }
                 }
             }

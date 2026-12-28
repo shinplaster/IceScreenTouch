@@ -83,6 +83,23 @@ internal sealed class FakeKeyboardSink(FakeTimeProvider time, SyncList<string> j
 
     public SyncList<KeyReport> Reports { get; } = [];
 
+    public SyncList<IReadOnlyList<KeyboardReport>> Sequences { get; } = [];
+
+    /// <summary>A sequence does not end until it is cancelled.</summary>
+    public bool SequenceHangs { get; set; }
+
+    public async ValueTask<bool> SendKeyboardSequenceAsync(IReadOnlyList<KeyboardReport> reports, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Sequences.Add(reports);
+        if (SequenceHangs)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken).ConfigureAwait(false);
+        }
+
+        return true;
+    }
+
     public ValueTask SendKeyboardAsync(byte modifiers, ReadOnlyMemory<byte> keys, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();

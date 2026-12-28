@@ -16,12 +16,12 @@ public class KeyboardForwarderTests
         new(() => _focused, UsPc, _sent.Add) { DeviceLayout = device };
 
     // A US PC layout for the keys the tests use.
-    private static char? UsPc(int vk, int scan, bool shift) => vk switch
+    private static PcCharacter? UsPc(int vk, int scan, bool shift, bool altGr) => altGr ? null : vk switch
     {
-        >= 0x41 and <= 0x5A => (char)(shift ? vk : vk + 32),
-        0x32 => shift ? '@' : '2',
-        0xBA => shift ? ':' : ';',
-        0xDE => shift ? '"' : '\'',
+        >= 0x41 and <= 0x5A => new((char)(shift ? vk : vk + 32)),
+        0x32 => new(shift ? '@' : '2'),
+        0xBA => new(shift ? ':' : ';'),
+        0xDE => new(shift ? '"' : '\''),
         _ => null,
     };
 

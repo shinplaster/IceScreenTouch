@@ -45,7 +45,11 @@ IceScreen Touch lets you control an iPhone or iPad from a Windows PC: you click 
 
 ## Keyboard
 
-While the mirror window is in front, a low-level keyboard hook sends keys to the device (`KeyboardForwarder` decides, `KeyboardRelay` builds the reports). `Home` is the home button, `Ctrl+R` rotates, `Ctrl` becomes ⌘, `Ctrl+Space` switches the input source, and combinations with `Alt` or `Win` stay with Windows. iOS treats the HID keyboard as US whatever its own layout setting says. Japanese is typed through the device's Romaji keyboard, which does the conversion.
+While the mirror window is in front, a low-level keyboard hook sends keys to the device (`KeyboardForwarder` decides, `KeyboardRelay` builds the reports). `Home` is the home button, `Ctrl+R` rotates, `Ctrl` becomes ⌘, `Ctrl+Space` switches the input source, and combinations with `Alt` or `Win` stay with Windows, except a character typed with `AltGr` (`Ctrl` + right `Alt`). Japanese is typed through the device's Romaji keyboard, which does the conversion.
+
+iOS reads a HID keyboard with the layout of the keyboard language selected on the device: US for English, Japanese and Korean, but German or Spanish for those languages. The app sends the character that the PC typed, not the key that was pressed, so the user chooses the device's layout in the settings (`DeviceKeyboardChoice`; US by default), and `HidKeyboard` finds the key of each character on it. The German and Spanish tables were measured on devices.
+
+Some characters need two key presses on the device (a dead key, then a letter or Space). They go out as one sequence: `KeyboardRelay` hands it over whole, and `OrderedReportSend` waits for each report to be delivered before the next, because a report skipped in the middle would type another character. A dead key of the PC's own layout is held back by `KeyboardForwarder` until the next key, and only the composed character is sent. It is forgotten when the window in front changes or the mirror is clicked.
 
 ## Projects
 

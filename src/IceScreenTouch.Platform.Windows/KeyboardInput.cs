@@ -22,7 +22,7 @@ public sealed class KeyboardInput : IAsyncDisposable
 
     private KeyboardInput(Func<bool> mirrorFocused)
     {
-        Forwarder = new KeyboardForwarder(mirrorFocused, KeyboardHook.ToChar, e => _events.Writer.TryWrite(e));
+        Forwarder = new KeyboardForwarder(mirrorFocused, KeyboardHook.ToChar, e => _events.Writer.TryWrite(e), KeyboardHook.IsKoreanLayout);
     }
 
     /// <summary>The forwarder (its key state includes the swallowed keys).</summary>
@@ -47,7 +47,7 @@ public sealed class KeyboardInput : IAsyncDisposable
     /// <param name="sink">Where the keys go; null or one without a keyboard = shortcuts only.</param>
     /// <param name="mirrorFocused">True while the mirror window has the keyboard focus (and the bridge is not suspended).</param>
     /// <param name="forward">The user wants the keys sent (the setting).</param>
-    /// <param name="layout">The device's hardware keyboard layout.</param>
+    /// <param name="layout">The layout the device reads the keys with.</param>
     /// <param name="log">Problems and, with <paramref name="verbose"/>, every report (without the keys).</param>
     /// <param name="verbose">Log every report sent (how many keys are held, never which ones).</param>
     /// <param name="arbiter">Gives the keyboard to the automation API on request and keeps the user's keys back meanwhile (see <see cref="KeyboardRelay.RunAsync"/>); null = no API.</param>

@@ -10,8 +10,8 @@ namespace IceScreenTouch.Probe;
 /// <param name="Checks">The pass/fail items (names in English: see <see cref="KeyboardProbe"/>).</param>
 /// <param name="LatencyMs">Median time from a key-down report to the page's keydown arriving at the PC, if measured.</param>
 /// <param name="LikelyLayout">
-/// When the symbols came out wrong but match what the other layout would type: that layout (the device's hardware
-/// keyboard setting differs from the app's).
+/// When the text came out wrong but is closest to what another layout would type: that layout (the device reads the
+/// keys with it).
 /// </param>
 /// <param name="JapaneseInput">The text came out as Japanese (kana or full-width): the device's input source is Japanese.</param>
 /// <param name="NavigationKeysTaken">
@@ -29,8 +29,8 @@ public sealed record KeyboardProbeResult(IReadOnlyList<Check> Checks, double? La
 
 /// <summary>
 /// Types into the text box of the keyboard page (/keys) over the HID keyboard and compares what arrived: letters
-/// and digits (with the latency), every ASCII symbol (and which hardware layout the device seems set to when they
-/// come out wrong), Enter / arrows / Backspace, and Command+A / C / V. The box is emptied at the end. Japanese
+/// and digits (with the latency), every ASCII symbol the layout has (and which layout the device seems to read the keys
+/// with when they come out wrong), Enter / arrows / Backspace, and Command+A / C / V. The box is emptied at the end. Japanese
 /// conversion is not tested: it depends on the keyboards set up on the device.
 /// </summary>
 /// <summary>A probe stopped because its page left the front (the probe ends as cancelled).</summary>
@@ -90,7 +90,10 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
     /// <summary>The longest wait for a step.</summary>
     public TimeSpan StepTimeout { get; init; } = TimeSpan.FromSeconds(5);
 
-    /// <summary>Runs the probe and prints the result. The device must be set to <paramref name="layout"/>.</summary>
+    /// <summary>The layouts to tell apart when the text comes out wrong.</summary>
+    public IReadOnlyList<HidKeyboardLayout> OtherLayouts { get; init; } = [HidKeyboardLayout.Us, HidKeyboardLayout.Jis];
+
+    /// <summary>Runs the probe and prints the result. The device must read the keys with <paramref name="layout"/>.</summary>
     public async Task<KeyboardProbeResult> RunAsync(HidKeyboardLayout layout, CancellationToken ct = default)
     {
         server.Clear();
@@ -126,24 +129,25 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         checks.Add(Compare(LettersCheck, Letters, letters));
         if (japanese)
         {
-            output.WriteLine("  -> the text is Japanese: switch the device's input source to English (Ctrl+Space) and run again");
+            output.WriteLine("  -> the text is Japanese: switch the device's input source (Ctrl+Space) to the language of the keyboard layout (English for US) and run again");
         }
 
-        // 2. Symbols: their keys differ between US and JIS.
+        // 2. Symbols: their keys differ between the layouts, and a layout may have none for some (< and > on Spanish
+        // (Mexico)).
         before = CurrentText();
-        await sink.TypeAsync(Symbols, layout, pressed: _ => EnsureInFront(), cancellationToken: ct).ConfigureAwait(false);
+        var expected = Typable(Symbols, layout);
+        await sink.TypeAsync(expected, layout, pressed: _ => EnsureInFront(), cancellationToken: ct).ConfigureAwait(false);
         await SettleAsync(ct).ConfigureAwait(false);
         var symbols = Typed(before, CurrentText());
-        var symbolCheck = Compare(SymbolsCheck, Symbols, symbols);
+        var symbolCheck = Compare(SymbolsCheck, expected, symbols);
         HidKeyboardLayout? likely = null;
-        if (!symbolCheck.Ok && !japanese)
+        if (!(checks[^1].Ok && symbolCheck.Ok) && !japanese)
         {
-            var other = layout == HidKeyboardLayout.Us ? HidKeyboardLayout.Jis : HidKeyboardLayout.Us;
-            var predicted = Predict(Symbols, layout, other);
-            if (Distance(Normalize(symbols), predicted) < Distance(Normalize(symbols), Symbols))
+            // The letters as well: German has y and z the other way round.
+            likely = Recognize(Letters + expected, letters + symbols, layout, OtherLayouts);
+            if (likely is { } other)
             {
-                likely = other;
-                output.WriteLine($"  -> the symbols look like a device set to {other} (the app assumes {layout})");
+                output.WriteLine($"  -> the text looks like a device that reads the keys as {other} (they were sent as {layout})");
             }
         }
 
@@ -234,13 +238,56 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         var chars = new List<char>();
         foreach (var c in text)
         {
-            if (HidKeyboard.TryMap(c, assumed, out var key) && HidKeyboard.TryChar(key, actual, out var typed))
+            if (!HidKeyboard.TryMapPresses(c, assumed, out var first, out var second))
             {
-                chars.Add(typed);
+                continue;
+            }
+
+            foreach (var key in second is { } next ? [first, next] : (HidKey[])[first])
+            {
+                if (HidKeyboard.TryChar(key, actual, out var typed))
+                {
+                    chars.Add(typed);
+                }
             }
         }
 
         return new string([.. chars]);
+    }
+
+    /// <summary><paramref name="text"/> without the characters that <paramref name="layout"/> has no key for.</summary>
+    public static string Typable(string text, HidKeyboardLayout layout)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return string.Concat(text.Where(c => HidKeyboard.TryMapPresses(c, layout, out _, out _)));
+    }
+
+    /// <summary>
+    /// The layout a device seems to use when <paramref name="got"/> arrived for <paramref name="sent"/>, typed with the
+    /// keys of <paramref name="assumed"/>: the one of <paramref name="candidates"/> whose text is closest. Null when
+    /// <paramref name="sent"/> itself is at least as close, or when two are equally close. Only the closest, not an exact
+    /// match: symbols typed in a row meet the device's dead keys and combine.
+    /// </summary>
+    public static HidKeyboardLayout? Recognize(string sent, string got, HidKeyboardLayout assumed, IEnumerable<HidKeyboardLayout> candidates)
+    {
+        ArgumentNullException.ThrowIfNull(candidates);
+        var text = Normalize(got);
+        var best = Distance(text, sent);
+        HidKeyboardLayout? likely = null;
+        foreach (var layout in candidates.Where(l => l != assumed).Distinct())
+        {
+            var distance = Distance(text, Normalize(Predict(sent, assumed, layout)));
+            if (distance < best)
+            {
+                (best, likely) = (distance, layout);
+            }
+            else if (distance == best)
+            {
+                likely = null;
+            }
+        }
+
+        return likely;
     }
 
     /// <summary>What was added to <paramref name="before"/> (the whole text if it was replaced).</summary>
@@ -251,11 +298,11 @@ public sealed class KeyboardProbe(IKeyboardSink sink, ProbeServer server, TextWr
         return after.StartsWith(before, StringComparison.Ordinal) ? after[before.Length..] : after;
     }
 
-    /// <summary>Undoes iOS's smart punctuation (curly quotes) so plain ASCII can be compared.</summary>
+    /// <summary>Undoes iOS's smart punctuation (curly quotes, also the low German ones) so plain ASCII can be compared.</summary>
     public static string Normalize(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
-        return text.Replace('‘', '\'').Replace('’', '\'').Replace('“', '"').Replace('”', '"').Replace("\r\n", "\n", StringComparison.Ordinal);
+        return text.Replace('‘', '\'').Replace('’', '\'').Replace('“', '"').Replace('”', '"').Replace('‚', '\'').Replace('„', '"').Replace("\r\n", "\n", StringComparison.Ordinal);
     }
 
     /// <summary>Kana, kanji or full-width forms: the device converted the keys as Japanese.</summary>

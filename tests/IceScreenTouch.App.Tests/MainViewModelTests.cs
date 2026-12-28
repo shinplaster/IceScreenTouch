@@ -401,6 +401,25 @@ public sealed class MainViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task TheKeyboardLayoutOfTheDeviceIsChosenInTheForm()
+    {
+        Assert.Equal(["us", "de", "es", "es-mx"], _vm.DeviceKeyboards.Select(k => k.Id));
+        Assert.Equal("us", _vm.DeviceKeyboard.Id);
+        _vm.DeviceKeyboard = null!; // what an emptied combo box writes
+        Assert.Equal("us", _vm.DeviceKeyboard.Id);
+
+        _vm.DeviceKeyboard = _vm.DeviceKeyboards[1];
+        Assert.True(_vm.SettingsDirty);
+        await _vm.ApplySettingsCommand.Last;
+        _vm.ApplySettingsCommand.Execute(null);
+        await _vm.ApplySettingsCommand.Last;
+
+        Assert.Equal("de", _store.Load(out _).DeviceKeyboard);
+        Assert.Equal("de", _vm.DeviceKeyboard.Id);
+        Assert.False(_vm.SettingsDirty);
+    }
+
+    [Fact]
     public void OnlySessionSettingsNeedARestart()
     {
         var s = new AppSettings();
@@ -409,6 +428,7 @@ public sealed class MainViewModelTests : IDisposable
         Assert.True(AppSettings.NeedsRestart(s, s with { WheelStepPercent = 9 }));
         Assert.True(AppSettings.NeedsRestart(s, s with { DryRun = true }));
         Assert.True(AppSettings.NeedsRestart(s, s with { KeyboardInput = false }));
+        Assert.True(AppSettings.NeedsRestart(s, s with { DeviceKeyboard = "de" }));
     }
 
     [Theory]

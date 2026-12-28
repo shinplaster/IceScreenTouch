@@ -184,6 +184,22 @@ public sealed partial class LocalizationTests
     }
 
     [Theory]
+    [InlineData("en-US", "Spanish (Spain)")]
+    [InlineData("ja-JP", "スペイン語（スペイン）")]
+    public void DeviceKeyboardsHaveTextInEveryLanguage(string culture, string spanish)
+    {
+        using var _ = new UiCulture(culture);
+
+        Assert.All(DeviceKeyboardChoice.All, c => Assert.NotEqual(c.Id, c.Name));
+        Assert.Equal(spanish, DeviceKeyboardChoice.Find("es")!.ToString());
+        Assert.Contains(spanish, Loc.Format(Strings.FormatKeysLayoutHint, spanish), StringComparison.Ordinal);
+
+        // The English hints follow another sentence, so they start with a space; the Japanese ones do not.
+        Assert.Equal(culture == "en-US", Strings.FormatKeysLayoutHint[0] == ' ');
+        Assert.Equal(culture == "en-US", Strings.KeysJapaneseHint[0] == ' ');
+    }
+
+    [Theory]
     [InlineData(null, null)]
     [InlineData("", null)]
     [InlineData("ja", "ja")]

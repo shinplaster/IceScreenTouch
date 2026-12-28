@@ -28,7 +28,7 @@ How the text of IceScreen Touch is translated and kept in step. English is the s
 2. Record it:
 
    ```
-   dotnet run --project tools/IceScreenTouch.Translations -- accept app ja KeysLayoutHint HintPair
+   dotnet run --project tools/IceScreenTouch.Translations -- accept app ja KeysJapaneseHint HintPair
    dotnet run --project tools/IceScreenTouch.Translations -- accept guide ja typing
    ```
 

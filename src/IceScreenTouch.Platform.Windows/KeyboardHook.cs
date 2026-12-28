@@ -16,6 +16,7 @@ public sealed class KeyboardHook : IDisposable
 {
     private readonly KeyboardForwarder _forwarder;
     private readonly HookProc _proc; // kept alive: the OS holds a pointer to it
+    private readonly WinEventProc _foreground; // this one too
     private readonly ManualResetEventSlim _ready = new();
     private Thread? _thread;
     private volatile uint _threadId;
@@ -29,9 +30,12 @@ public sealed class KeyboardHook : IDisposable
         ArgumentNullException.ThrowIfNull(forwarder);
         _forwarder = forwarder;
         _proc = Callback;
+        _foreground = OnForegroundChanged;
     }
 
     private delegate nint HookProc(int code, nint wParam, nint lParam);
+
+    private delegate void WinEventProc(nint watch, uint eventId, nint window, int objectId, int childId, uint thread, uint time);
 
     /// <summary>The forwarder the hook feeds.</summary>
     public KeyboardForwarder Forwarder => _forwarder;
@@ -69,11 +73,16 @@ public sealed class KeyboardHook : IDisposable
     }
 
     /// <summary>
-    /// The character the keyboard layout of the focused window types for <paramref name="vk"/> with only Shift
-    /// considered (no Ctrl, Alt or Caps Lock), or null for a non-character or dead key. Leaves the keyboard state
-    /// alone (ToUnicodeEx flag 4, Windows 10 1607 and later).
+    /// What the keyboard layout of the focused window types for <paramref name="vk"/> with only Shift and AltGr
+    /// considered (no Ctrl or Alt alone, no Caps Lock), or null for a key that types nothing. Leaves the keyboard state
+    /// alone (ToUnicodeEx flag 4, Windows 10 1607 and later), so a dead key does not wait in Windows. The buffer gets the
+    /// symbol of a dead key.
     /// </summary>
-    public static unsafe char? ToChar(int vk, int scanCode, bool shift)
+    public static PcCharacter? ToChar(int vk, int scanCode, bool shift, bool altGr) =>
+        ToChar(vk, scanCode, shift, altGr, ForegroundLayout());
+
+    /// <summary><inheritdoc cref="ToChar(int, int, bool, bool)"/></summary>
+    internal static unsafe PcCharacter? ToChar(int vk, int scanCode, bool shift, bool altGr, nint layout)
     {
         var state = stackalloc byte[256];
         if (shift)
@@ -81,22 +90,52 @@ public sealed class KeyboardHook : IDisposable
             state[VirtualKeys.Shift] = 0x80;
         }
 
+        if (altGr)
+        {
+            state[VirtualKeys.Control] = 0x80;
+            state[VirtualKeys.Menu] = 0x80;
+        }
+
         var buffer = stackalloc char[4];
-        var layout = GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), out _));
         var n = ToUnicodeEx((uint)vk, (uint)scanCode, state, buffer, 4, ToUnicodeNoStateChange, layout);
-        return n == 1 && !char.IsControl(buffer[0]) ? buffer[0] : null;
+        return n is 1 or < 0 && !char.IsControl(buffer[0]) ? new PcCharacter(buffer[0], Dead: n < 0) : null;
     }
 
-    private void Run() => RunHookLoop(
-        () => SetWindowsHookEx(WhKeyboardLl, Marshal.GetFunctionPointerForDelegate(_proc), GetModuleHandle(null), 0),
-        id => _threadId = id,
-        (hook, error) =>
+    /// <summary>The keyboard layout of the focused window is Korean.</summary>
+    public static bool IsKoreanLayout() => IsKorean(ForegroundLayout());
+
+    /// <summary>The language (the low word) of a keyboard layout handle is Korean.</summary>
+    internal static bool IsKorean(nint layout) => ((long)layout & 0xFFFF) == 0x0412;
+
+    private static nint ForegroundLayout() => GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), out _));
+
+    private void Run()
+    {
+        nint watch = 0;
+        RunHookLoop(
+            () =>
+            {
+                // Best effort, on this thread because its message loop delivers the events: without it, only a dead key
+                // followed by another window and back again keeps its accent.
+                watch = SetWinEventHook(EventSystemForeground, EventSystemForeground, 0, Marshal.GetFunctionPointerForDelegate(_foreground), 0, 0, WinEventOutOfContext);
+                return SetWindowsHookEx(WhKeyboardLl, Marshal.GetFunctionPointerForDelegate(_proc), GetModuleHandle(null), 0);
+            },
+            id => _threadId = id,
+            (hook, error) =>
+            {
+                _hook = hook;
+                _error = error;
+                _ready.Set();
+            },
+            () => _stopping);
+        if (watch != 0)
         {
-            _hook = hook;
-            _error = error;
-            _ready.Set();
-        },
-        () => _stopping);
+            _ = UnhookWinEvent(watch);
+        }
+    }
+
+    private void OnForegroundChanged(nint watch, uint eventId, nint window, int objectId, int childId, uint thread, uint time) =>
+        _forwarder.DropPendingDeadKey();
 
     private nint Callback(int code, nint wParam, nint lParam)
     {
