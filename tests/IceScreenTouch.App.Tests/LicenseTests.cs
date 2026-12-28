@@ -176,6 +176,17 @@ public sealed class LicenseLinesTests
         Assert.StartsWith("Nov 9, 2:00", english, StringComparison.Ordinal);
     }
 
+    // The code of the settings form ("de") and the display languages of Windows ("de-DE").
+    [Theory]
+    [InlineData("de", "9. Nov., 14:00")]
+    [InlineData("de-DE", "9. Nov., 14:00")]
+    public void TheEndIsWrittenTheWayOfEachLanguage(string culture, string expected)
+    {
+        var end = new DateTimeOffset(2026, 11, 9, 5, 0, 0, TimeSpan.Zero); // 14:00 in Tokyo
+
+        Assert.Equal(expected, LicenseLines.Until(end, Tokyo, CultureInfo.GetCultureInfo(culture)));
+    }
+
     [Fact]
     public void OneHourAndOneMinuteUseTheSingularInEnglish()
     {

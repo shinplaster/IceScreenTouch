@@ -75,8 +75,8 @@ public static class AppLanguage
     public static bool IsAiTranslated(string code) => !CheckedByAPerson.Contains(code, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Uses <paramref name="code"/> for the text of every thread (null = keep the OS display language). Number
-    /// and date formats stay those of the OS.
+    /// Uses <paramref name="code"/> for the text of every thread (null = keep the OS display language). The date in the text
+    /// follows it (<see cref="ViewModels.LicenseLines.Until"/>); the number format stays that of the OS (<see cref="Loc.Format"/>).
     /// </summary>
     public static void Apply(string? code)
     {
