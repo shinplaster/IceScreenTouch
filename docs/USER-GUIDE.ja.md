@@ -1,6 +1,6 @@
 # IceScreen Touch の使い方
 
-[English](USER-GUIDE.md) | [Deutsch](USER-GUIDE.de.md) | [Español](USER-GUIDE.es.md)
+[English](USER-GUIDE.md) | [Deutsch](USER-GUIDE.de.md) | [Español](USER-GUIDE.es.md) | [한국어](USER-GUIDE.ko.md)
 
 IceScreen Touch は、PC に映した iPhone の画面（ミラー画面）をマウスとキーボードで操作するためのソフトです。PC が Bluetooth のタッチ入力機器とキーボードのふりをして、ミラー画面の上のクリックやドラッグを iPhone へのタッチとして、打ったキーを iPhone のキーボード入力として送ります。
 

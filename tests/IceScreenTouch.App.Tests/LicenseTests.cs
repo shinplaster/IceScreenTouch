@@ -183,6 +183,8 @@ public sealed class LicenseLinesTests
     [InlineData("en-GB", "9 Nov, 14:00")]
     [InlineData("es", "9 nov, 14:00")]
     [InlineData("es-MX", "9 nov, 14:00")]
+    [InlineData("ko", "11월 9일 오후 2:00")]
+    [InlineData("ko-KR", "11월 9일 오후 2:00")]
     public void TheEndIsWrittenTheWayOfEachLanguage(string culture, string expected)
     {
         var end = new DateTimeOffset(2026, 11, 9, 5, 0, 0, TimeSpan.Zero); // 14:00 in Tokyo

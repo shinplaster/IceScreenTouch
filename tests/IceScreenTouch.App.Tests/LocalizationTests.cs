@@ -133,6 +133,7 @@ public sealed partial class LocalizationTests
     [InlineData("de-AT", "de")]
     [InlineData("es-MX", "es")]
     [InlineData("es-419", "es")]
+    [InlineData("ko-KR", "ko")]
     [InlineData("fr-FR", "en")]
     [InlineData("", "en")]
     public void ACultureGetsTheLanguageOfItsText(string culture, string expected)

@@ -36,6 +36,7 @@ public static class AppInfo
         ["ja"] = ("USER-GUIDE.ja.md", "受信ソフトを入れる"),
         ["de"] = ("USER-GUIDE.de.md", "installing-an-airplay-receiver"),
         ["es"] = ("USER-GUIDE.es.md", "installing-an-airplay-receiver"),
+        ["ko"] = ("USER-GUIDE.ko.md", "installing-an-airplay-receiver"),
     };
 
     private const string LicenseResource = "IceScreenTouch.App.LICENSE.txt";
