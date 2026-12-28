@@ -1,6 +1,6 @@
 # IceScreen Touch verwenden
 
-[English](USER-GUIDE.md) | [日本語](USER-GUIDE.ja.md)
+[English](USER-GUIDE.md) | [日本語](USER-GUIDE.ja.md) | [Español](USER-GUIDE.es.md)
 
 *Diese Anleitung wurde von einer KI aus dem Englischen übersetzt und kann Fehler enthalten. Wenn etwas unklar ist, richten Sie sich bitte nach der [englischen Anleitung](USER-GUIDE.md). Bitte melden Sie Fehler in einem [GitHub-Issue](https://github.com/shinplaster/IceScreenTouch/issues). Issues sind öffentlich; geben Sie dort deshalb keine persönlichen Daten an.*
 

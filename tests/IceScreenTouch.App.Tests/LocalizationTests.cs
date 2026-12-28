@@ -131,6 +131,8 @@ public sealed partial class LocalizationTests
     [InlineData("ja-JP", "ja")]
     [InlineData("de", "de")]
     [InlineData("de-AT", "de")]
+    [InlineData("es-MX", "es")]
+    [InlineData("es-419", "es")]
     [InlineData("fr-FR", "en")]
     [InlineData("", "en")]
     public void ACultureGetsTheLanguageOfItsText(string culture, string expected)

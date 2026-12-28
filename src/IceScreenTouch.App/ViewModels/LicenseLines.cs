@@ -56,8 +56,9 @@ public static class LicenseLines
         culture = AppLanguage.DatesOf(culture);
         var format = culture.DateTimeFormat;
 
-        // "MMMM d" becomes "MMM d"; Japanese, Chinese and Korean have no month names to shorten.
-        var day = local.ToString(format.MonthDayPattern.Replace("MMMM", "MMM", StringComparison.Ordinal), culture);
+        // "MMMM d" becomes "MMM d"; Japanese, Chinese and Korean have no month names to shorten. Spanish writes "9 de noviembre"
+        // but "9 nov".
+        var day = local.ToString(format.MonthDayPattern.Replace("'de' MMMM", "MMM", StringComparison.Ordinal).Replace("MMMM", "MMM", StringComparison.Ordinal), culture);
         var time = local.ToString(format.ShortTimePattern, culture);
         var space = culture.TwoLetterISOLanguageName is "ja" or "zh" or "ko" ? " " : ", ";
         return day + space + time;

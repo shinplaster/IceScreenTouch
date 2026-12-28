@@ -33,6 +33,7 @@
     <Resource Language="en-US" />
     <Resource Language="ja-JP" />
     <Resource Language="de-DE" />
+    <Resource Language="es-ES" />
   </Resources>
 
   <Applications>
