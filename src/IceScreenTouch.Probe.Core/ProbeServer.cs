@@ -165,6 +165,9 @@ public sealed class ProbeServer : IAsyncDisposable
         }
     }
 
+    /// <summary>The time now on the clock that stamps the events (<see cref="ProbeEvent.T"/>).</summary>
+    internal double Now() => _clock();
+
     /// <summary>The port actually listened on (useful when 0 was requested).</summary>
     public int Port { get; private set; }
 
