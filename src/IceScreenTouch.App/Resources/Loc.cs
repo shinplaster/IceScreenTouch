@@ -57,7 +57,15 @@ public static class AppLanguage
     /// The supported language whose text <paramref name="uiCulture"/> gets: itself or the nearest parent (<c>ja</c> for
     /// <c>ja-JP</c>), English for the rest. The same steps as the resource lookup.
     /// </summary>
-    public static string Of(CultureInfo uiCulture)
+    public static string Of(CultureInfo uiCulture) => Find(uiCulture) ?? "en";
+
+    /// <summary>
+    /// The culture for the dates in the text that <paramref name="uiCulture"/> gets: itself (with its region, so that <c>en-GB</c>
+    /// keeps its own form), or English when the app has no text in that language and shows English.
+    /// </summary>
+    public static CultureInfo DatesOf(CultureInfo uiCulture) => Find(uiCulture) is null ? CultureInfo.GetCultureInfo("en") : uiCulture;
+
+    private static string? Find(CultureInfo uiCulture)
     {
         ArgumentNullException.ThrowIfNull(uiCulture);
         for (var culture = uiCulture; culture.Name.Length > 0; culture = culture.Parent)
@@ -68,7 +76,7 @@ public static class AppLanguage
             }
         }
 
-        return "en";
+        return null;
     }
 
     /// <summary>True when the text of the language <paramref name="code"/> was translated by AI: the settings tab then says so.</summary>

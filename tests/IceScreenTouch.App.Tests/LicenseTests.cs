@@ -180,11 +180,21 @@ public sealed class LicenseLinesTests
     [Theory]
     [InlineData("de", "9. Nov., 14:00")]
     [InlineData("de-DE", "9. Nov., 14:00")]
+    [InlineData("en-GB", "9 Nov, 14:00")]
     public void TheEndIsWrittenTheWayOfEachLanguage(string culture, string expected)
     {
         var end = new DateTimeOffset(2026, 11, 9, 5, 0, 0, TimeSpan.Zero); // 14:00 in Tokyo
 
         Assert.Equal(expected, LicenseLines.Until(end, Tokyo, CultureInfo.GetCultureInfo(culture)));
+    }
+
+    [Fact]
+    public void ALanguageWithoutTextGetsTheEnglishDateLikeTheTextAroundIt()
+    {
+        var french = LicenseLines.Until(Now, Tokyo, CultureInfo.GetCultureInfo("fr-FR"));
+
+        Assert.StartsWith("Nov 8, 2:00", french, StringComparison.Ordinal);
+        Assert.Equal(LicenseLines.Until(Now, Tokyo, CultureInfo.GetCultureInfo("en")), french);
     }
 
     [Fact]
