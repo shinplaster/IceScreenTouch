@@ -270,7 +270,7 @@
   <data name="FormatKeysLatency" xml:space="preserve"><value> Una tecla tarda {0:0} ms (mediana) en llegar a la página.</value></data>
   <data name="FormatKeysLayoutHint" xml:space="preserve"><value> Parece que el dispositivo lee las teclas con la distribución “{0}”: elígela en “Distribución del teclado en el dispositivo”, en la pestaña “Ajustes”, y repite la prueba.</value></data>
   <data name="KeysJapaneseHint" xml:space="preserve"><value> El dispositivo está escribiendo en japonés: con Ctrl+Espacio en la ventana de duplicación o con el teclado en pantalla, cambia al idioma elegido en “Distribución del teclado en el dispositivo” (inglés si es EE. UU.) y repite la prueba.</value></data>
-  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Las letras llegaron, pero la barra espaciadora o las flechas no llegaron a la página: desactiva Acceso total mediante teclado en el dispositivo (Ajustes (Configuración) &gt; Accesibilidad &gt; Teclados y escritura, o Teclados en versiones anteriores) y repite la prueba.</value></data>
+  <data name="KeysNavigationTakenHint" xml:space="preserve"><value> Las letras llegaron, pero la barra espaciadora o las flechas no llegaron a la página: desactiva Acceso total mediante teclado (Acceso total con teclado) en el dispositivo (Ajustes (Configuración) &gt; Accesibilidad &gt; Teclados y escritura, o Teclados en versiones anteriores) y repite la prueba.</value></data>
   <data name="TouchFailedNone" xml:space="preserve"><value>Prueba no superada: ningún toque llegó a la página. En el iPhone, comprueba que Ajustes (Configuración) &gt; Accesibilidad &gt; Zoom esté activado y que la página esté en primer plano.</value></data>
   <data name="FormatTouchLatency" xml:space="preserve"><value> (latencia mediana: {0:0} ms)</value></data>
   <data name="FormatTouchPassed" xml:space="preserve"><value>Prueba superada: los toques llegan 1:1 a la pantalla{0}.</value></data>
@@ -278,9 +278,9 @@
   <data name="FormatTouchFailed" xml:space="preserve"><value>Comprobaciones no superadas: {0}{1}. Sostén el iPhone en vertical, deja la página en primer plano, no lo toques y vuelve a intentarlo.</value></data>
   <data name="FormatLatencyRange" xml:space="preserve"><value>mediana {0:0} ms ({1:0}–{2:0}, {3} veces)</value></data>
   <data name="LatencyPress" xml:space="preserve"><value>Pulsar → se ve en el PC</value></data>
-  <data name="LatencyTouchPart" xml:space="preserve"><value>  parte del toque</value></data>
+  <data name="LatencyTouchPart" xml:space="preserve"><value>  de ese tiempo: toque</value></data>
   <data name="FormatLatencyTouchDetail" xml:space="preserve"><value>{0} (Bluetooth y entrada de iOS)</value></data>
-  <data name="LatencyPicturePart" xml:space="preserve"><value>  parte de la imagen</value></data>
+  <data name="LatencyPicturePart" xml:space="preserve"><value>  de ese tiempo: imagen</value></data>
   <data name="FormatLatencyPictureDetail" xml:space="preserve"><value>{0} (pantalla del iPhone → receptor → pantalla del PC)</value></data>
   <data name="LatencyRelease" xml:space="preserve"><value>Soltar → se ve en el PC</value></data>
   <data name="LatencyResolution" xml:space="preserve"><value>Resolución de la medición</value></data>
@@ -303,7 +303,7 @@
   <data name="LabelTarget" xml:space="preserve"><value>Enviar a</value></data>
   <data name="TipTarget" xml:space="preserve"><value>Los toques y las teclas van a un solo dispositivo. Automático: el que aparece en la ventana de duplicación o, si no se sabe cuál es, el último que se conectó.</value></data>
   <data name="TargetAuto" xml:space="preserve"><value>Automático</value></data>
-  <data name="TargetUnnamed" xml:space="preserve"><value>(dispositivo sin nombre)</value></data>
+  <data name="TargetUnnamed" xml:space="preserve"><value>Dispositivo sin nombre</value></data>
   <data name="FormatTargetNotConnected" xml:space="preserve"><value>{0} (no conectado)</value></data>
   <data name="FormatTargetChosen" xml:space="preserve"><value>Enviando a {0}, el dispositivo que elegiste.</value></data>
   <data name="FormatTargetMirrored" xml:space="preserve"><value>Enviando a {0}, el dispositivo que aparece en la ventana de duplicación.</value></data>
