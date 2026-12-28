@@ -35,7 +35,7 @@ public sealed class HeadlessWindows : IDisposable
 
     /// <summary>Found by name by <see cref="HeadlessUnitTestSession"/>.</summary>
     public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>().UseSkia().UseHarfBuzz().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        AppBuilder.Configure<App>().With(AppFonts.Options).UseSkia().UseHarfBuzz().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
     public void Dispose() => Session.Dispose();
 }
@@ -95,7 +95,7 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
 
     private static async Task<List<string>> MeasureAsync(string culture, int longer)
     {
-        using var ui = new UiCulture(culture); // the dates
+        using var ui = new AppCulture(culture); // the dates
         using var texts = new TestTexts(CultureInfo.CurrentUICulture, longer);
         var found = new List<string>();
         foreach (var scene in Enum.GetValues<Scene>())
@@ -273,6 +273,12 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
             // The receivers and the firewall are looked up on other threads.
             await TestWait.UntilAsync(() => _vm.Probe!.Firewall == _probe.Firewall && (FindsReceivers(scene) ? _vm.Setup.Receivers.Count > 0 : _vm.Setup.NoReceivers), "the receivers and the firewall");
             Assert.Equal(scene is Scene.Setup or Scene.InUse, _vm.IsTrial);
+            if (_license.Current.Expiration is { } end)
+            {
+                // The culture here is the one MeasureAsync set; the line was written by work posted to the UI thread.
+                Assert.Contains(LicenseLines.Until(end, TimeZoneInfo.Local, CultureInfo.CurrentUICulture), _vm.TrialText, StringComparison.Ordinal);
+            }
+
             Assert.Equal(scene == Scene.Expired, _vm.IsExpired);
             Assert.Equal(scene == Scene.Trouble, _vm.ApiLicenseUnknown);
             Assert.True(_vm.HasPurchaseMessage);
@@ -348,8 +354,25 @@ public sealed class LayoutOverflowTests(HeadlessWindows headless)
     }
 
     /// <summary>
-    /// While it lives, the app's texts are in one language on every thread (work posted to the UI thread does not take the test's
-    /// culture along) and longer by a percentage (German is up to 30 % longer than English).
+    /// While it lives, every thread uses one language, set the way the app sets it. <see cref="UiCulture"/> is not enough here: work
+    /// posted to the UI thread does not take the test's culture along, and the trial line then had a Japanese date in every language.
+    /// </summary>
+    private sealed class AppCulture : IDisposable
+    {
+        private readonly CultureInfo? _everyThread = CultureInfo.DefaultThreadCurrentUICulture;
+        private readonly CultureInfo _here = CultureInfo.CurrentUICulture;
+
+        public AppCulture(string code) => AppLanguage.Apply(code);
+
+        public void Dispose()
+        {
+            CultureInfo.DefaultThreadCurrentUICulture = _everyThread;
+            CultureInfo.CurrentUICulture = _here;
+        }
+    }
+
+    /// <summary>
+    /// While it lives, the app's texts are in one language and longer by a percentage (German is up to 30 % longer than English).
     /// </summary>
     private sealed class TestTexts : ResourceManager, IDisposable
     {

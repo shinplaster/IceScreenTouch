@@ -89,5 +89,6 @@ internal static class Program
     private static AppBuilder BuildAvaloniaApp(AppServices? services) =>
         AppBuilder.Configure(() => new App.App { Services = services })
             .UsePlatformDetect()
+            .With(AppFonts.Options)
             .LogToTrace();
 }

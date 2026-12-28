@@ -32,7 +32,7 @@ public static class AppLanguage
     /// The languages the app has text for (English is the neutral resources). The tests, the self-check and tools/publish.ps1
     /// (which reads this line) go through this list; docs/translation/README.md says what else a new language needs.
     /// </summary>
-    public static IReadOnlyList<string> Supported { get; } = ["en", "ja"];
+    public static IReadOnlyList<string> Supported { get; } = ["en", "ja", "de", "es", "ko"];
 
     // The languages whose text a person wrote or checked. Every other language is an AI translation and says so.
     private static readonly string[] CheckedByAPerson = ["en", "ja"];
@@ -43,6 +43,9 @@ public static class AppLanguage
         new(null, Strings.LanguageAuto),
         new("en", "English"),
         new("ja", "日本語"),
+        new("de", "Deutsch"),
+        new("es", "Español"),
+        new("ko", "한국어"),
     ];
 
     /// <summary>A supported code, or null (automatic) for anything else.</summary>
@@ -56,7 +59,15 @@ public static class AppLanguage
     /// The supported language whose text <paramref name="uiCulture"/> gets: itself or the nearest parent (<c>ja</c> for
     /// <c>ja-JP</c>), English for the rest. The same steps as the resource lookup.
     /// </summary>
-    public static string Of(CultureInfo uiCulture)
+    public static string Of(CultureInfo uiCulture) => Find(uiCulture) ?? "en";
+
+    /// <summary>
+    /// The culture for the dates in the text that <paramref name="uiCulture"/> gets: itself (with its region, so that <c>en-GB</c>
+    /// keeps its own form), or English when the app has no text in that language and shows English.
+    /// </summary>
+    public static CultureInfo DatesOf(CultureInfo uiCulture) => Find(uiCulture) is null ? CultureInfo.GetCultureInfo("en") : uiCulture;
+
+    private static string? Find(CultureInfo uiCulture)
     {
         ArgumentNullException.ThrowIfNull(uiCulture);
         for (var culture = uiCulture; culture.Name.Length > 0; culture = culture.Parent)
@@ -67,15 +78,15 @@ public static class AppLanguage
             }
         }
 
-        return "en";
+        return null;
     }
 
     /// <summary>True when the text of the language <paramref name="code"/> was translated by AI: the settings tab then says so.</summary>
     public static bool IsAiTranslated(string code) => !CheckedByAPerson.Contains(code, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Uses <paramref name="code"/> for the text of every thread (null = keep the OS display language). Number
-    /// and date formats stay those of the OS.
+    /// Uses <paramref name="code"/> for the text of every thread (null = keep the OS display language). The date in the text
+    /// follows it (<see cref="ViewModels.LicenseLines.Until"/>); the number format stays that of the OS (<see cref="Loc.Format"/>).
     /// </summary>
     public static void Apply(string? code)
     {

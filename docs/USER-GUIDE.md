@@ -1,6 +1,6 @@
 # Using IceScreen Touch
 
-[日本語](USER-GUIDE.ja.md)
+[日本語](USER-GUIDE.ja.md) | [Deutsch](USER-GUIDE.de.md) | [Español](USER-GUIDE.es.md) | [한국어](USER-GUIDE.ko.md)
 
 IceScreen Touch lets you control an iPhone from its mirrored screen on a Windows PC, with the mouse and the keyboard. The PC poses as a Bluetooth touch input device and keyboard: clicks and drags on the mirrored screen go to the iPhone as touches, and the keys you type go to it as keyboard input.
 
@@ -63,7 +63,7 @@ IceScreen Touch does not receive the video. A separate program, an AirPlay recei
 - Run **only one** receiver at a time. Several receivers running together can get in each other's way, and it is not guaranteed to work. In a test, with UxPlay running together with LonelyScreen and Reflector 4, the iPhone's Screen Mirroring list showed only "LonelyScreen" and the PC's name; UxPlay's name was missing until the other two were closed.
 - The iPhone and the PC must be on the same network.
 - Each receiver shows its own entry in the iPhone's list (Control Center > Screen Mirroring). The name is given in its section below.
-- In IceScreen Touch, the **Status** tab lists the receivers on this PC under "AirPlay receivers on this PC": the ones installed in their usual folders and the ones that are running. Press **Start** to start one, then **Use** so that IceScreen Touch follows it (IceScreen Touch restarts its session). The list updates by itself, or press **Search again**. A receiver installed in another folder appears only while it is running. **How to install a receiver**, under the list, opens this chapter on GitHub in the language IceScreen Touch shows (English or Japanese).
+- In IceScreen Touch, the **Status** tab lists the receivers on this PC under "AirPlay receivers on this PC": the ones installed in their usual folders and the ones that are running. Press **Start** to start one, then **Use** so that IceScreen Touch follows it (IceScreen Touch restarts its session). The list updates by itself, or press **Search again**. A receiver installed in another folder appears only while it is running. **How to install a receiver**, under the list, opens this chapter on GitHub in the language IceScreen Touch shows.
 - AirServer from the Microsoft Store can be followed only by IceScreen Touch **0.2.0 or later**. From 0.2.0, 5KPlayer and Reflector 4 are in the receiver list, and dragging over the picture does not move their window.
 
 **At a glance**
@@ -159,13 +159,36 @@ While the mirror window is in front, the keys you type on the PC reach the iPhon
 |---|---|
 | Letters, digits, symbols, Enter, Backspace, Tab, Esc, arrows, Delete | The same |
 | Ctrl + key | ⌘ + key (Ctrl+A selects all, Ctrl+C / Ctrl+V copy and paste, Ctrl+Z undoes) |
-| Ctrl + Space, Zenkaku/Hankaku | Switch the input source (for example English ⇄ Japanese) |
-| Anything with Alt or the Windows key, F1–F12, volume and media keys | Not sent: Windows keeps them (Alt+Tab and so on) |
+| Ctrl + Space, Zenkaku/Hankaku | Switch the input source (for example English ⇄ Japanese; for Korean, see below) |
+| AltGr + key, or an accent key (´, ^ and so on) and then a letter | The character this types on the PC, such as @, € or é, if the layout chosen under "Keyboard layout on the device" has it (IceScreen Touch 0.6.0 or later; see [Keyboard layout on the device](#keyboard-layout-on-the-device)) |
+| Anything else with Alt or the Windows key, F1–F12, volume and media keys | Not sent: Windows keeps them (Alt+Tab and so on) |
 
 - **Japanese**: add the "**Japanese – Romaji**" keyboard in Settings > General > Keyboard > Keyboards on the iPhone ("Japanese – Kana" alone types Latin letters from a hardware keyboard). Switch to it with Ctrl+Space, type in romaji, press Space to convert and Enter to commit. The iPhone does the conversion. The switch cycles through the keyboards you added, so press Ctrl+Space again if it did not land on Japanese.
-- **Where the symbols are**: whether the PC's keyboard is US or JIS, the symbol you type on the PC is the one that appears (IceScreen Touch sends the keys as a US keyboard).
-- **Full Keyboard Access on an iPad**: while it is on, Space and the arrow keys do nothing (the iPad uses them itself). Turn it off in Settings > Accessibility > Keyboards.
+- **Korean**: add a Korean keyboard in Settings > General > Keyboard > Keyboards on the iPhone. Touch and hold the globe key on the on-screen keyboard and choose Korean. The iPhone combines what you type into Hangul (tested with an English keyboard layout on the PC). **To change between Hangul and Latin letters, use the same globe key** to choose Korean or English. If letters of the language before still appear, quit the app you are using and open it again (step 3 of [Keyboard layout on the device](#keyboard-layout-on-the-device) says how). Do not use Ctrl+Space for this: after you press it, the letters come out one by one (ㅇㅏㄴㄴㅕㅇ). Press it again to go back.
+- **Symbols**: the symbol you type on the PC is the one that appears, whether the PC's keyboard is US or JIS. With Korean selected on the iPhone, though, `` ` `` comes out as ₩. If German or Spanish is selected as the keyboard on the iPhone, choose that layout in IceScreen Touch first (0.6.0 or later; see [Keyboard layout on the device](#keyboard-layout-on-the-device)).
+- **Full Keyboard Access on an iPad**: while it is on, Space and the arrow keys do nothing (the iPad uses them itself). Turn it off in Settings > Accessibility > Keyboards & Typing ("Keyboards" on iPadOS 18).
 - **Typing in other programs**: keys are sent only while the mirror window is in front. To keep them on the PC, turn off "Send the keys typed in the mirror window to the device" in the **Settings** tab (Home and Ctrl+R still work).
+
+### Keyboard layout on the device
+
+This setting is in IceScreen Touch 0.6.0 or later. If you use only English, Japanese or Korean keyboards on the iPhone and the symbols come out right, leave it at US, the default.
+
+The iPhone reads the PC's keys with the layout of the keyboard language selected on the iPhone, so IceScreen Touch needs to know that layout. If the two do not match, symbols and some letters come out as other characters. For example, y and z are swapped if the setting is US and the keyboard on the iPhone is German. An iPad works the same way.
+
+| Keyboard language on the iPhone | "Keyboard layout on the device" |
+|---|---|
+| English, Japanese, Korean | US (English, Japanese, Korean) |
+| German | German |
+| Spanish (Spain) | Spanish (Spain) |
+| Spanish (Mexico) | Spanish (Mexico). `<` and `>` cannot be typed: this layout has no key for them |
+
+Other keyboards, such as English (UK) or the Spanish of other Latin American countries, have not been tested.
+
+1. On the iPhone, touch and hold the globe key on the on-screen keyboard and choose the language. If it is not listed, add it first in Settings > General > Keyboard > Keyboards.
+2. In the **Settings** tab of IceScreen Touch, choose the layout under "Keyboard layout on the device" and press "Save and apply".
+3. If characters of the language before still appear, quit the app you are using on the iPhone and open it again: open the app switcher, swipe the app up, then start it. In Safari, this was sometimes necessary. In Notes on an iPhone, changing from English to Korean worked without it. Other apps have not been tested.
+
+The setting does not change by itself. Choose again when you select another keyboard language on the iPhone, or when you control another device that uses another language. A character that the chosen layout does not have cannot be typed. With US, for example, the ä key types nothing on the iPhone, and ´ followed by e types only e. To check that the two match, use **Test typing** in [the Test tab](#the-test-tab).
 
 ## The Test tab
 
@@ -174,21 +197,23 @@ With a test page opened in Safari on the iPhone, IceScreen Touch can measure the
 - **Test touches**: whether taps at 9 points, a swipe and a pinch land 1:1 on the iPhone's screen.
 - **Measure scrolling**: how far and how smoothly the wheel scrolls.
 - **Measure latency**: the time from a press to the response on the PC screen, split into the touch part and the picture part. Keep the mirror window uncovered while it measures.
-- **Test typing**: whether letters, digits, symbols, Enter, arrows, Backspace and ⌘A / ⌘C / ⌘V typed into the page's box arrive as they should. After opening the page, **tap the box so the cursor is in it** (that starts the test). The iPhone's input must be English. If only the symbols come out as on a JIS layout, it asks you to set the device's hardware keyboard layout to QWERTY (US). If only Space and the arrows do not arrive, it asks you to turn off Full Keyboard Access. Japanese conversion is not tested.
+- **Test typing**: whether letters, digits, symbols, Enter, arrows, Backspace and ⌘A / ⌘C / ⌘V typed into the page's box arrive as they should. First select the keyboard language you type with on the iPhone and, in 0.6.0 or later, set [Keyboard layout on the device](#keyboard-layout-on-the-device) to match. With US, select English for the test, not Japanese or Korean (in 0.5.1 and earlier, always English). If you changed the keyboard language to or from German, Spanish or Korean, quit Safari and open it again. Then open the page and **tap the box so the cursor is in it** (that starts the test). From 0.6.0, if the characters that arrive fit another layout you can choose, the test tells you which one. If only Space and the arrows do not arrive, it asks you to turn off Full Keyboard Access. Japanese conversion and Hangul are not tested.
 
 ## Settings and logs
 
 - Settings: `settings.json` in the data folder (change them in the **Settings** tab). The data folder is `%LOCALAPPDATA%\IceScreenTouch`. The Store version may keep it inside its package folder instead (under `%LOCALAPPDATA%\Packages\`), because Windows redirects it when that folder did not exist yet; then the Store version and a build of your own keep separate settings. The **About** tab shows the folder and opens it.
-- Language: IceScreen Touch follows the Windows display language (Japanese for Japanese, English otherwise). You can also choose English or 日本語 under "Language" in the **Settings** tab; a new choice takes effect the next time IceScreen Touch starts.
+- Language: IceScreen Touch is available in English and Japanese, and from 0.6.0 also in German, Spanish and Korean. It follows the Windows display language; for any other language it uses English. You can also choose the language yourself under "Language" in the **Settings** tab; a new choice takes effect the next time IceScreen Touch starts.
+  - The German, Spanish and Korean texts, both in IceScreen Touch and in the user guide, were translated by AI and may contain mistakes. If you find one, please report it in a [GitHub issue](https://github.com/shinplaster/IceScreenTouch/issues). Issues are public, so do not include personal information. When IceScreen Touch shows one of these languages, the **Settings** tab also has a button for this.
 - Light or dark: IceScreen Touch follows the Windows app mode. You can also choose Light or Dark under "Appearance (light / dark)" in the **Settings** tab; it changes as soon as you press "Save and apply".
 - Logs: `logs\` in the data folder ("Open the log folder" in the **Log** tab)
 - Automation API: the **Settings** tab has a collapsible "Automation API" section, **off by default**. When you turn it on, scripts and AI agents on this PC can operate the connected iPhone or iPad the way you do with the mouse and keyboard (tap, swipe, type, screenshots of the mirror window, and reading the text on the screen). Only programs on this PC can reach it, and they need the token shown in that section. A script can do everything you can do on the device, so turn it on only for scripts you trust. It is available without a limit in the purchased Store version and in a build of your own. During the trial it works with a limit for the whole trial: 300 operations (taps, swipes, keys, Home and so on) and 300 screenshots or text readings, and a WebSocket connection stays open for at most 5 minutes; used counts do not come back. While the API is on, what is left is shown on the **Status** tab and under the switch in that section. Buying IceScreen Touch removes the limit. It does not work after the trial ends or while the Microsoft Store license cannot be checked. How to set it up and use it: [the Automation API guide](https://github.com/shinplaster/IceScreenTouch/blob/main/docs/API.md).
+  - Typing: from IceScreen Touch 0.6.0, text typed by scripts follows "Keyboard layout on the device" too.
   - Text on the screen (OCR): a script can read the text of the device's screen, find a text (or wait for it to appear), and tap a text by its words, for example "Wi-Fi", without working out its position from a screenshot. The included Python client and MCP server can do this too.
   - The text is recognized on this PC by the OCR built into Windows (Windows.Media.Ocr); IceScreen Touch makes no network connection to recognize it. The text goes only to the program that asked for it, and IceScreen Touch does not save it. As with a screenshot, Windows shows a colored border around the receiver window for about 2 seconds after each reading. When you use the included MCP server with an AI agent, the text it reads goes to the AI service you use, as screenshots do.
   - The languages are the OCR languages installed in Windows; the status API (`ocr.languages` in `GET /v1/status`) lists them.
   - Tip: on the home screen, tapping an app's name does not open the app (iOS opens it from its icon); move the tap onto the icon with `offset`, described in the Automation API guide.
 - Version and licenses: the **About** tab (version, the "License:" line that says whether this copy is in its trial, purchased or self-built, the open-source licenses, third-party software, data folder). When you report a problem, paste the text that "Copy version info" copies.
-- This guide: **User guide** in the **About** tab opens it on GitHub, in the language IceScreen Touch shows (English or Japanese).
+- This guide: **User guide** in the **About** tab opens it on GitHub, in the language IceScreen Touch shows.
 - The environment variable `ICESCREENTOUCH_DATA_DIR` moves the settings and logs to another folder.
 
 ## Troubleshooting
@@ -200,7 +225,8 @@ With a test page opened in Safari on the iPhone, IceScreen Touch can measure the
 | The iPhone does not respond to clicks | On the iPhone, is Settings > Accessibility > Zoom turned on? Does step 2 "Connect the iPhone (Bluetooth)" in the **Status** tab have a green dot? |
 | Touches land in the wrong place | If the receiver puts margins around the picture, turn on "Find the picture inside the window" in the **Settings** tab. Check "Screen of the mirrored device" there as well |
 | The wrong device responds | Check "Input to" in the **Status** tab, and choose the device there if needed |
-| Space and the arrow keys do nothing (iPad) | Turn off "Full Keyboard Access" in Settings > Accessibility > Keyboards |
+| Symbols or some letters come out as other characters (y and z swapped, for example) | In IceScreen Touch 0.6.0 or later, the keyboard language selected on the iPhone and "Keyboard layout on the device" in the **Settings** tab must match. If they match and characters of the language before still appear, quit the app you are using on the iPhone and open it again (see [Keyboard layout on the device](#keyboard-layout-on-the-device)) |
+| Space and the arrow keys do nothing (iPad) | Turn off "Full Keyboard Access" in Settings > Accessibility > Keyboards & Typing ("Keyboards" on iPadOS 18) |
 | Touches are reversed on an iPad held upside down | Press Ctrl + R (or "Switch rotation") while it is in portrait |
 | The mirrored picture flickers | IceScreen Touch looks at the receiver's window now and then. While another window covers part of it, some receivers (LonelyScreen) flicker; keep the mirror window uncovered |
 | LonelyScreen says it is blocked by the firewall | If mirroring works, it is not: LonelyScreen also says so after its firewall rule was narrowed to the local network |

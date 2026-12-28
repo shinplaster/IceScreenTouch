@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+ユーザーガイド: [English](docs/USER-GUIDE.md) | [日本語](docs/USER-GUIDE.ja.md) | [Deutsch](docs/USER-GUIDE.de.md) | [Español](docs/USER-GUIDE.es.md) | [한국어](docs/USER-GUIDE.ko.md)
+
 Windows の PC に映した iPhone の画面を、マウスで操作するソフトです。ミラー画面をクリックしたりドラッグしたりすると、iPhone に本物のタッチとして届きます。iPhone にアプリを入れる必要はなく、脱獄も要りません。PC の Bluetooth が LE のペリフェラル役に対応していれば、ほかの機器も要りません。
 
 iPhone 用に売られている「ミラーリング + タッチ操作のワイヤレス モニター」と同じことを、PC のソフトだけで行います。映像は AirPlay で PC に映し、タッチは Bluetooth で iPhone に返します。
@@ -32,7 +34,7 @@ iPhone 用に売られている「ミラーリング + タッチ操作のワイ�
 - 複数の端末がつながっているときは、ミラー画面に映っている端末（または選んだ端末）にだけタッチとキーを送ります
 - 自動操作 API: 同じ PC のスクリプトや AI エージェントが、タップ、スワイプ、文字入力、スクリーンショット、画面の文字の読み取り（文字を読む、探す、文字を指定してタップする）などを、ローカルの API（REST と WebSocket）から行えます。初期状態ではオフで、届くのはこの PC からだけです。文字の認識は、Windows に内蔵の OCR で、この PC の中で行います（言語は Windows に入っている OCR の言語）。Python のクライアントと、AI エージェント用の MCP サーバー（[Glama に掲載](https://glama.ai/mcp/servers/shinplaster/IceScreenTouch)）もあります。購入した Store のバージョンと、自分でビルドしたもので使えます。7 日間の試用中も、合計で操作 300 回、スクリーンショットと文字の読み取り 300 回まで使えます（Store のライセンスを確認できないあいだは使えません）。詳しくは [docs/API.ja.md](docs/API.ja.md) にあります
 - セットアップの手順の表示と、iPhone の Safari に開いたページで、タッチの精度・スクロール・遅延を測る検証の機能
-- 画面は英語と日本語
+- 画面は英語、日本語、ドイツ語、スペイン語、韓国語（ドイツ語、スペイン語、韓国語は AI による翻訳）
 - [Microsoft Store](https://apps.microsoft.com/detail/9PBTCZ9BFFK5?cid=github-readme-ja) から入手できます（有料。7 日間の無料試用があります。Microsoft の署名つきで、自動で更新されます）。このリポジトリから自分でビルドすれば無料です。できるのは `IceScreenTouch.exe` 1 つ（約 23 MB）で、.NET の導入は要りません
 
 ## 必要なもの

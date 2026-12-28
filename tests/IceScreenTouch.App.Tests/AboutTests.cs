@@ -102,6 +102,11 @@ public sealed class AboutTests
     [InlineData("", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.md#installing-an-airplay-receiver")]
     [InlineData("ja", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md#%E5%8F%97%E4%BF%A1%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B")]
     [InlineData("ja-JP", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md#%E5%8F%97%E4%BF%A1%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B")]
+    [InlineData("de", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.de.md#installing-an-airplay-receiver")]
+    [InlineData("de-AT", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.de.md#installing-an-airplay-receiver")]
+    [InlineData("es", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.es.md#installing-an-airplay-receiver")]
+    [InlineData("es-MX", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.es.md#installing-an-airplay-receiver")]
+    [InlineData("ko-KR", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ko.md#installing-an-airplay-receiver")]
     public void TheReceiverGuideOpensInTheAppLanguage(string culture, string expected)
     {
         Assert.Equal(expected, AppInfo.ReceiverGuideUri(CultureInfo.GetCultureInfo(culture)).AbsoluteUri);
@@ -114,6 +119,11 @@ public sealed class AboutTests
     [InlineData("", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.md")]
     [InlineData("ja", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md")]
     [InlineData("ja-JP", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ja.md")]
+    [InlineData("de", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.de.md")]
+    [InlineData("de-AT", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.de.md")]
+    [InlineData("es", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.es.md")]
+    [InlineData("es-MX", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.es.md")]
+    [InlineData("ko-KR", "https://github.com/shinplaster/IceScreenTouch/blob/main/docs/USER-GUIDE.ko.md")]
     public void TheUserGuideOpensInTheAppLanguage(string culture, string expected)
     {
         Assert.Equal(expected, AppInfo.UserGuideUri(CultureInfo.GetCultureInfo(culture)).AbsoluteUri);
