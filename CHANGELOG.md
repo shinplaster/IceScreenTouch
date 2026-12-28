@@ -22,15 +22,18 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Added
 
 - **Keyboard layout on the device** (Settings > Keyboard): iPhone and iPad read the PC's keys with the layout of the
   keyboard language selected on them. Choose German or Spanish here to type symbols, umlauts and accented letters
   correctly. The default is US, as before.
-- Characters typed with AltGr and with dead keys (´, ^, ¨…) on the PC are sent to the device. This includes `^` and `` ` ``
-  typed as a dead key and Space, and `'` and `"` on the U.S. International layout, with the device's layout set to US.
+- Characters typed with AltGr and with dead keys (´, ^, ¨…) on the PC are sent to the device if the layout chosen for it has
+  them. With US, this includes `^` and `` ` `` typed as a dead key and Space, and `'` and `"` on the U.S. International layout.
 - **Automation API**: `keys/type`, `keys/press` and the `key` messages of a stream use the layout chosen under "Keyboard
   layout on the device". `GET /v1/status` shows it as `keyboardLayout`. With US, the default, the keys are the same as before.
+  The Python client has it as `Status.keyboard_layout`, and the MCP server tells the agent about the layout.
 - **German, Spanish and Korean**: the app and the user guide are available in German, Spanish (one version for all regions) and
   Korean, translated by AI. The Settings tab says so and has a button to report mistakes.
 - The user guide has a section on the keyboard layout on the device, and says how to type Korean.
