@@ -45,13 +45,15 @@ public static class LicenseLines
 
     /// <summary>
     /// The end of the trial in local time as short date and short time of the UI language: "Nov 9, 14:00" in English,
-    /// "11月9日 14:00" in Japanese (the year is left out: a trial lasts days at most).
+    /// "11月9日 14:00" in Japanese (the year is left out: a trial lasts days at most). A language without text in the app gets
+    /// the English form, like the text around it.
     /// </summary>
     public static string Until(DateTimeOffset expiration, TimeZoneInfo zone, CultureInfo culture)
     {
         ArgumentNullException.ThrowIfNull(zone);
         ArgumentNullException.ThrowIfNull(culture);
         var local = TimeZoneInfo.ConvertTime(expiration, zone);
+        culture = AppLanguage.DatesOf(culture);
         var format = culture.DateTimeFormat;
 
         // "MMMM d" becomes "MMM d"; Japanese, Chinese and Korean have no month names to shorten.

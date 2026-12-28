@@ -223,7 +223,7 @@
               <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static res:Strings.ControlWheel}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="5" Classes="label" Text="{x:Static res:Strings.ControlHomeKey}" />
               <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Static res:Strings.ControlHome}" TextWrapping="Wrap" />
-              <TextBlock Grid.Row="6" Classes="label" Text="Ctrl + R" />
+              <TextBlock Grid.Row="6" Classes="label" Text="{x:Static res:Strings.ControlRotateKey}" />
               <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Static res:Strings.ControlRotate}" TextWrapping="Wrap" />
               <TextBlock Grid.Row="7" Classes="label" Text="{x:Static res:Strings.ControlTypeKey}" />
               <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Static res:Strings.ControlType}" TextWrapping="Wrap" />

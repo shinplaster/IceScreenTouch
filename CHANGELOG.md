@@ -31,6 +31,8 @@ All notable changes to IceScreen Touch are recorded here. The format follows
   typed as a dead key and Space, and `'` and `"` on the U.S. International layout, with the device's layout set to US.
 - **Automation API**: `keys/type`, `keys/press` and the `key` messages of a stream use the layout chosen under "Keyboard
   layout on the device". `GET /v1/status` shows it as `keyboardLayout`. With US, the default, the keys are the same as before.
+- **German**: the app and the user guide are available in German, translated by AI. The Settings tab says so and has a button
+  to report mistakes.
 - The user guide has a section on the keyboard layout on the device, and says how to type Korean.
 
 ### Changed
@@ -40,6 +42,8 @@ All notable changes to IceScreen Touch are recorded here. The format follows
 - **Typing test**: when Space and the arrow keys do not arrive, the hint names the setting of current iPadOS versions too
   (Settings > Accessibility > Keyboards & Typing; "Keyboards" on older versions).
 - **Japanese**: with no Bluetooth adapter in the PC, the Status tab says so in Japanese (it said "no Bluetooth adapter").
+- **Trial**: on a Windows in a language without text in the app, the end of the trial is written in English like the rest of
+  the line (it was written the way of that language).
 
 ### Fixed
 

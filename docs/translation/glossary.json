@@ -166,16 +166,24 @@
       {
         "en": "Japanese – Romaji",
         "ja": "日本語 - ローマ字",
-        "de": null,
+        "de": "Japanisch – Romaji",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
       },
       {
         "en": "Japanese – Kana",
         "ja": "日本語 - かな",
-        "de": null,
+        "de": "Japanisch – Kana",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
       },
       {
         "en": "ABC – Extended",
@@ -211,19 +219,19 @@
         "en": "Details",
         "match": "\"Details\" tab",
         "ja": "詳細",
-        "de": null,
+        "de": "Details",
         "es": null,
         "ko": null,
-        "note": "A tab of the device's properties in Device Manager."
+        "note": "A tab of the device's properties in Device Manager. German: Microsoft Learn, hardware-ids."
       },
       {
         "en": "Property",
         "match": "\"Property\" list",
         "ja": "プロパティ",
-        "de": null,
+        "de": "Eigenschaft",
         "es": null,
         "ko": null,
-        "note": "The list on that tab."
+        "note": "The list on that tab. German: Microsoft Learn, hardware-ids."
       },
       {
         "en": "Bluetooth radio supports Low Energy Peripheral Role",
@@ -242,9 +250,13 @@
       {
         "en": "Windows app mode",
         "ja": "Windows のアプリ モード",
-        "de": null,
+        "de": "App-Modus von Windows",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: a plain translation; the setting is quoted as \"Standard-App-Modus\"."
       },
       {
         "en": "notification area",
@@ -273,37 +285,53 @@
       {
         "en": "App & browser control",
         "ja": "アプリとブラウザーの制御",
-        "de": null,
+        "de": "App- & Browsersteuerung",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: Microsoft's support page, which also has \"App- und Browsersteuerung\"."
       },
       {
         "en": "Smart App Control",
         "ja": "スマート アプリ コントロール",
-        "de": null,
+        "de": "Smart App Control",
         "es": null,
         "ko": null
       },
       {
         "en": "Windows protected your PC",
         "ja": "Windows によって PC が保護されました",
-        "de": null,
+        "de": "Der Computer wurde durch Windows geschützt",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
       },
       {
         "en": "More info",
         "ja": "詳細情報",
-        "de": null,
+        "de": "Weitere Informationen",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
       },
       {
         "en": "Run anyway",
         "ja": "実行",
-        "de": null,
+        "de": "Trotzdem ausführen",
         "es": null,
-        "ko": null
+        "ko": null,
+        "unconfirmed": [
+          "de"
+        ],
+        "note": "German: from a site that quotes the screen, not from Apple or Microsoft."
       },
       {
         "en": "Bluetooth & devices",
@@ -398,6 +426,7 @@
     "ja": {
       "sameAsEnglish": [
         "ButtonGitHub",
+        "ControlRotateKey",
         "FormatMomentum",
         "FormatReceiverError",
         "FormatTrayTooltip",
@@ -461,6 +490,27 @@
         ],
         "guide/the-test-tab": [
           "IceScreen Touch"
+        ]
+      }
+    },
+    "de": {
+      "sameAsEnglish": [
+        "ButtonGitHub",
+        "ButtonHome",
+        "ControlHome",
+        "FormatAboutVersion",
+        "FormatPictureSize",
+        "FormatReceiverError",
+        "FormatTrayTooltip",
+        "LabelFirewall",
+        "SectionApp",
+        "SectionDetails",
+        "TabProbe",
+        "TabStatus"
+      ],
+      "terms": {
+        "guide/troubleshooting": [
+          "Home key"
         ]
       }
     }
