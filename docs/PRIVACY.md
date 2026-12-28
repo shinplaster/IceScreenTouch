@@ -2,7 +2,7 @@
 
 [日本語](PRIVACY.ja.md)
 
-Effective date: 2026-11-25
+Effective date: 2026-12-28
 
 This policy covers IceScreen Touch ("the app"), both the Microsoft Store version and a build you make yourself from the source code on GitHub. Both are built from the same source code and behave the same way with respect to data.
 
@@ -24,7 +24,7 @@ The app writes your data only to its own data folder, `%LOCALAPPDATA%\IceScreenT
 
 | File | What it holds |
 |---|---|
-| `settings.json` | Your settings: the name the app announces for AirPlay, which receiver app to use and its file path, the screen shape, the rotation, scroll and long-press options, whether keys are sent, the language and theme, and the position of the app window, plus some technical options. If you pick the device that receives input on the Status tab, it also holds that device's Bluetooth identifier and its Bluetooth name (for example "Taro's iPhone"). It also holds whether the Automation API is on and its port number. |
+| `settings.json` | Your settings: the name the app announces for AirPlay, which receiver app to use and its file path, the screen shape, the rotation, scroll and long-press options, whether keys are sent, the keyboard layout on the device, the language and theme, and the position of the app window, plus some technical options. If you pick the device that receives input on the Status tab, it also holds that device's Bluetooth identifier and its Bluetooth name (for example "Taro's iPhone"). It also holds whether the Automation API is on and its port number. |
 | `logs\IceScreenTouch-<date>-<time>.log` | A diagnostic log, one file per run. The app keeps the latest 10 and deletes older ones. |
 | `logs\uxplay-<date>-<time>.log` | Only if you turn on the detailed log and the app starts UxPlay itself: the output of UxPlay. The latest 10 are kept. |
 | `api-token` | Only if you turn on the Automation API: the token that scripts use to authenticate, made by the app. It stays until you regenerate it. Only your Windows user can read it. |
@@ -59,7 +59,7 @@ Settings stay until you delete them, and so do the trial's usage counts (`trial-
 
 To work, the app installs two low-level Windows hooks (keyboard and mouse) while a session is running (it starts when the app starts, and lasts until you press Stop or exit). A hook lets a program see input events that go to other programs. The app uses them only for the following:
 
-- **Keyboard.** The hook is notified of every key press and release on the PC. The app acts on a key only while the mirror window is the window in front. Then it sends the key to the device you chose, over Bluetooth, and Windows does not receive that key (Alt and Windows key combinations, function keys and media keys stay with Windows). While another window is in front, the app only notes which keys are held (not stored, not logged), so that its Home and rotate shortcuts work, and passes every key on unchanged. If you turn off "Send the keys typed in the mirror window to the device" in the Settings tab, no key goes to the device (only the Home and rotate shortcuts are still taken in the mirror window).
+- **Keyboard.** The hook is notified of every key press and release on the PC. The app acts on a key only while the mirror window is the window in front. Then it sends the key to the device you chose, over Bluetooth, and Windows does not receive that key (Alt and Windows key combinations, function keys and media keys stay with Windows, except characters typed with AltGr, which go to the device). While another window is in front, the app only notes which keys are held (not stored, not logged), so that its Home and rotate shortcuts work, and passes every key on unchanged. If you turn off "Send the keys typed in the mirror window to the device" in the Settings tab, no key goes to the device (only the Home and rotate shortcuts are still taken in the mirror window).
 - **Mouse.** The hook is notified of every left or right button press, release and wheel turn. The app uses an event only if it is over the visible mirror picture, and ignores the others without keeping them. It never blocks or changes mouse input, and it does not track plain mouse movement through the hook.
 
 Whatever you type in the mirror window, including passwords, goes over Bluetooth to the one device chosen as the input target and is not stored by the app. The app sends input only to devices that have paired with the PC and subscribed over an encrypted connection. Pair only your own devices with the PC, and check the input target on the Status tab.
